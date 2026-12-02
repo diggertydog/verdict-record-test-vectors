@@ -28,6 +28,9 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   `examples/pria-v2/`. Their plain answers are public at commit ef6be3d and earlier, in the generators, and in the
   prose of this README. So they are NOT blind, and a commitment cannot make them blind. They carry commitments only so
   that every case has one form. Sencor can publish their reveal at any time; it tells nobody anything new.
+  Their reveal is published at `reveals/reveal-open.json` (2 Dec 2026). It opens every open-case commitment and no
+  blind one: `python3 tools/answer_seal.py check-reveal reveals/reveal-open.json` reports 145 of 217, the other 72
+  being the blind cases.
 - **Blind cases**: `blind/`, z001-z072. Their answers were never published in plain, and no blind case has the
   structure of an open case. See `blind/README.md`.
 
