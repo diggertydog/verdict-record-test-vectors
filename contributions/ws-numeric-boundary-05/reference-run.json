@@ -1,0 +1,423 @@
+{
+ "cases": {
+  "ws-num-01-binary64-correct": {
+   "case_id": "g54",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-01-binary64-incorrect": {
+   "case_id": "g55",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-01-exact-correct": {
+   "case_id": "g56",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-01-exact-incorrect": {
+   "case_id": "g57",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-02-binary64-correct": {
+   "case_id": "g58",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-02-binary64-incorrect": {
+   "case_id": "g59",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-02-exact-correct": {
+   "case_id": "g60",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-02-exact-incorrect": {
+   "case_id": "g61",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-03-binary64-correct": {
+   "case_id": "g62",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-03-binary64-incorrect": {
+   "case_id": "g63",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-03-exact-correct": {
+   "case_id": "g64",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-03-exact-incorrect": {
+   "case_id": "g65",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-04-binary64-correct": {
+   "case_id": "g66",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-04-binary64-incorrect": {
+   "case_id": "g67",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-04-exact-correct": {
+   "case_id": "g68",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-04-exact-incorrect": {
+   "case_id": "g69",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-05-binary64-correct": {
+   "case_id": "g70",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-05-binary64-incorrect": {
+   "case_id": "g71",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-05-exact-correct": {
+   "case_id": "g72",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-05-exact-incorrect": {
+   "case_id": "g73",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-06-binary64-correct": {
+   "case_id": "g74",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-06-binary64-incorrect": {
+   "case_id": "g75",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-06-exact-correct": {
+   "case_id": "g76",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-06-exact-incorrect": {
+   "case_id": "g77",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-07-binary64-correct": {
+   "case_id": "g78",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-07-binary64-incorrect": {
+   "case_id": "g79",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-07-exact-correct": {
+   "case_id": "g80",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-07-exact-incorrect": {
+   "case_id": "g81",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-08-binary64-correct": {
+   "case_id": "g82",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-08-binary64-incorrect": {
+   "case_id": "g83",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  },
+  "ws-num-08-exact-correct": {
+   "case_id": "g84",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   }
+  },
+  "ws-num-08-exact-incorrect": {
+   "case_id": "g85",
+   "matches_expected_json": true,
+   "reference_checker": {
+    "rule_ran": "specification",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   }
+  }
+ },
+ "checker": "vrcheck.py at the commit this file was added with",
+ "matching": 32,
+ "total": 32
+}

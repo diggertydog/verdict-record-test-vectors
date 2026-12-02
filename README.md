@@ -33,6 +33,13 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   being the blind cases.
 - **Blind cases**: `blind/`, z001-z072. Their answers were never published in plain, and no blind case has the
   structure of an open case. See `blind/README.md`.
+- **Contributed open cases**: `contributions/ws-numeric-boundary-05/`, 32 numeric-boundary cases for Section 4.3 by
+  Brandon Davis (WorldShepherd R&D), merged from PR #5 on 2 Dec 2026 with his generator, manifest and licence unchanged.
+  They extend g49 and g50 and carry the case numbers g54-g85 in name order (`reference-run.json` lists each name with
+  its number). Their answers are open by origin: he published them in plain in `expected.json`, computed apart from the
+  reference checker. As for every open case, a commitment cannot make them blind, so they stay in his form and are
+  not sealed. The reference checker at the merge gives each one the state, steps and rule result `expected.json`
+  states: 32 of 32 (`reference-run.json`). `sha256sum -c SHA256SUMS` in that folder checks his package.
 
 **A blind run, step by step.**
 
