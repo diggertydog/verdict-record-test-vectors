@@ -43,5 +43,5 @@
     "appendix_a2_rule.py",
     "appendix_a2_hops_parse_only.py"
   ],
-  "decided_by": "the rule reads every scope as a grant and none as a limit"
+  "decided_by": "The rule reads every scope as a grant and none as a limit."
 }

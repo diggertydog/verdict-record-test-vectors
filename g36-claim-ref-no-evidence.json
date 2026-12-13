@@ -31,5 +31,5 @@
     ],
     "sha256": "ba3d5a923cdcc014feaff5d39c859395ae0c76d85567dd5010b07dcff1ff694c"
   },
-  "decided_by": "including a record with no evidence array, breaks this section and is refused before any step runs"
+  "decided_by": "This includes a record with no evidence array. Such a record is refused before any step runs"
 }

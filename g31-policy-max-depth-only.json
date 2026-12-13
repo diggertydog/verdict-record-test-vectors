@@ -30,5 +30,5 @@
     ],
     "sha256": "e623ae9f61faf409787a266af33198095dd7bdc030a5d0127145379b672e25c6"
   },
-  "decided_by": "A policy that is not a JSON object, that lacks one of the first three members, or that states any of these four members in a form other than these, is invalid"
+  "decided_by": "It is also invalid when it lacks one of the first three members."
 }

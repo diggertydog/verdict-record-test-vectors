@@ -140,6 +140,8 @@ reference checker holds none of them in its code. Each is a module under `held/`
 - `container_detached_ed25519.py`: the stand-in container that interop case uses (Section 3). Labelled a stopgap in
   its own text.
 
+- `refund_order.py`: the test-only rule `as-approved-ordered:v1` below, for g86-g89 (added for -06).
+
 Every report lists what was held and from where (`held`), so a rule's author can see which reading of the rule ran.
 
 ## Sencor's own rule module: `held/sencor_own_decisions_v1.py`
@@ -202,6 +204,23 @@ A rule name that binds a released implementation (-04 Section 1.3, g52, g53):
 whole source is `held/impl/at_least-1.0.0.py`; the digest is that file's SHA-256. `held/impl_at_least.py` computes the
 digest from the bytes it holds and holds the rule under that one name only. Every report names what ran
 (`rule_ran`): `specification` (code written from the rule's specification above) or `implementation`.
+
+`urn:example:verdict-record:rule:as-approved-ordered:v1` (added for -06, g86-g89): exactly the inputs `approval`,
+`receipt` and `outcome`, each bound with no pointer, so each input is an item's digest. Otherwise the input is of the
+wrong type, a FAIL of step 3. The rule reads the held bytes of each item itself. As -06 Section 4.3 requires, it states
+the position of each input relative to the act, a payment:
+- `approval`: before the last point at which the payment could still be stopped.
+- `receipt`: at the commit of the payment.
+- `outcome`: after the effect of the payment.
+
+The rule reads the order only from the evidence. The receipt shows that the approval existed before the commit when
+its member `approval_sha256` is the approval's digest. Nothing else shows the order. The rule never reads a time that
+an item states. It reads `amount_minor` of the approval and of the outcome as exact integers, in the minor unit of the
+currency (cents for EUR). It compares `currency` by code points. The result is one of four:
+- `"order not established"`: the receipt does not show the order.
+- `"not comparable"`: either item lacks a whole-number `amount_minor` or a `currency`.
+- `"as approved"`: the amounts and the currencies are equal.
+- `"not as approved"`: otherwise.
 
 ## Running
 
@@ -278,6 +297,19 @@ case's positive inputs with each dimension's answer replaced: the held rule give
 - Both checkers in this repository were written on the author's side. A checker of -02 written by another party,
   Laurent Lemonnier's `verdict.py` in `dps-scitt-decision-layer` (`interop/verdict-record`), was written from the -02
   text alone. No code of it was read in writing this checker.
+
+## Changes for draft-wright-verdict-record-06 (not posted)
+
+-06 is not posted. Posting it is Darren Wright's act.
+
+- **The refund case of Jameel Ahmed Siddiqui** (-06 Section 4.3, g86-g89, `gen06.py`). A rule specification now
+  states the position of each input relative to the act. The rule reads the order only from the evidence. In the
+  example of Section 1.1, nothing cites the approval, so nothing shows that it came before the execution receipt.
+  A record that states "as approved" on that evidence is refused at step 3 (g86). The approval states an earlier time
+  in every case, and the rule does not read it. g87-g89 show the other three results. The amounts are whole numbers
+  in cents, as Section 2.1 requires. The answers are sealed as for every Sencor case.
+- **Four decided_by sentences follow the -06 words** (`gen06.py`). -06 splits long sentences into one idea each.
+  c11, g31, g36 and h01 now name the -06 sentence that decides them. Their records and answers do not change.
 
 ## Changes for draft-wright-verdict-record-04 (working copy, not posted)
 

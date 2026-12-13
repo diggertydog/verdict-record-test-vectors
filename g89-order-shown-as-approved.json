@@ -1,0 +1,44 @@
+{
+  "name": "g89-order-shown-as-approved",
+  "section": "draft-wright-verdict-record-06 Section 4.3",
+  "description": "The execution receipt cites the approval, and 12000 cents were paid against 12000 approved. The record states \"as approved\": released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXVkaXRvci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSBwYXltZW50IHdhcyBhcyBhcHByb3ZlZC4ifX0sImNoZWNrIjp7ImlucHV0cyI6eyJhcHByb3ZhbCI6eyJldmlkZW5jZSI6MH0sIm91dGNvbWUiOnsiZXZpZGVuY2UiOjJ9LCJyZWNlaXB0Ijp7ImV2aWRlbmNlIjoxfX0sInJlc3VsdCI6ImFzIGFwcHJvdmVkIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXMtYXBwcm92ZWQtb3JkZXJlZDp2MSJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImIxNTRiNDU0ZGRjYWU2MzQ1NTQ2NWQyYzFjZWUyZDA2YjhlMjlkMmQ5MWM5Mjg3MDA5MDVkMmQyMDMyYWQ3OTMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI4NjQ1NGFkNWEyZDBmMGFiNGYzMjBlZTA5YTQ4NzIxZDQ1MWFjNTQxYjFmZjVlNjBmMTU5ZmQ5NjNkYjQwMTRlIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMzNkNzZhYjU0ZWNiYTM5MTAzNjk5ZTUzMzIzODkzYjRlMjk2ZmQ4OGMxOTJhZDE0NWI4ZjJkNzViZGQxMTM0ZCJ9XSwia2V5Ijoiay0wMDA2LXJlZnVuZCIsImtpbmQiOiJjaGVjay1ydW4iLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6ImF1ZGl0b3IuZXhhbXBsZSJ9",
+  "record_sha256": "58cb3a72b0ac396fc724cfde290623ce02c437603ba4ac4bf90491e4f29faab1",
+  "evidence_items": [
+    {
+      "b64": "eyJhbW91bnRfbWlub3IiOjEyMDAwLCJhcHByb3ZlZF9ieSI6InBlcnNvbi5leGFtcGxlIiwiY3VycmVuY3kiOiJFVVIiLCJyZWZ1bmQiOiJyLTEiLCJzdGF0ZWRfdGltZSI6IjIwMjYtMTEtMDFUMDk6MDA6MDBaIn0="
+    },
+    {
+      "b64": "eyJhZ2VudCI6ImFnZW50LTEiLCJhcHByb3ZhbF9zaGEyNTYiOiJiMTU0YjQ1NGRkY2FlNjM0NTU0NjVkMmMxY2VlMmQwNmI4ZTI5ZDJkOTFjOTI4NzAwOTA1ZDJkMjAzMmFkNzkzIiwiY3VycmVuY3kiOiJFVVIiLCJyZWZ1bmQiOiJyLTEiLCJzZW50X21pbm9yIjoxMjAwMCwic3RhdGVkX3RpbWUiOiIyMDI2LTExLTAxVDA5OjA1OjAwWiJ9"
+    },
+    {
+      "b64": "eyJhbW91bnRfbWlub3IiOjEyMDAwLCJjdXJyZW5jeSI6IkVVUiIsInByb3ZpZGVyIjoicHNwLmV4YW1wbGUiLCJyZWZ1bmQiOiJyLTEifQ=="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/1"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "a6f21d27980da11f4b426ea6f785f4c7db094dbb50e20d128b3c7c7aba1c25aa",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "rule_ran"
+    ],
+    "sha256": "5c90b87610e0abb4f04fb8ebeebbfbb009702232d8a3cd8c8e5eb6d80e2484ef"
+  },
+  "hold": [
+    "refund_order.py"
+  ],
+  "decided_by": "The rule reads the order of its inputs only from the evidence."
+}
