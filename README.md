@@ -124,6 +124,61 @@ Each vector is one JSON file at the top of this repository. Each is one JSON obj
   body (-02 lines 438-439), and how many evidence entries step 2 must name as not relied on.
 - `depends_on_interpretation`: present where the expected result rests on a reading of the draft that the text does
   not settle. The label names the open point below.
+- `trust_anchors`, `container` and an item's `container` (r01-r66, from -06): the checker's trust anchors, the
+  container presented with the record, and the container held with an item. See "Retraction cases".
+- `expected.retractions`, `expected.differs_without_retraction` (r01-r66): the retractions the report lists, and the
+  number of adjacent version pairs whose results differ without a retraction. See "Retraction cases".
+
+## Retraction cases (r01-r66, -06 Section 7)
+
+`gen06b.py` writes 66 cases for retraction: the rules of -06 Section 7 (and Sections 2.2 and 6 where they name
+retraction), of draft-wright-payment-verdict-intent-01 Sections 3.9 and 3.12, and of
+draft-wright-agent-authority-record-01 Section 4.1. Each case names its draft and section in `section`, and the
+sentence that decides it in `decided_by`. Every expected answer was written by hand from the draft text and sealed
+before the reference checker implemented Section 7.
+
+Each rule has at least one case where its condition holds and one that differs from such a case only in that the
+condition does not hold. The reveal says which is which (`role`: `bites` or `admits`), so a reader can see that the
+rule can be shown to hold and to fail.
+
+**What the checker holds.** Every item in `evidence_items` that parses as a verdict record by Sections 2.1-2.3 is a
+version the checker holds, whether or not a record cites it, and so is the record being checked. A held version with
+`body.retracts` true is a retraction. The checker computes each retraction's state from the bytes it holds (-06
+Section 4.2), with the retraction's own `upper_time_bound`.
+
+**Containers.** The walk steps only to a version whose container shows that the key that bound it belongs to the
+writer (-06 Section 7.1). The cases use one test-only container, `held/test_writer_key.py` (`hold:
+["test_writer_key.py"]`): `{"kind": "test-writer-key", "record_sha256", "writer", "key_ref"}`. It shows the record
+when the digest and the writer match and `trust_anchors.writers[writer]` lists `key_ref`. It carries no signature, and
+its own text labels it a stopgap. The record being checked carries its container in the case's `container` member.
+
+**The two report members.**
+- `retractions`: one entry per retraction the report lists, `{"state", "relied_on", "upper_time_bound",
+  "walk_stopped_at", "walk_why", "in_cycle"}`, sorted by canonical form. `upper_time_bound` is the retraction's bound
+  where the checker relied on it, else null (-06 Section 4.4). `walk_stopped_at` is the version at which the walk
+  stopped, and `walk_why` says why: `version 1` (it reached version 1), `not held` (the version that supersedes names
+  is not held), `not adjacent` (that version differs in writer, kind or key, or its version is not one less),
+  `container` (its container does not show the writer's key) or `two versions` (the checker holds two different
+  records with that writer, kind, key and version).
+- `differs_without_retraction`: how many pairs of held versions are adjacent (the later names the earlier in
+  `supersedes`, with the same writer, kind and key, and versions that differ by one) and have `check.result` values
+  that differ as JSON values, where the later version does not have `retracts` true (-06 Section 7.4).
+Both members are absent where no step ran.
+
+**Readings the text does not settle, labelled.** Each is used by the cases named.
+- R-1 (r22). A retraction's state is its state under Section 3 as well as Section 4: a retraction held with no
+  container that shows it is held, and the checker does not rely on it.
+- R-2 (r11, r17, r28, r40, r51, r55, r60, r64). "A record this check reaches" is the checked record and each verdict
+  record that step 2 checks by following citations from it, within citation_depth. Records reached only inside the
+  check of a retraction are not among them. The report lists a held retraction when its walk reaches such a record, or
+  when its walk stopped at a step whose target is such a record (the version its supersedes names, or a version of a
+  conflicting pair or below it). It also lists every retraction in a cycle with a listed one (-06 Section 7.1: "The
+  report names each of them").
+- R-3 (r16, r17, r18). Step 2 is NOT RUN for a citation of a conflicting pair, or of a version below it, when the walk
+  of a retraction that the checker relies on stopped at that pair. Two conflicting versions with no retraction change
+  nothing.
+- R-4. A retraction listed for records reached at more than one depth gives its state as checked at the least depth.
+  A retraction held with no upper time bound is not relied on. No case tests either.
 
 ## What the checker holds: `held/`
 
@@ -229,6 +284,10 @@ currency (cents for EUR). It compares `currency` by code points. The result is o
     python3 run_all.py --reveal <reveal file> --draft <draft xml>   # with a reveal, compare each answer as before; with
                                                 # the draft, also every decided_by sentence is in the draft, and every
                                                 # pointer the draft makes into this repository resolves
+    python3 run_all.py --draft <vr xml> --draft <payment xml> --draft <authority xml>   # one --draft per draft: each
+                                                # decided_by sentence is looked for in the draft its "section" names,
+                                                # with or without a reveal
+    python3 gen06b.py                   # the retraction cases r01-r66 (seal them after: tools/answer_seal.py seal)
     python3 tools/answer_seal.py answers <answers file>     # the reference checker's answers, in the published form
     python3 tools/answer_seal.py verify <answers file> <reveal file>   # every answer against its commitment
     python3 check_pointers.py                   # every file a README or a script here names exists (run_all runs it)
@@ -310,6 +369,12 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   in cents, as Section 2.1 requires. The answers are sealed as for every Sencor case.
 - **Four decided_by sentences follow the -06 words** (`gen06.py`). -06 splits long sentences into one idea each.
   c11, g31, g36 and h01 now name the -06 sentence that decides them. Their records and answers do not change.
+- **Retraction** (-06 Section 7, r01-r66, `gen06b.py`, 13 Dec 2026). Until this commit no case covered retraction,
+  and the reference checker implemented none of Section 7. The cases cover each rule of Section 7 and the retraction
+  rules of the payment and authority drafts. See "Retraction cases". The answers were sealed before the checker
+  changed. The checker then implemented Section 7 in a separate commit.
+- **run_all.py checks decided_by without a reveal** and once per draft (`--draft` can be given more than once). Before,
+  the check ran only with `--reveal`, so a public run reported "found 0, not found 0" whatever the cases said.
 
 ## Changes for draft-wright-verdict-record-04 (working copy, not posted)
 

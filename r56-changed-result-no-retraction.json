@@ -1,0 +1,94 @@
+{
+  "name": "r56-changed-result-no-retraction",
+  "section": "draft-wright-payment-verdict-intent-01 Section 3.9",
+  "description": "S2 changes the result and does not retract. It is no withdrawal signal: released, and one pair differs.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMSIsInNoYTI1NiI6IjliMjA5NTljNzRjYjQyODUzZGFlYTdkMTRkYjc4N2Y2MGVhYzRhYzViZjRmZGE5NThkNTBkYmRkNGFjYTcwYTMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLXAiLCJraW5kIjoicGF5bWVudC1yZWNvcmQiLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6InBheWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "a8e405af8bcd5c41eccbb0c50c28b04bf1a0037029b85c1658bbc8dda3564761",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstcGF5Iiwia2luZCI6InBheW1lbnQtc2V0dGxlbWVudCIsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidmVyaWZpZXIuZXhhbXBsZSJ9",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "9b20959c74cb42853daea7d14db787f60eac4ac5bf4fda958d50dbdd4aca70a3",
+        "writer": "verifier.example",
+        "key_ref": "key-v"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjo3LCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6ImZhaWwiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstcGF5Iiwia2luZCI6InBheW1lbnQtc2V0dGxlbWVudCIsInN1cGVyc2VkZXMiOiI5YjIwOTU5Yzc0Y2I0Mjg1M2RhZWE3ZDE0ZGI3ODdmNjBlYWM0YWM1YmY0ZmRhOTU4ZDUwZGJkZDRhY2E3MGEzIiwidiI6InZlcmRpY3QtcmVjb3JkLzEiLCJ2ZXJzaW9uIjoyLCJ3cml0ZXIiOiJ2ZXJpZmllci5leGFtcGxlIn0=",
+      "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "455adaf76194c12ba2c2d8b0997372b6b1c0996f353f4785eb17481a1e3a1a2a",
+        "writer": "verifier.example",
+        "key_ref": "key-v"
+      }
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/1"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "a6f21d27980da11f4b426ea6f785f4c7db094dbb50e20d128b3c7c7aba1c25aa",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on",
+      "retractions",
+      "differs_without_retraction"
+    ],
+    "sha256": "40acc789a18f8887c39ad6585315ead421f5999020cb7650ff99921a4fe3c1bc"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "agent.example": [
+        "key-g"
+      ],
+      "authority.example": [
+        "key-a"
+      ],
+      "citer.example": [
+        "key-c"
+      ],
+      "grantor.example": [
+        "key-r"
+      ],
+      "issuer.example": [
+        "key-i"
+      ],
+      "other.example": [
+        "key-o"
+      ],
+      "payer.example": [
+        "key-p"
+      ],
+      "third.example": [
+        "key-t"
+      ],
+      "verifier.example": [
+        "key-v"
+      ],
+      "writer.example": [
+        "key-w"
+      ]
+    }
+  },
+  "decided_by": "A later version that changes the result but does not retract is not a withdrawal signal either"
+}

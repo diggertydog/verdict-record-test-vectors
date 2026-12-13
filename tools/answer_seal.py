@@ -12,6 +12,11 @@ Method vectors-answer-commitment/1 (the text a checker needs to reproduce a comm
        not_relied_on            how many evidence entries step 2 names as not relied on, an integer.
        policy_members_not_used  the policy members the report names as not used, a list, or null.
        rule_ran                 what the report names as having run (-04 Section 1.3), a string, or null.
+       retractions              (-06 Section 7.3, r01-r66) the retractions the report lists, each an object
+                                {state, relied_on, upper_time_bound, walk_stopped_at, walk_why, in_cycle}, sorted
+                                by their canonical form; null where no step ran (README, "Retraction cases").
+       differs_without_retraction  (-06 Section 7.4) how many pairs of adjacent held versions have results that
+                                differ where the later one does not retract, an integer; null where no step ran.
   2. The commitment input is the JSON object
        {"answer": <answer>, "case": <case name>, "fields": <fields, in the order published>,
         "salt": <64 lowercase hex digits>, "v": "vectors-answer-commitment/1"}
@@ -57,13 +62,14 @@ METHOD = "vectors-answer-commitment/1"
 # Each set of cases: the files, the member that held the plain answer, the members moved to the reveal with it, and
 # how the fields are chosen from the plain answer.
 SETS = [
-    ("vectors", "[a-h][0-9][0-9]-*.json", "expected", ()),
+    ("vectors", "[a-hr][0-9][0-9]-*.json", "expected", ()),
     ("proposals", "proposals/p[0-9][0-9]-*.json", "expected_under_03", ("expected_under_02",)),
     ("mckenna-tier2-v2", "examples/mckenna-tier2-v2/cases/*.json", "expected", ()),
     ("pria-v2", "examples/pria-v2/cases/*.json", "expected", ()),
     ("blind", "blind/z[0-9][0-9][0-9].json", "expected", ("plan",)),
 ]
-OPTIONAL = ("body_inputs_read", "not_relied_on", "policy_members_not_used", "rule_ran")
+OPTIONAL = ("body_inputs_read", "not_relied_on", "policy_members_not_used", "rule_ran", "retractions",
+            "differs_without_retraction")
 
 
 def canonical(x):
@@ -112,7 +118,8 @@ def answer_of(rep, fields):
     full = {"state": rep["state"], "steps": rep.get("steps"), "named": named_of(rep),
             "body_inputs_read": rep.get("body_inputs_read", []), "not_relied_on": len(rep.get("not_relied_on", [])),
             "policy_members_not_used": rep.get("policy_members_not_used"),
-            "rule_ran": (rep.get("rule_ran") or {}).get("ran")}
+            "rule_ran": (rep.get("rule_ran") or {}).get("ran"),
+            "retractions": rep.get("retractions"), "differs_without_retraction": rep.get("differs_without_retraction")}
     return {k: full[k] for k in fields}
 
 
