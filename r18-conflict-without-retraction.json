@@ -90,5 +90,5 @@
       ]
     }
   },
-  "decided_by": "Where no walk reaches them, the two records do not change a check."
+  "decided_by": "Where no walk stops before them, the two records do not change a check."
 }

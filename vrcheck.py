@@ -802,7 +802,7 @@ def _walk(t, vs, ctx):
 
 
 def _below_conflict(h, w, vs):
-    """-06 7.1: a citation "of either of them, or of a version below them"."""
+    """-06 7.1: a citation "of either" of the two versions, or "of a lower version with that writer, kind and key"."""
     if not w["conflict"] or h not in vs:
         return False
     ident, cv, pair = w["conflict"]
@@ -847,7 +847,7 @@ def s7_retracted(h, d, ctx):
             return "retracted by %s, a retraction the checker relies on (Section 7.3)" % t
         if _below_conflict(h, w, s7["versions"]) and s7_state(t, d, ctx)[1]:
             return ("the walk of the retraction %s meets two versions, %s (Section 7.1); this citation is of one of "
-                    "them or of a version below them" % (t, " and ".join(w["conflict"][2])))   # READING R-3
+                    "them or of a lower version" % (t, " and ".join(w["conflict"][2])))   # READING R-3
     return None
 
 

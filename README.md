@@ -175,7 +175,7 @@ Both members are absent where no step ran.
   when its walk stopped at a step whose target is such a record (the version its supersedes names, or a version of a
   conflicting pair or below it). It also lists every retraction in a cycle with a listed one (-06 Section 7.1: "The
   report names each of them").
-- R-3 (r16, r17, r18). Step 2 is NOT RUN for a citation of a conflicting pair, or of a version below it, when the walk
+- R-3 (r16, r17, r18). Step 2 is NOT RUN for a citation of a conflicting pair, or of a lower version, when the walk
   of a retraction that the checker relies on stopped at that pair. Two conflicting versions with no retraction change
   nothing.
 - R-4. A retraction listed for records reached at more than one depth gives its state as checked at the least depth.
@@ -193,7 +193,7 @@ Both members are absent where no step ran.
 **How the reference checker implements Section 7** (`vrcheck.py`, commit after the cases). It finds the held
 versions, takes each retraction's walk, finds the dependences and the cycles, and decides each retraction in
 dependence order, checked as if at the depth where it is reached. Step 2 is NOT RUN for an item that a retraction it
-relies on retracts, or that lies at or below two versions where such a walk stopped. The report carries the two
+relies on retracts, or that is one of two versions before which such a walk stopped, or a lower version. The report carries the two
 members above. Nine single-rule breaks of this code (a walk that ignores the container, the writer or the version
 conflict; reliance on a retraction in a cycle or whatever its state; a check at depth 0; a retraction that makes a
 step FAIL; any later version as a retraction; no report of results that differ) are each caught by at least one
@@ -395,8 +395,8 @@ case's positive inputs with each dimension's answer replaced: the held rule give
 - **The reference checker implements -06 Section 7** (`vrcheck.py`, 13 Dec 2026), and two checks of -06 Section 2.2:
   `retracts` must be a boolean, and a version 1 cannot retract. Its answers match every sealed r case.
 - **r17 and r18 name the -06 words for two versions with the same number.** A reader that did not write the cases
-  read the -06 candidate's sentence two ways. -06 now says the rule applies where a walk reaches the pair, as
-  reading R-3 did. Their records and answers do not change.
+  read the -06 candidate's sentence two ways. -06 now says the rule applies where the walk of a retraction that the
+  checker relies on stops before the pair, as reading R-3 did. Their records and answers do not change.
 - **run_all.py checks decided_by without a reveal** and once per draft (`--draft` can be given more than once). Before,
   the check ran only with `--reveal`, so a public run reported "found 0, not found 0" whatever the cases said.
 
