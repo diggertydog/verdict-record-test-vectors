@@ -343,6 +343,10 @@ def member_errors(r):
         b = r["body"]
         if not isinstance(b, dict):                                               # D11, -02 lines 304-306
             errs.append("Section 2.2: body is not an object")
+        elif "retracts" in b and not isinstance(b["retracts"], bool):            # -06 Section 2.2 (r02)
+            errs.append("Section 2.2: body.retracts is not true or false")
+        elif b.get("retracts") is True and r.get("version") == 1:                 # -06 Section 2.2 (r01)
+            errs.append("Section 2.2: body.retracts is true in a record whose version is 1")
         elif "claim" not in b:
             errs.append("Section 2.3: body.claim is missing")                # -03 Section 2.2: "which MUST be present"
         else:
@@ -614,11 +618,19 @@ def entry_problem(i, e, ctx, depth):
             instant(ub)
         except NotATime as x:                                        # -04 4.3: a value that does not parse FAILs
             return ("FAIL", "evidence[%d]: its upper time bound does not parse as a time (%s)" % (i, x))
+        if ctx.get("s7_track"):                                       # -06 Section 7.3: a record this check reaches
+            reached = ctx["s7"].setdefault("reached", {})
+            reached[e["sha256"]] = min(reached.get(e["sha256"], depth + 1), depth + 1)
         sub = check(it["bytes"], dict(ctx, upper_time_bound=ub), depth + 1)
         if sub["state"] == "refused" and sub.get("refused_by_section"):
             # -04 Section 4.3: a cited record refused by Section 2.1, 2.2 or 2.3 does not parse: step 2 FAILs.
             return ("FAIL", "evidence[%d]: the cited record does not parse as a verdict record (Section %s)"
                     % (i, sub["refused_by_section"]))
+        why7 = s7_retracted(e["sha256"], depth + 1, ctx)
+        if why7:
+            # -06 Section 7.3: step 2 does not rely on an item that a retraction it relies on retracts; NOT RUN,
+            # naming the item and the retraction. A retraction never makes a step FAIL.
+            return "evidence[%d]: %s" % (i, why7)
         if sub["state"] != "released":
             return "evidence[%d]: the cited record is %s" % (i, sub["state"])
     else:
@@ -688,6 +700,201 @@ def step3(r, c, ev, relied, ctx, body_read):
     return "PASS", None, got
 
 
+# ======================================================================= Section 7: retraction propagation (-06)
+#
+# -06 Section 7, implemented 13 Dec 2026 (drafts-06b, cases r01-r66). The readings the text does not settle are labelled
+# R-1 to R-4 in README.md, "Retraction cases".
+
+WALK_WHY = {"version 1": "the walk reached version 1",
+            "not held": "the version that supersedes names is not held",
+            "not adjacent": "the version that supersedes names differs in writer, kind or key, or is not one version lower",
+            "container": "the container of the version that supersedes names does not show the writer's key",
+            "two versions": "the checker holds two different records with this writer, kind, key and version"}
+
+
+def _ident(r):
+    return (r.get("writer"), json.dumps(r.get("kind")), json.dumps(r.get("key")))
+
+
+def _retracts(r):
+    return isinstance(r.get("body"), dict) and r["body"].get("retracts") is True
+
+
+def _s7(ctx):
+    """What Section 7 needs before any retraction is checked (-06 Section 7.1: "No walk depends on a state, so a
+    checker can find every dependence before it checks a retraction"): the held versions, each retraction's walk, the
+    dependences between retractions, and the cycles among them."""
+    s7 = ctx["s7"]
+    if "versions" in s7:
+        return s7
+    vs = {}
+    srcs = [(it["bytes"], it.get("container"), it.get("upper_time_bound")) for it in ctx["items"].values()]
+    srcs.append((ctx["top"], ctx.get("top_container"), ctx["top_ub"]))
+    for b, cont, ub in srcs:                     # -06 Section 7.3: versions the checker holds, as bytes it holds
+        try:
+            r = parse_record(b)
+        except (ParseError, ValueError, RecursionError):
+            continue
+        if member_errors(r):
+            continue
+        h = sha256hex(b)
+        if h not in vs or (vs[h]["container"] is None and cont is not None):
+            vs[h] = {"r": r, "bytes": b, "container": cont, "ub": ub}
+    s7["versions"] = vs
+    s7["retractions"] = sorted(h for h, x in vs.items() if _retracts(x["r"]))
+    s7["walks"] = {t: _walk(t, vs, ctx) for t in s7["retractions"]}
+
+    def cites(h):                                # verdict-record/1 citations among held versions
+        ev = vs[h]["r"].get("evidence")
+        return [e["sha256"] for e in ev if is_entry(e) and e["format"] == VERDICT_FORMAT and e["sha256"] in vs] \
+            if isinstance(ev, list) else []
+
+    def closure(h):                              # -06 7.1: "The citation can be at any depth."
+        seen, todo = set(), list(cites(h))
+        while todo:
+            x = todo.pop()
+            if x not in seen:
+                seen.add(x)
+                todo.extend(cites(x))
+        return seen
+    deps = {t: {u for u in s7["retractions"] if closure(t) & set(s7["walks"][u]["reached"])} for t in s7["retractions"]}
+
+    def reach(t):
+        seen, todo = set(), list(deps[t])
+        while todo:
+            x = todo.pop()
+            if x not in seen:
+                seen.add(x)
+                todo.extend(deps[x])
+        return seen
+    rch = {t: reach(t) for t in s7["retractions"]}
+    s7["deps"] = deps
+    s7["cycle"] = {t for t in s7["retractions"] if t in rch[t]}       # -06 7.1: "If R depends on itself, directly or
+    s7["component"] = {t: {u for u in s7["cycle"] if u in rch[t] and t in rch[u]} | {t} for t in s7["cycle"]}
+    s7["state"], s7["busy"] = {}, set()                                # through other retractions"
+    return s7
+
+
+def _walk(t, vs, ctx):
+    """-06 Section 7.1: the walk of retraction t follows supersedes back, one version at a time, while the two records
+    have the same writer, kind and key and versions that differ by one, and only to a held version whose container
+    shows that the key that bound it belongs to the writer. Two held records with the same writer, kind, key and
+    version: the walk steps to neither."""
+    cur, reached = vs[t]["r"], []
+    while True:
+        v = cur["version"]
+        if v == 1:
+            return {"reached": reached, "stopped_at": 1, "why": "version 1", "target": None, "conflict": None}
+        same = sorted(h for h, x in vs.items() if _ident(x["r"]) == _ident(cur) and x["r"]["version"] == v - 1)
+        if len(same) > 1:
+            return {"reached": reached, "stopped_at": v, "why": "two versions", "target": None,
+                    "conflict": (_ident(cur), v - 1, same)}
+        tgt = cur.get("supersedes")
+        if tgt not in vs:
+            return {"reached": reached, "stopped_at": v, "why": "not held", "target": tgt, "conflict": None}
+        tr = vs[tgt]["r"]
+        if _ident(tr) != _ident(cur) or tr["version"] != v - 1:
+            return {"reached": reached, "stopped_at": v, "why": "not adjacent", "target": tgt, "conflict": None}
+        if check_container(vs[tgt]["bytes"], tr, vs[tgt]["container"], ctx["held"], ctx["anchors"]) is not None:
+            return {"reached": reached, "stopped_at": v, "why": "container", "target": tgt, "conflict": None}
+        reached.append(tgt)
+        cur = tr
+
+
+def _below_conflict(h, w, vs):
+    """-06 7.1: a citation "of either of them, or of a version below them"."""
+    if not w["conflict"] or h not in vs:
+        return False
+    ident, cv, pair = w["conflict"]
+    return h in pair or (_ident(vs[h]["r"]) == ident and vs[h]["r"]["version"] <= cv)
+
+
+def s7_state(t, d, ctx):
+    """The checker's state for retraction t, checked as if at citation depth d (-06 Section 7.1), and whether it relies
+    on it (-06 7.1: "only when its state for the retraction is released"; a retraction in a cycle is never relied on).
+    READING R-1: the state is under Section 3 too, so a retraction held with no container that shows it is held.
+    READING R-4: a retraction held with no upper time bound is not relied on."""
+    s7 = _s7(ctx)
+    if (t, d) in s7["state"]:
+        return s7["state"][(t, d)]
+    if (t, d) in s7["busy"]:            # cannot arise from dependence (cycles are found first); guarded all the same
+        return ("held", False)
+    s7["busy"].add((t, d))
+    x = s7["versions"][t]
+    if x["ub"] is None:
+        state = "held"
+    else:
+        try:
+            instant(x["ub"])
+            sub = check(x["bytes"], dict(ctx, upper_time_bound=x["ub"], s7_track=False), d)
+            state = sub["state"]
+        except NotATime:
+            state = "held"
+        if state != "refused" and check_container(x["bytes"], x["r"], x["container"], ctx["held"], ctx["anchors"]):
+            state = "held"                                               # Section 3; READING R-1
+    s7["busy"].discard((t, d))
+    res = (state, state == "released" and t not in s7["cycle"])
+    s7["state"][(t, d)] = res
+    return res
+
+
+def s7_retracted(h, d, ctx):
+    """Why step 2 does not rely on the verdict record h, reached at depth d, under -06 Section 7, or None."""
+    s7 = _s7(ctx)
+    for t in s7["retractions"]:
+        w = s7["walks"][t]
+        if h in w["reached"] and s7_state(t, d, ctx)[1]:
+            return "retracted by %s, a retraction the checker relies on (Section 7.3)" % t
+        if _below_conflict(h, w, s7["versions"]) and s7_state(t, d, ctx)[1]:
+            return ("the walk of the retraction %s meets two versions, %s (Section 7.1); this citation is of one of "
+                    "them or of a version below them" % (t, " and ".join(w["conflict"][2])))   # READING R-3
+    return None
+
+
+def s7_report(ctx):
+    """-06 Section 7.3: the retractions the checker holds that retract a record this check reaches, each with its state
+    and whether the checker relied on it, and the upper time bound of each one relied on (Section 4.4). -06 Section 7.4:
+    adjacent held versions whose results differ where the later one does not retract. READING R-2 says which
+    retractions are listed."""
+    s7 = _s7(ctx)
+    vs = s7["versions"]
+    reached = dict(s7.get("reached", {}))
+    reached[sha256hex(ctx["top"])] = 0
+    listed = {}
+    for t in s7["retractions"]:
+        w = s7["walks"][t]
+        ds = [dd for h, dd in reached.items()
+              if h in w["reached"] or h == w["target"] or _below_conflict(h, w, vs)]
+        if ds:
+            listed[t] = min(ds)                                          # READING R-4: the least depth
+    for t in list(listed):
+        for u in s7["component"].get(t, ()):                             # -06 7.1: "The report names each of them."
+            listed.setdefault(u, listed[t])
+    entries, detail = [], []
+    for t, dd in sorted(listed.items()):
+        state, relied = s7_state(t, dd, ctx)
+        w = s7["walks"][t]
+        entries.append({"state": state, "relied_on": relied, "upper_time_bound": vs[t]["ub"] if relied else None,
+                        "walk_stopped_at": w["stopped_at"], "walk_why": w["why"], "in_cycle": t in s7["cycle"]})
+        detail.append({"retraction": t, "checked_as_if_at_depth": dd, "retracts": w["reached"],
+                       "walk_stopped_at": w["stopped_at"], "why": WALK_WHY[w["why"]],
+                       "two_versions": w["conflict"][2] if w["conflict"] else None, "state": state,
+                       "relied_on": relied, "in_cycle": t in s7["cycle"]})
+    pairs = []
+    for h, x in sorted(vs.items()):
+        r, sup = x["r"], x["r"].get("supersedes")
+        if sup in vs and _ident(vs[sup]["r"]) == _ident(r) and r["version"] == vs[sup]["r"]["version"] + 1:
+            a, b = vs[sup]["r"].get("check"), r.get("check")
+            if (isinstance(a, dict) and isinstance(b, dict) and "result" in a and "result" in b
+                    and not json_equal(a["result"], b["result"]) and not _retracts(r)):
+                pairs.append({"earlier": sup, "later": h})
+    return {"retractions": sorted(entries, key=lambda e: json.dumps(e, sort_keys=True)),
+            "retraction_detail": detail,
+            "retractions_scope": "this check speaks only to the retractions listed, which the checker holds "
+                                 "(Section 7.3); a retraction it does not hold can exist (Section 7.5)",
+            "differs_without_retraction": len(pairs), "differs_without_retraction_pairs": pairs}
+
+
 # ======================================================================= Section 3: container (presenter-supplied)
 
 def check_container(record_bytes, record, container, held, anchors):
@@ -740,9 +947,12 @@ def run(record_bytes, policy, upper_time_bound, items, held, anchors=None, conta
         out["summary"] = summary_line(out)
         return out
     out["policy_members_not_used"] = pol["not_used"]                   # -03 Sections 4.4, 4.5
-    ctx = {"policy": pol, "upper_time_bound": upper_time_bound, "items": items, "held": held, "anchors": anchors}
+    ctx = {"policy": pol, "upper_time_bound": upper_time_bound, "items": items, "held": held, "anchors": anchors,
+           "s7": {}, "s7_track": True, "top": record_bytes, "top_ub": upper_time_bound, "top_container": container if container_presented else None}
     rep = check(record_bytes, ctx)
     out.update(rep)
+    if rep.get("steps") is not None:
+        out.update(s7_report(ctx))                                      # -06 Sections 7.3 and 7.4
     try:
         c = json.loads(record_bytes).get("check")
         if isinstance(c, dict) and isinstance(c.get("environment"), dict):
@@ -778,14 +988,15 @@ def items_from_vector(v):
     items = {}
     for it in v.get("evidence_items", []):
         b = base64.b64decode(it["b64"])
-        items[sha256hex(b)] = {"bytes": b, "upper_time_bound": it.get("upper_time_bound")}
+        items[sha256hex(b)] = {"bytes": b, "upper_time_bound": it.get("upper_time_bound"), "container": it.get("container")}
     return items
 
 
 def run_vector(v, extra_hold=()):
     """A vector names, in hold, the modules under held/ it needs beyond the test suite (vectors from -02 on)."""
     held = load_held([TEST_SUITE] + [os.path.join(HERE, "held", h) for h in v.get("hold", [])] + list(extra_hold))
-    return run(base64.b64decode(v["record_b64"]), v["policy"], v["upper_time_bound"], items_from_vector(v), held)
+    return run(base64.b64decode(v["record_b64"]), v["policy"], v["upper_time_bound"], items_from_vector(v), held,
+               anchors=v.get("trust_anchors"), container=v.get("container"), container_presented="container" in v)
 
 
 if __name__ == "__main__":

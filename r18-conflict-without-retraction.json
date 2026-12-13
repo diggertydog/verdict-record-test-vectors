@@ -90,5 +90,5 @@
       ]
     }
   },
-  "decided_by": "Where the checker holds two different records with the same writer, kind, key and version, the walk steps to neither."
+  "decided_by": "Where no walk reaches them, the two records do not change a check."
 }

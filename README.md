@@ -74,7 +74,8 @@ its inputs pinned: https://github.com/MoltyCel/reproduction-runs/tree/run-202611
 of 69 of 71 vectors and on all three step results of 68. The three differences (c11, g15, g16), and the Appendix A.2
 case he raised by mail, are what -03 closes; see "What -03 settled" below. His run does not cover signing,
 containers, `proposals/` or `interop/`. The vectors do not test signing or containers: Section 3 leaves those to the container, so each vector
-supplies the record's upper time bound directly as a checker input.
+supplies the record's upper time bound directly as a checker input. The retraction cases r01-r66 use a test-only
+container for the versions a walk steps to; see "Retraction cases" and reading R-7.
 
 `scitt-composition/` holds Sencor's verdict records over the three SCITT composition test vectors of
 https://sebbi.pro/scitt-vectors, signed as SCITT Signed Statements and registered at sebbi.pro, with their rule
@@ -179,6 +180,24 @@ Both members are absent where no step ran.
   nothing.
 - R-4. A retraction listed for records reached at more than one depth gives its state as checked at the least depth.
   A retraction held with no upper time bound is not relied on. No case tests either.
+- R-5 (r26, r28). R depends on S when the check of R follows a citation of a record that the walk of S reaches, at
+  any depth and whatever the policy's citation_depth (-06 Section 7.1: "The citation can be at any depth"). So a
+  cycle is found from the citations alone, before any retraction is checked. The other reading binds dependence to
+  the citations a depth-limited check follows; under it r28 has no cycle and is held.
+- R-6 (r31, r33). citation_depth counts citations of verdict records only. An opaque item cites nothing, so it is
+  never beyond the depth (-06 Section 4.3: "The checker's policy sets how deep such citations are followed").
+- R-7 (every r case but r43). A case with no `container` member presents no container with the record being checked,
+  as every case before r01 does, so the checker applies no Section 3 hold to that record. r43 presents one. A held
+  version's own container is in its item's `container` member.
+
+**How the reference checker implements Section 7** (`vrcheck.py`, commit after the cases). It finds the held
+versions, takes each retraction's walk, finds the dependences and the cycles, and decides each retraction in
+dependence order, checked as if at the depth where it is reached. Step 2 is NOT RUN for an item that a retraction it
+relies on retracts, or that lies at or below two versions where such a walk stopped. The report carries the two
+members above. Nine single-rule breaks of this code (a walk that ignores the container, the writer or the version
+conflict; reliance on a retraction in a cycle or whatever its state; a check at depth 0; a retraction that makes a
+step FAIL; any later version as a retraction; no report of results that differ) are each caught by at least one
+case, and the unchanged code by none.
 
 ## What the checker holds: `held/`
 
@@ -373,6 +392,11 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   and the reference checker implemented none of Section 7. The cases cover each rule of Section 7 and the retraction
   rules of the payment and authority drafts. See "Retraction cases". The answers were sealed before the checker
   changed. The checker then implemented Section 7 in a separate commit.
+- **The reference checker implements -06 Section 7** (`vrcheck.py`, 13 Dec 2026), and two checks of -06 Section 2.2:
+  `retracts` must be a boolean, and a version 1 cannot retract. Its answers match every sealed r case.
+- **r17 and r18 name the -06 words for two versions with the same number.** A reader that did not write the cases
+  read the -06 candidate's sentence two ways. -06 now says the rule applies where a walk reaches the pair, as
+  reading R-3 did. Their records and answers do not change.
 - **run_all.py checks decided_by without a reveal** and once per draft (`--draft` can be given more than once). Before,
   the check ran only with `--reveal`, so a public run reported "found 0, not found 0" whatever the cases said.
 
