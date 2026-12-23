@@ -5,8 +5,8 @@ draft-wright-verdict-record-06. The reference checker, `vrcheck.py`, implements 
 
 **Fixed points.** The vectors that -03 rests on are at the tag `draft-wright-verdict-record-03` (commit a867a23). The
 -03 XML as posted is `drafts/draft-wright-verdict-record-03.xml`, and `python3 drafts/fetch_03.py` fetches it again and
-checks its SHA-256. The vectors that -05 rests on are at commit bfc9ffe. Section 10 of each posted revision names its
-commit. Only -03 has a tag.
+checks its SHA-256. The vectors that -05 rests on are at the tag `draft-wright-verdict-record-05` (commit bfc9ffe).
+Section 10 of each posted revision names its commit.
  Each duty -02 gave a checker
 carries an id and the line of the published -02 text it comes from, and `DUTIES.md` lists every duty with the vectors
 that show it; what -03 changed is marked "-03" at the line of `vrcheck.py` that implements it.
@@ -526,9 +526,9 @@ case's positive inputs with each dimension's answer replaced: the held rule give
 - **run_all.py checks decided_by without a reveal** and once per draft (`--draft` can be given more than once). Before,
   the check ran only with `--reveal`, so a public run reported "found 0, not found 0" whatever the cases said.
 
-## Changes for draft-wright-verdict-record-04 (working copy, not posted)
+## Changes for draft-wright-verdict-record-04
 
-The checker and these vectors follow the -04 working copy. -04 is not posted; posting it is Darren Wright's act.
+This section states what changed for -04, as written before -04 was posted.
 
 - **Times are compared as the instants they name, never as text** (-04 Section 4.3). Brandon Ray Davis (WorldShepherd R&D)
   sent fifteen time probes, WS-IETF-VR-002. Run unchanged at a867a23, the checker held an offset bound that is really

@@ -14,5 +14,5 @@ the reference checker, and every decided_by sentence is in this file:
     git worktree add ../vrtv-03 draft-wright-verdict-record-03
     python3 ../vrtv-03/run_all.py --draft drafts/draft-wright-verdict-record-03.xml
 
-The vectors on main follow the -04 working copy, which is not posted. Its XML is added here when it is posted.
-Until then, a check of main against the -03 file reports, as NOT IN DRAFT, each sentence that -04 adds.
+The vectors on main follow -06. A check of main against the -03 file reports, as NOT IN DRAFT, each sentence that a
+later revision adds.
