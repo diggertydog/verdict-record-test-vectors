@@ -5,6 +5,7 @@ Version 1 is not public and was not available to this build; cases 1-10 carry ve
 each case names the sentence of hers it rests on (decided_by), and check.py confirms that sentence is in her -03.
     python3 build.py
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "../.."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64, hashlib, hmac, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
