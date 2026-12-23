@@ -1,7 +1,7 @@
 {
   "name": "z050",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjRUMjM6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici1jZmMxIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoMWU1MykuIn0sIm0iOjEwNzA5NiwidCI6MTkyOTgxfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjEyYjkiLCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI3ZTJjYmZmNGJlNWZiMWViOTI3OTY0ZDM1MzRjYmFhM2NlMjk0NDA1Y2FkYTM1MGEyMWU3YzhkNjlhZTBjZTJhIn1dLCJrZXkiOiJrLTcxOTQxOCIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Inc1NTYzZmMuZXhhbXBsZSJ9",
-  "record_sha256": "ab88e8edb86c3e8d4adbc2eec70a8598dda619a5e29e484fc5c2b1f4d5d9f512",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjRUMjM6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici1jZmMxIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoMWU1MykuIn0sIm0iOjEwNzA5NiwidCI6MTkyOTgxfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjEyYjkiLCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI3ZTJjYmZmNGJlNWZiMWViOTI3OTY0ZDM1MzRjYmFhM2NlMjk0NDA1Y2FkYTM1MGEyMWU3YzhkNjlhZTBjZTJhIn1dLCJrZXkiOiJrLTcxOTQxOCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidzU1NjNmYy5leGFtcGxlIn0=",
+  "record_sha256": "c05648da6fb3437a44e65e672a639233bf27143f999e0785232425b0d62280f1",
   "evidence_items": [
     {
       "b64": "aXRlbSBlOGUzYmU3NTQ2NTA6IGFuIG9wYXF1ZSBpdGVt"
@@ -15,11 +15,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [

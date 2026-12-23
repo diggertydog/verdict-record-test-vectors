@@ -1,7 +1,7 @@
 {
   "name": "z072",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjFUMTg6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici03Njc0IiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoODdhNikuIn0sIm0iOjk2MDYyMiwidCI6NTkwMzQyfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjViNTBhNTdiNWQ2YWRjMmUzYWQ4N2U3ZGZlYzU1ZGUzYjAxYjE0MmEzNzc5ZDMwM2QzOTgxZmE0ZWQ3NjY2NiJ9XSwia2V5Ijoiay00NWZmMjEiLCJraW5kIjoiY2hlY2stcnVuIiwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzEiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3Y2YwZmMzLmV4YW1wbGUifQ==",
-  "record_sha256": "5b99bacfb1c744f182cb773203259ef67b8e42243d3bce389a2510782e2bea87",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjFUMTg6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici03Njc0IiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoODdhNikuIn0sIm0iOjk2MDYyMiwidCI6NTkwMzQyfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjViNTBhNTdiNWQ2YWRjMmUzYWQ4N2U3ZGZlYzU1ZGUzYjAxYjE0MmEzNzc5ZDMwM2QzOTgxZmE0ZWQ3NjY2NiJ9XSwia2V5Ijoiay00NWZmMjEiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6IndjZjBmYzMuZXhhbXBsZSJ9",
+  "record_sha256": "2c542d2511b4e3fdc581874c17c78838ca58c6adac1845cec2f1601efe2d9341",
   "evidence_items": [
     {
       "b64": "aXRlbSBhMWMwZTJkNmM5ZTg6IGFuIG9wYXF1ZSBpdGVt"
@@ -15,11 +15,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [

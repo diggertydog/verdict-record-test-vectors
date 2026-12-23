@@ -1,7 +1,7 @@
 {
   "name": "z014",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMTlUMTY6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici1hNDlhIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoOGJlYSkuIn0sIm0iOjQxOTY2MCwidCI6NDI1MjQzfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjljMmYiLCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOltdLCJrZXkiOiJrLTVhZTUwZSIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Inc4ZTcwMzYuZXhhbXBsZSJ9",
-  "record_sha256": "d752afde50495791d96e042b786ac3cd322258aac70bf4375b8d1418c73fc41c",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMTlUMTY6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici1hNDlhIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoOGJlYSkuIn0sIm0iOjQxOTY2MCwidCI6NDI1MjQzfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjljMmYiLCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOltdLCJrZXkiOiJrLTVhZTUwZSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidzhlNzAzNi5leGFtcGxlIn0=",
+  "record_sha256": "90a75295954d3138ef4410b1eb3f4ccd9acf0d41f2a9375aaf698b5631b15db4",
   "evidence_items": [],
   "upper_time_bound": "2026-12-07T12:00:00.000000Z",
   "policy": {
@@ -11,11 +11,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [

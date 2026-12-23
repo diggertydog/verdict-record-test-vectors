@@ -1,7 +1,7 @@
 {
   "name": "z040",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjZUMjE6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici03MjhmIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoZjliMSkuIn0sIm0iOjk1NTM5NywidCI6MTE4MzI0fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjYwYzQiLCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6bm90LWhlbGQtOGNmMmQxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNWM5ODdjMzc1ZWQzOThiNzZkYzI0MDUxNjdlYjhhMzk2MGUyYmU2OWFjZDczNmVmNmI0NWQ2NGJkOTYzMTliMSJ9XSwia2V5Ijoiay03YWM0ZWYiLCJraW5kIjoiY2hlY2stcnVuIiwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzEiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3YWY2OTY4LmV4YW1wbGUifQ==",
-  "record_sha256": "bad7116e634d7ed63a089f619800866b8944d59e8aa07a0e52b3e09581b84441",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjZUMjE6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici03MjhmIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoZjliMSkuIn0sIm0iOjk1NTM5NywidCI6MTE4MzI0fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6IjYwYzQiLCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6bm90LWhlbGQtOGNmMmQxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNWM5ODdjMzc1ZWQzOThiNzZkYzI0MDUxNjdlYjhhMzk2MGUyYmU2OWFjZDczNmVmNmI0NWQ2NGJkOTYzMTliMSJ9XSwia2V5Ijoiay03YWM0ZWYiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6IndhZjY5NjguZXhhbXBsZSJ9",
+  "record_sha256": "d5003fa98f857ca6e6b3415280dcb642f069497414ca1ca31b88ded508d3120f",
   "evidence_items": [],
   "upper_time_bound": "2026-12-07T12:00:00.000000Z",
   "policy": {
@@ -11,11 +11,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [
