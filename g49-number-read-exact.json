@@ -2,8 +2,8 @@
   "name": "g49-number-read-exact",
   "section": "draft-wright-verdict-record-04 (working copy) Section 4.3",
   "description": "The item holds m = 9007199254740993 and n = 9007199254740992. The rule at-least reads each number as the exact integer written, so n < m and it gives fail, as the record states: released. A checker that read the numbers as binary64 would get pass and refuse the record.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiL20ifSwidmFsdWUiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvbiJ9fSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjUzNDBmNDU4MmFkMjM1M2Q4OWIxNjVmMjEzNmQ2MWE1MmRiMTExZjI5NDFhMTk0NjVkYTI4NGE2NDhiZTM2ZSJ9XSwia2V5Ijoiay0wMDA1Iiwia2luZCI6ImNoZWNrLXJ1biIsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
-  "record_sha256": "34140c0d7efb637508e6550d1ac55deadc6134e1c02e6fd849d832787bb9df50",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiL20ifSwidmFsdWUiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvbiJ9fSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjUzNDBmNDU4MmFkMjM1M2Q4OWIxNjVmMjEzNmQ2MWE1MmRiMTExZjI5NDFhMTk0NjVkYTI4NGE2NDhiZTM2ZSJ9XSwia2V5Ijoiay0wMDA1Iiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
+  "record_sha256": "30ace73d77eba8b18865f2cabc41be9de51ad0ed4ca6165f0640d79699d04270",
   "evidence_items": [
     {
       "b64": "eyJtIjo5MDA3MTk5MjU0NzQwOTkzLCJuIjo5MDA3MTk5MjU0NzQwOTkyfQ=="
@@ -17,11 +17,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [

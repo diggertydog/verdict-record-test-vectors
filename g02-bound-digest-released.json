@@ -5,8 +5,8 @@
     "D15"
   ],
   "description": "An input bound to an item with no pointer is the digest the checker computes; the other reads that digest from a second item.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJpbnB1dHMiOnsiYSI6eyJldmlkZW5jZSI6MH0sImIiOnsiZXZpZGVuY2UiOjEsInBvaW50ZXIiOiIvZGlnZXN0In19LCJyZXN1bHQiOiJlcXVhbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmVxdWFscyJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImMwNGIxODExZmZhZDg5ZGUwYzE3N2ExMWYxYTYxYWEzM2Q4OTg1ZjczMTlkMmQ1ZWEzMzJhOTVjNDVjYTA1ODUifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlODFhZmRiZThiYzJjMzZmZTIzZTUwZGM4OGIyMWNiYzhkYWVlZDYyY2U1NjJiYjlmZjRkMWZlMjAwZjBhY2ZlIn1dLCJrZXkiOiJrLTAwMDIiLCJraW5kIjoiY2hlY2stcnVuIiwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzEiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
-  "record_sha256": "e19f4034067b8f4b4cf210e0e5688f5c50a3f47a2bfd77205cba88cb03bf7b02",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJpbnB1dHMiOnsiYSI6eyJldmlkZW5jZSI6MH0sImIiOnsiZXZpZGVuY2UiOjEsInBvaW50ZXIiOiIvZGlnZXN0In19LCJyZXN1bHQiOiJlcXVhbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmVxdWFscyJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImMwNGIxODExZmZhZDg5ZGUwYzE3N2ExMWYxYTYxYWEzM2Q4OTg1ZjczMTlkMmQ1ZWEzMzJhOTVjNDVjYTA1ODUifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlODFhZmRiZThiYzJjMzZmZTIzZTUwZGM4OGIyMWNiYzhkYWVlZDYyY2U1NjJiYjlmZjRkMWZlMjAwZjBhY2ZlIn1dLCJrZXkiOiJrLTAwMDIiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
+  "record_sha256": "821dfd7a8fdb97a79f923cea142040372edbb3caede96212731103ccaa3c29df",
   "evidence_items": [
     {
       "b64": "ZXZpZGVuY2UgaXRlbSB0d286IGFuIG9wYXF1ZSBpdGVtIHRoYXQgaXMgbm90IEpTT04="
@@ -23,11 +23,11 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [
