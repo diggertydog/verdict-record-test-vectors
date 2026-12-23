@@ -22,6 +22,7 @@ vector whose sentence is not in the draft. So each vector below fails until the 
    report names the implementation as what ran. g53 names another digest: the checker holds no implementation under
    that name, so step 3 is NOT RUN.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64
 import hashlib
 import importlib.util

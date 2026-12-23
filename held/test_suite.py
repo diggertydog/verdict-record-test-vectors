@@ -87,7 +87,12 @@ class AtLeastBinary64:
 
     @staticmethod
     def rerun(values, ctx):
-        return "pass" if float(values["value"]) >= float(values["min"]) else "fail"
+        def nearest(x):                      # beyond the largest binary64 value, the nearest value is an infinity
+            try:
+                return float(x)
+            except OverflowError:
+                return float("inf") if x > 0 else float("-inf")
+        return "pass" if nearest(values["value"]) >= nearest(values["min"]) else "fail"
 
 
 class AtLeastFromBytes:
@@ -117,7 +122,7 @@ class AtLeastFromBytes:
         b = ctx["items"][values["item"]]["bytes"]
         try:
             o = json.loads(b.decode("utf-8"))
-        except (UnicodeDecodeError, ValueError):
+        except (UnicodeDecodeError, ValueError, RecursionError):
             return "not-comparable"
         if not (isinstance(o, dict) and all(isinstance(o.get(k), int) and not isinstance(o.get(k), bool)
                                             for k in ("n", "m"))):

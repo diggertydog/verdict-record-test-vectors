@@ -11,7 +11,7 @@ SOURCE = {"url": "https://www.ietf.org/archive/id/draft-wright-verdict-record-02
 
 
 class HopsParseOnly:
-    NAME = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/"
+    NAME = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/01/"
 
     @staticmethod
     def parses(b, ctx):

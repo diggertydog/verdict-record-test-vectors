@@ -1,12 +1,12 @@
-# Test vectors and a reference checker for draft-wright-verdict-record-03
+# Test vectors and a reference checker for draft-wright-verdict-record-06
 
-These vectors test the parsing rules (Sections 2.1–2.3) and the check (Section 4) of
-draft-wright-verdict-record-03. The reference checker, `vrcheck.py`, implements -03.
+These vectors test the parsing rules (Sections 2.1-2.3), the check (Section 4) and the retraction rules (Section 7) of
+draft-wright-verdict-record-06. The reference checker, `vrcheck.py`, implements -06.
 
-**Fixed points.** The vectors as they stood when -03 was posted are at the tag `draft-wright-verdict-record-03`
-(commit a867a23); the -03 XML as posted is `drafts/draft-wright-verdict-record-03.xml`, and
-`python3 drafts/fetch_03.py` fetches it again and checks its SHA-256. Main follows the -04 working
-copy, which is not posted ("Changes for draft-wright-verdict-record-04", below).
+**Fixed points.** The vectors that -03 rests on are at the tag `draft-wright-verdict-record-03` (commit a867a23). The
+-03 XML as posted is `drafts/draft-wright-verdict-record-03.xml`, and `python3 drafts/fetch_03.py` fetches it again and
+checks its SHA-256. The vectors that -05 rests on are at commit bfc9ffe. Section 10 of each posted revision names its
+commit. Only -03 has a tag.
  Each duty -02 gave a checker
 carries an id and the line of the published -02 text it comes from, and `DUTIES.md` lists every duty with the vectors
 that show it; what -03 changed is marked "-03" at the line of `vrcheck.py` that implements it.
@@ -28,9 +28,18 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   `examples/pria-v2/`. Their plain answers are public at commit ef6be3d and earlier, in the generators, and in the
   prose of this README. So they are NOT blind, and a commitment cannot make them blind. They carry commitments only so
   that every case has one form. Sencor can publish their reveal at any time; it tells nobody anything new.
-  Their reveal is published at `reveals/reveal-open.json` (2 Dec 2026). It opens every open-case commitment and no
-  blind one: `python3 tools/answer_seal.py check-reveal reveals/reveal-open.json` reports 145 of 217, the other 72
-  being the blind cases.
+  The cases added for -06 are open too, because their generators state the answers: g86-g99, d06-d10, r01-r68, h05-h31,
+  and the cases of `examples/agent-authority-01/` and `examples/effective-authority/`.
+  Their reveal is published in three files: `reveals/reveal-open.json`, `reveals/reveal-06-vectors.json` and
+  `reveals/reveal-06-examples.json`. Together they open every open-case commitment and no blind one: 298 of 370,
+  the other 72 being the blind cases. Check that with
+  `python3 tools/answer_seal.py check-reveal reveals/reveal-open.json reveals/reveal-06-*.json`. To compare our checker
+  with the answers, run
+  `python3 run_all.py --reveal reveals/reveal-open.json --reveal reveals/reveal-06-vectors.json`. That compares the
+  225 cases in the root folder. `proposals/run.py` and the checks of `examples/mckenna-tier2-v2/` and
+  `examples/pria-v2/` take `reveals/reveal-open.json`. The checks of `examples/agent-authority-01/` and
+  `examples/effective-authority/` take `reveals/reveal-06-examples.json`. The nine cases of
+  `examples/payment-binding-01/` have their own file, `reveals/reveal-payment-binding.json`.
 - **Blind cases**: `blind/`, z001-z072. Their answers were never published in plain, and no blind case has the
   structure of an open case. See `blind/README.md`.
 - **Contributed open cases**: `contributions/ws-numeric-boundary-05/`, 32 numeric-boundary cases for Section 4.3 by
@@ -40,6 +49,15 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   reference checker. As for every open case, a commitment cannot make them blind, so they stay in his form and are
   not sealed. The reference checker at the merge gives each one the state, steps and rule result `expected.json`
   states: 32 of 32 (`reference-run.json`). `sha256sum -c SHA256SUMS` in that folder checks his package.
+  `contributions/lemonnier-late-response-05/`, six cases by Laurent Lemonnier: a late response after a retry. His files
+  are unchanged. We added `LICENSE`, with his agreement, and `reference-run.json`. His records state
+  "verdict-record/1", so the checker runs them with that earlier revision held (-06 Section 4.5). A checker that
+  implements only -06 refuses all six before any step, because their v is not "verdict-record/2". We wrote our
+  own rule module, `held/response_closes_attempt.py`, after we read his. The section "The rule" of his README states the
+  same rule. We did not run his module or his generator. We fixed our answers before we opened his README and his
+  `expected.json`. State, named and steps agree in 6 of 6
+  cases: `python3 tools/run_late_response.py`. His README asks if the answer to lr-03 is "held". It is "released": the
+  record states that the rule did not determine an attempt, and the rule gives that same result.
 
 **A blind run, step by step.**
 
@@ -238,8 +256,8 @@ on any other format's rules, they use these:
 
 - `urn:example:verdict-record:format:opaque`: every item meets the format's rules.
 - `urn:example:verdict-record:format:never-verifies`: no item meets them.
-- `verdict-record/1`: the item is a verdict record, checked by Section 4 as a record of its own. It is relied on when
-  its state is `released`.
+- `verdict-record/2`: the item is a verdict record, checked by Section 4 as a record of its own. It is relied on when
+  its state is `released`. To -05 this format name, and the value of `v`, was `verdict-record/1`.
 
 ## Test-only rules
 
@@ -296,6 +314,41 @@ currency (cents for EUR). It compares `currency` by code points. The result is o
 - `"as approved"`: the amounts and the currencies are equal.
 - `"not as approved"`: otherwise.
 
+`urn:example:verdict-record:rule:delivered-in-time:v1` (`held/delivery_deadline.py`, added for -06, h29-h31): exactly
+the inputs `deadline` and `received_at`. Each is a time `YYYY-MM-DDThh:mm:ssZ` that names a real day and a second from
+00 to 59. `received_at` can also be null, where the receiver's log holds null for the receipt. Any other input is of the wrong type, a FAIL of step 3. The rule never reads
+the time at which a receipt says it was issued. The result is one of three:
+- `"missing"`: `received_at` is null.
+- `"present but late"`: `received_at` is after `deadline`.
+- `"present in time"`: otherwise.
+
+`urn:example:verdict-record:rule:merchant-case:v1` and `urn:example:verdict-record:rule:echo:v1`
+(`held/merchant_case.py`, -06): the five outcomes of the merchant case of -06 Section 5, read from one cited
+item, and a rule whose result is a string its input gives. Their docstrings state their inputs and results.
+
+What the test-only rules leave out (23 Dec 2026). -06 Section 4.3 asks more of a rule specification than most of these
+state. Do not copy one of them as a model specification.
+
+- **The position of each input relative to the act.** In `at-least`, `equals`, `at-least-binary64`, `at-least-from-bytes`
+  and `at-least;impl=1.0.0`, an input bound to evidence comes from after the effect of the act. `merchant-case`: the item
+  comes from after the effect of the act. `delivered-in-time`: `deadline` comes from before the last point at which the act
+  could still be stopped, and `received_at` from after its effect.
+- **What the result does not say.** The number rules compare two values. They do not say that a value is right, who set it,
+  or whether the threshold was the one in force. `as-approved-ordered` does not say that the approver could approve.
+  `merchant-case` does not say that the item reports the case correctly. `echo` says nothing about its input.
+- **A time that an item states.** -06 Section 4.3 says that a rule never takes the time of an event from a time that the item
+  for that event states. `delivered-in-time` reads the arrival time that the receiver's log states, so it does not meet that
+  sentence. A real rule needs a time that a witness signs. The rule of `examples/effective-authority` reads two stated times,
+  and does not meet it either. The README there says which.
+- **Versions.** The names `at-least`, `equals`, `at-least-binary64` and `at-least-from-bytes`, and the test-only format
+  names, state no version. -06 Sections 1.3 and 8 say that a name SHOULD state one.
+- **Inputs in `body`.** Many cases read their inputs from `body`, as the -01 vectors did. -06 Section 2.2 says that an issuer
+  SHOULD bind an input to evidence.
+- `held/sencor_own_decisions_v1.py` is older than these rules, and its bytes are pinned. It does not state how it reads a
+  number, or the position of its inputs. It gives no result for an item whose `check` is not an object.
+- **Stand-ins.** In r54 to r66 some records stand in for a payment record or an authority record. They hold only what the
+  retraction rule reads. They are not complete records of those two kinds.
+
 ## Running
 
     python3 run_all.py                  # every vector; exit 0 when every report meets D39 and D40 (no answer
@@ -315,6 +368,8 @@ currency (cents for EUR). It compares `currency` by code points. The result is o
     python3 gen04.py; python3 gen05.py                    # the -04 vectors; gen05 also corrects c03
     python3 proposals/run.py            # the proposal cases (proposals/README.md)
     python3 blind-checker.py . .        # the -01 blind checker, a01-f01 only
+    python3 tools/every_field.py        # change every field of a signed record in turn: no altered record is released
+    python3 tools/every_field.py --break-signature   # the same with a broken signature check: it must exit 1
 
 With the -03 XML as posted (`drafts/draft-wright-verdict-record-03.xml`), check the vectors of -03 at their tag; see
 `drafts/README.md`. On main, that file reports as NOT IN DRAFT each sentence that -04 adds.
@@ -397,6 +452,77 @@ case's positive inputs with each dimension's answer replaced: the held rule give
 - **r17 and r18 name the -06 words for two versions with the same number.** A reader that did not write the cases
   read the -06 candidate's sentence two ways. -06 now says the rule applies where the walk of a retraction that the
   checker relies on stops before the pair, as reading R-3 did. Their records and answers do not change.
+- **Every record states what was not checked** (-06 Section 2.2, 18 Dec 2026). `not_checked` is now a required
+  member: an array of non-empty strings, each naming one thing the issuer did not check. An empty array states that
+  nothing was left unchecked. A record without it breaks Section 2.2. `tools/add_not_checked.py` added
+  `"not_checked": []` to every test record that Sencor built (the top-level cases, `blind/`, `proposals/` p01-p07,
+  `examples/mckenna-tier2-v2` and `examples/pria-v2`), and carried each changed digest into the records and entries
+  that cite it. It left alone a record that is not in canonical form, because Section 2.1 refuses it first. The
+  generators gen.py to gen06b.py predate the member: their output is carried by that tool, not rewritten by them.
+  `tools/compare_answers.py` ran the checker of the tree before the change and the checker after it over all 286
+  cases the seal tool reads, the 72 blind cases included: every answer is equal, field by field, so every published
+  commitment still holds. The reference checker refuses a record without the member, and every report repeats the
+  list (D44 in DUTIES.md). g90-g94 test the member. Records written by other parties to -05 are not rewritten: the
+  one chain interop case, `examples/scitt-profile`, p08 and `contributions/ws-numeric-boundary-05`, which targets -05
+  at a pinned commit and runs against that checkout.
+- **The value of v is "verdict-record/2"** (-06 Section 2.2, 18 Dec 2026). -06 refuses every record written to -05,
+  because `not_checked` is required. The new value makes that break visible in `v`. The format name of a verdict
+  record cited as evidence is the same string. `tools/carry_v2.py` changed `v`, and each evidence entry's format
+  `verdict-record/1`, to `verdict-record/2` in the same records as `tools/add_not_checked.py`, and carried each
+  changed digest. It also changed the string in each case's policy, description and decided_by, and recomputed
+  `policy_sha256`. `tools/compare_answers.py` over all 301 cases the seal tool reads: 300 answers equal at once.
+  g26 differed: it used "verdict-record/2" as a value -02 did not define. It now uses "verdict-record/3", and its
+  answer is equal again. g98 is g91 with `verdict-record/1`: refused by Section 2.2. The generators and the records
+  of other parties keep `verdict-record/1`, as above. So do `scitt-composition/verdicts`, which are signed and
+  registered at https://sebbi.pro under -03, and `blind-checker.py`, the -01 checker.
+- **An entry of not_checked says what, with which cause, and why** (-06 Section 2.2, 22 Dec 2026). This replaces the
+  "array of non-empty strings" above. Each entry is an object with exactly `field`, `cause` ("not_assessed" or
+  "no_access") and `reason`. g92 now has such an entry. g93 and g94 name the new sentences. The three answers do not
+  change. h05-h12 (`gen06c.py`) test the entries. The empty array stays valid (g91).
+- **A key is opaque** (-06 Section 2.2, 23 Dec 2026). -06 now says what opaque means: the characters of the key tell a
+  reader nothing about the claim, the evidence or a party. 61 keys of our own test records named the case, and some named
+  its answer. Konrad Gruszka found the first one. `tools/carry_opaque.py` gave each of them a random key. The file
+  `tools/issuer_keys.json` is the issuer's list: the old key, and the new one. It shows how an issuer finds its own record
+  again. A real issuer keeps that list private. The tool also named the revision in two format URIs.
+  It gave `not_checked` true entries in the records of Appendix A and of three examples. `appendix_a2_rule.py` now compares
+  its two digests as strings, as Appendix A.2 says. `tools/compare_answers.py` over 369 cases: every answer is equal.
+  `python3 tools/carry_opaque.py --check <files>` exits 1 when a record has a key of another form.
+- **What these test records do not show.** They are test material. In most of them `not_checked` is empty. A tool
+  put the empty list there, and it is not a statement about what was checked. In most of them `model` is "none", which names no program. Do not copy
+  these two values. -06 Section 2.2 says what an issuer writes. The generators of earlier revisions, `appendix-objects.json`
+  and the records of other parties keep the old keys and names.
+- **Every field, changed in turn** (`tools/every_field.py`, 23 Dec 2026). Three signed records: a version 1, a version 2 and
+  a record that cites another verdict record. An altered record is refused where the change breaks the form. Otherwise it is
+  held (-06 Section 3). None is released. A SCITT container is not covered, because this checker holds no rule for one.
+- Cases that other readers gave (`gen06d.py`): h25 (Raghuvar Karthik Durga) has a child hop that names another parent.
+  h26-h28 (Songbo Bu) have pointers that RFC 6901 does not allow. h29-h31 (Takao Sato) have a receipt that is first
+  missing, and later present but late.
+- `examples/effective-authority` has the six cases built from the two that Sankarshan Mukhopadhyay suggested.
+- **A record of an earlier revision** (-06 Sections 4.2, 4.4 and 4.5, 22 Dec 2026). `vrcheck.py` can also implement
+  -05. It then runs `revisions/vrcheck_05.py`, which is `vrcheck.py` of commit bfc9ffe, byte for byte. A case says so
+  with the member `revisions_held`. Without it, the checker implements only -06, and a -05 record is refused (g98,
+  h14). Every report names the revision used. The policy member `earliest_revision` states the earliest revision that
+  the checker accepts. h13-h20, h23 and h24 test this.
+- **The key that bound the record** (-06 Section 3). In h21 the key belongs to the writer: released. In h22 it belongs
+  to another party: held, although steps 1 to 3 PASS.
+- **The digest of the payment request** (draft-wright-payment-verdict-intent-01 Sections 3.7 and 3.8).
+  `examples/payment-binding-01` has nine cases and a small check of that one binding. It is a stopgap. It retires when
+  a checker of the payment rules is public.
+- **A digest's member name names its rule** (-06 Section 2.2). An evidence entry that gives its digest under another
+  name than `sha256` FAILs step 2 (g95). The same record with `sha256` is released (g96).
+- **Rule results are not states** (-06 Sections 1.3, 4.4 and 5; d06-d10; `held/merchant_case.py`). The merchant case
+  names its five outcomes as rule results. A record with the rule result question-open or evidence-missing is
+  released (d06, d08). A record that states "held" where the rule gives question-open is refused at step 3 (d07). A
+  record whose rule result is the string "held" is released (d10). Cited evidence that the checker does not hold
+  makes it held (d09).
+- **Dependence covers a stop before two versions** (-06 Section 7.1, r67). A retraction affects
+  the versions its walk reaches and, where the walk stops before two versions, both of them and each lower version.
+  One that cites a version it affects depends on itself. The reference checker follows this. Under the earlier rule
+  it relied on such a retraction although the retraction's own citation was one that it held (r67). No earlier case
+  changes its answer. r30 names the new sentence.
+- **p08 is not run by the seal tool.** Its items are handed over by URL and SHA-256 (`proposals/run.py`); the seal
+  tool reads them only from `proposals/p08-evidence` (or `$P08_EVIDENCE`), which this repository does not hold. So
+  its commitment is counted as not checked, with the 72 blind cases.
 - **run_all.py checks decided_by without a reveal** and once per draft (`--draft` can be given more than once). Before,
   the check ran only with `--reveal`, so a public run reported "found 0, not found 0" whatever the cases said.
 
@@ -534,7 +660,9 @@ it is not draft text.
   and not the record's integer rule. The text does not say which.
 - **O-13 Values of v and kind.** -02 defines one v and two kinds, plus private `x-` kinds. This checker refuses any
   other v (g26) and reads any non-empty kind. The reading: "A record whose v is not "verdict-record/1" is refused before
-  any step; a kind that is neither defined here nor private is read, and only step 1 depends on it."
+  any step; a kind that is neither defined here nor private is read, and only step 1 depends on it." -06 Section 2.2
+  states it, with the value "verdict-record/2". g26 used "verdict-record/2" as its other value, so it now uses
+  "verdict-record/3"; its answer does not change.
 - **O-14 The claim's shape.** The reading, for Section 2.3: "body.claim is required; a claim with both text and ref, or
   with neither, is refused before any step." (g28, g30; this checker reads a body without claim, since -02 does not
   say it is required.)
@@ -544,3 +672,4 @@ it is not draft text.
 The vectors, the reference checker and Sencor's own rule module `held/sencor_own_decisions_v1.py` are offered under
 the BSD 3-Clause Licence (the Revised BSD Licence), the terms the IETF uses for code components. The copyright holder
 is Sencor AI, S.L. The full text is in `LICENSE`.
+The files under `contributions/` belong to their authors. Each folder there has its own `LICENSE`.

@@ -22,6 +22,7 @@ g89  The receipt cites the approval, and 12000 cents were paid. The record state
 change their words, not their meaning. This generator repoints c11, g31, g36 and h01 to the -06 sentence. Their records
 and their answers do not change.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64
 import hashlib
 import json

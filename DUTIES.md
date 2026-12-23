@@ -64,5 +64,17 @@ issuer's SHOULD), Section 2.2 "an issuer SHOULD bind an input to evidence" (line
 and Section 6's statements about issuers. Section 6's duties for a checker are D26 and the absence of any step that
 reads supersedes (g23).
 
-Count: 43 duties. Before: 24 met, 8 partly, 11 not met. After: 43 met, 5 of them resting on a reading the text does
+D44 (-06, 18 Dec 2026), not in the -02 table above: -06 Section 4.4, "The report repeats the record's
+not_checked list, as the issuer's statement." Met. Tested by run_all.py over every report whose record has a
+not_checked array, and by g92, whose list has an entry.
+
+D45 (-06, 22 Dec 2026): Section 4.4, the report names the revision of the document whose rules the checker used. Met.
+Tested by run_all.py over every report, and by h13-h18, h20 and h24, whose answers have the field revision_used.
+
+D46 (-06, 22 Dec 2026): Section 4.2, a checker that also implements an earlier revision checks a record of that revision
+by its rules. Met for -05. Tested by h13, h16, h18 and h24, and by h14, whose checker implements only -06.
+
+D47 (-06, 22 Dec 2026): Section 4.5, the policy member earliest_revision. Met. Tested by h15, h16, h19, h20 and h23.
+
+Count: 43 duties of -02, and D44 to D47 of -06. Before: 24 met, 8 partly, 11 not met. After: 43 met, 5 of them resting on a reading the text does
 not settle (D24 O-3, D41 O-1, D42 O-2, D11 O-13, D17 O-14), stated in the README's open points.

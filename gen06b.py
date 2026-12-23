@@ -22,6 +22,7 @@ Two report members are added for Section 7 (README, "Retraction cases"): "retrac
 lists, and "differs_without_retraction", the number of adjacent held version pairs whose results differ where the
 later one does not retract (Section 7.4). Both are absent when no step ran.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64
 import hashlib
 import json

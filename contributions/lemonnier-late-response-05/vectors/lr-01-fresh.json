@@ -1,0 +1,28 @@
+{
+ "decided_by": "The result of the re-run MUST equal check.result as a JSON value.",
+ "description": "The response names T2, the current attempt. The rule gives current_attempt, as the record states.",
+ "evidence_items": [
+  {
+   "b64": "eyJhdHRlbXB0IjoiVDIiLCJvdXRjb21lIjoic3VjY2VzcyIsInJlcXVlc3Rfc2hhMjU2IjoiNmJjNWI2MWI4MDdmNzMyMGJjOGU0MTUzYTk5MjhhYjcyYjBkZDA0NmM3MzZhZDE3Mjk2ZmQ0ODQzNzU1M2EzNCJ9"
+  },
+  {
+   "b64": "eyJhdHRlbXB0cyI6W3siaWQiOiJUMSIsInJlcXVlc3Rfc2hhMjU2IjoiNmJjNWI2MWI4MDdmNzMyMGJjOGU0MTUzYTk5MjhhYjcyYjBkZDA0NmM3MzZhZDE3Mjk2ZmQ0ODQzNzU1M2EzNCJ9LHsiaWQiOiJUMiIsInJlcXVlc3Rfc2hhMjU2IjoiNmJjNWI2MWI4MDdmNzMyMGJjOGU0MTUzYTk5MjhhYjcyYjBkZDA0NmM3MzZhZDE3Mjk2ZmQ0ODQzNzU1M2EzNCJ9XSwiY3VycmVudCI6IlQyIn0="
+  }
+ ],
+ "name": "lr-01-fresh",
+ "policy": {
+  "citation_depth": 2,
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "verdict-record/1"
+  ],
+  "judgement_kinds": [
+   "model-decision"
+  ]
+ },
+ "policy_sha256": "a6f21d27980da11f4b426ea6f785f4c7db094dbb50e20d128b3c7c7aba1c25aa",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMjBUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhpcyBzdWNjZXNzIHJlcG9ydCBjb25jZXJucyB0aGUgY3VycmVudCBhdHRlbXB0LiJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImF0dGVtcHRzIjp7ImV2aWRlbmNlIjoxLCJwb2ludGVyIjoiL2F0dGVtcHRzIn0sImN1cnJlbnQiOnsiZXZpZGVuY2UiOjEsInBvaW50ZXIiOiIvY3VycmVudCJ9LCJyZXNwb25zZSI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6IiJ9fSwicmVzdWx0IjoiY3VycmVudF9hdHRlbXB0IiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6cmVzcG9uc2UtY2xvc2VzLWF0dGVtcHQ6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJmNTBkNWFmMDMwZTg2NzIwMTM1YjlkYjg0MjcwNTFlMjJhYjMxYzE1ZTg1ZTAxZDAzYTcyNjc4OTM1OTQ4ZDgyIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiOWQyZDRlOWVjYWI3YTgwOTFhMWQ0YzE1ZWY0ZDUyNzFlOTE3NDljODFjZDk2ZGE1ZGI0NGFkNTMzNjNiYzUzYiJ9XSwia2V5Ijoiay0wMDA1Iiwia2luZCI6ImNoZWNrLXJ1biIsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+ "record_sha256": "bc447777b1e481ba26f27532bf795b340265f5526b9c5092311b5b6151dfaf58",
+ "section": "draft-wright-verdict-record-05 Section 4.3",
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z"
+}

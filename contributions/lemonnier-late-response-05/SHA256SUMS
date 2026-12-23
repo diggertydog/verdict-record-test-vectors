@@ -1,0 +1,10 @@
+e47c07f841148f83fac160bc6a9d75b92a8a2b0cef7f4940938c674c7fd930d1  ./expected.json
+3b6be9fdba9a057f6729d9efbd0a37a574fa667c2cda44a9677581b47a099294  ./generate.py
+98f752629e6ecdbd4fe2b8ca42ec51777e179d78a2d07f5cf03eaa06af461bee  ./README.md
+9f63eec488857d5deaa9f6fbf4fe4efee68e64963df1152917ac3f86af3decd3  ./rule_response_closes_attempt.py
+6331ea915a5edbd3fb40f8701bc868d322a5dca4fdf81bce77ac608e71f38b1c  ./vectors/lr-01-fresh.json
+ea16e35adf881eddfd5c275f79f363fe11dc0d4c85c15313e1c6cb072aa25d47  ./vectors/lr-02-late.json
+51ad374dcdfffe6648d3a7a88835cc24837f6a7d64ffcc160e5346cf91aa109a  ./vectors/lr-03-unbound-declined.json
+5f6d3dc131e2f7a88f1eac313ca03b274b4d6f7de1908d9437eb9275fcc579ca  ./vectors/lr-04-unbound-claimed.json
+9def1b76f0f04bc578ce68af5321334d04a3fd2df6ef47579572455c5a745d8c  ./vectors/lr-05-wrong-request.json
+1c3ffbfbf53f6f1b590c17c9e875a2ddf6aa367a49fb3c6d055a1301b7991aee  ./vectors/lr-06-response-not-held.json

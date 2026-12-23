@@ -14,7 +14,7 @@
    anchor of the draft. A commit the draft names that is not in this repository is listed as another repository's,
    for a check outside this one; it is not counted as present.
 
-Exit 0 when nothing is absent. Written 28 Nov 2026 (verdict-record-04-ready leg), after the -03 text and this
+Exit 0 when nothing is absent. Written 28 Nov 2026, after the -03 text and this
 README each named a file the repository never held (related-work.md; draft-wright-verdict-record-03.xml).
 Stopgap: neither repository runs this on a commit by itself; run_all.py runs it, and so does the -04 working copy's
 pre-commit hook. It retires when this repository runs `run_all.py --draft` on every push.
@@ -40,6 +40,11 @@ TOK = re.compile(r"(?<![\w/.:-])((?:\.\./)*(?:[\w.-]+/)*[\w-][\w.-]*\." + EXT + 
 # (a usage line names an argument the caller supplies).
 OUT, ELS, RUN, ARG = "OUTPUT", "ELSEWHERE", "RUN_INPUT", "PLACEHOLDER"
 ELSEWHERE = {
+    ("examples/agent-authority-01/README.md", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-01/build.py", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-01/check.py", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-01/held/agent_authority_01.py", "examples/agent-authority/held/agent_authority.py"): (ELS, "the -00 module, on branch agent-authority-final, named with it"),
+    ("examples/payment-binding-01/check.py", "draft.txt"): (ARG, "the caller gives the path of the draft's text"),
     ("README.md", "verdict.py"): (ELS, "Laurent Lemonnier's checker, in dps-scitt-decision-layer, named with it"),
     ("blind-checker.py", "blind/impl/readings.md"): (RUN, "the -01 blind checker names its own input; the README says it is kept as written; its readings are blind-checker-readings.md here"),
     ("examples/README.md", "adapters/pria_reference.py"): (ELS, "in Laurent-Lemonnier/agent-evidence-matrix at 45fe4b1e2"),
@@ -74,6 +79,8 @@ ELSEWHERE = {
     ("gen05.py", "1.0.0.py"): (OUT, "a line break inside held/impl/at_least-1.0.0.py, which exists"),
 }
 
+
+GIVEN = ("examples/verdict-record-cites-V1-good/",)      # from Konrad Gruszka, kept byte for byte
 
 # Paths a draft names that are in another repository, named with it in the same sentence: path -> why.
 DRAFT_ELSEWHERE = {
@@ -128,7 +135,8 @@ def _py_text(path):
 def repo_problems(root=HERE):
     """Returns (absent, stale, counted): absent = [(file, token, line)], stale = unmatched ELSEWHERE keys."""
     files = _tree_files(root)
-    names = {os.path.basename(f) for f in files}
+    # A name in prose resolves to a file of our own. A folder that another party gave whole resolves only its own names.
+    names = {os.path.basename(f) for f in files if not f.startswith(GIVEN)}
     absent, seen, counted = [], set(), 0
     for rel in sorted(files):
         p = os.path.join(root, rel)
@@ -149,7 +157,8 @@ def repo_problems(root=HERE):
                 # A command or usage line runs from a directory, so its file must resolve exactly. Prose can name a
                 # module by its file name alone ("a module under held/"), which resolves by name anywhere.
                 command = bool(COMMAND.search(line.strip())) or "Usage:" in line
-                if exact or (not command and os.path.basename(t) in names):
+                if exact or (not command and (os.path.basename(t) in names or rel.startswith(GIVEN) and any(
+                        f.startswith(GIVEN) and os.path.basename(f) == os.path.basename(t) for f in files))):
                     continue
                 if (rel, t) in ELSEWHERE:
                     seen.add((rel, t))
@@ -203,7 +212,7 @@ def draft_problems(xml_path, root=HERE, at="HEAD"):
     for v in sorted(set(re.findall(r"\b([a-h]\d\d|p\d\d)\b", text))):
         rows.append(("vector", v, v in vnames, vnames.get(v, "no vector file of that name at %s" % at)))
     # A path inside a URL of another repository or host is that repository's, not a pointer into this one
-    # (finding ee7b617b): such URLs are taken out of the text before the path scan; URLs into this repository stay.
+    #: such URLs are taken out of the text before the path scan; URLs into this repository stay.
     own_text = re.sub(r"https?://[^\s<>\"')\]]+", lambda m: m.group(0) if m.group(0).startswith(REPO_URL) else " ", text)
     for p in sorted(set(re.findall(r"\b((?:examples|held|proposals|interop|scitt-composition|drafts|handoff-record-replay)"
                                    r"/[\w./-]*[\w-])", own_text))):

@@ -13,6 +13,7 @@ and is NOT computed by any checker. decided_by is the -04 sentence that decides 
 4. Section 2.1, member names outside ASCII (a19, a20): Alex Konviser asked for non-BMP names; Xinghua Zhao measured
    why the restriction matters.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64
 import hashlib
 import json

@@ -4,6 +4,7 @@ As in gen.py, each vector's expected outcome is written here by hand from the dr
 https://www.ietf.org/archive/id/draft-wright-verdict-record-02.txt it rests on and the duty ids of DUTIES.md, and is
 NOT computed by the reference checker. gen.py (the -01 vectors a01-f01) is unchanged.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64
 import hashlib
 import json

@@ -18,7 +18,7 @@ DIGEST = re.compile(r"[0-9a-f]{64}")
 def _obj(b):
     try:
         o = json.loads(b.decode("utf-8"))
-    except (UnicodeDecodeError, ValueError):
+    except (UnicodeDecodeError, ValueError, RecursionError):
         return None
     return o if isinstance(o, dict) else None
 

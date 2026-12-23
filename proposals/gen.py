@@ -9,6 +9,7 @@ Each case states three things, by hand, and none is computed by a checker:
 
 Run from the repository root:  python3 proposals/gen.py
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), ".."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64, hashlib, json, os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)))
