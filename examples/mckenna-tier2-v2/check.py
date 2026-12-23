@@ -39,5 +39,6 @@ for p in paths:
     found += bool(infound)
     print("%-40s expected %-8s checker %-8s decided_by in her -03: %s" % (v["name"], EXPECTED(v), st,
           "not checked" if infound is None else ("yes" if infound else "NO")))
-print("checker agrees with expected: %d of %d; decided_by sentences found in her -03: %s" % (
-    ok, len(paths), "not checked" if text is None else "%d of %d" % (found, len(paths))))
+print("checker agrees with expected: %s; decided_by sentences found in her -03: %s" % (
+    "not compared (sealed; give --reveal)" if REVEAL is None else "%d of %d" % (ok, len(paths)),
+    "not checked" if text is None else "%d of %d" % (found, len(paths))))
