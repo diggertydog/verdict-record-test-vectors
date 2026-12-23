@@ -70,3 +70,6 @@ To compare with Laurent's replay, clone his repository at `45fe4b1e2` and fetch 
 
 The vector, the three rules and the expected answers are Laurent Lemonnier's. The point that a reference must name
 its digest rule is also Thomas Meister's (SCITT list, 26 Nov 2026).
+
+The rule names no result for a statement whose bytes are not a COSE_Sign1. Section 4.3 of -06 asks for one. The three cases
+do not reach that input.

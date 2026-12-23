@@ -7,6 +7,7 @@ statement.cose: https://ts.isoluce.net/entries/ab776ad42a389176a3ba879e5381e73f8
 vectors.json:   https://raw.githubusercontent.com/Laurent-Lemonnier/agent-evidence-matrix/45fe4b1e2/records/pria-reference/vectors.json
 Each is kept only if its SHA-256 is the one pinned below. The cases embed both items, so check.py needs no network.
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), "../.."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64, hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
