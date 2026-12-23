@@ -2,8 +2,8 @@
   "name": "r02-retracts-not-boolean",
   "section": "draft-wright-verdict-record-06 Section 2.2",
   "description": "A version 1 record whose body has retracts \"yes\". Section 2.2 refuses it before any step.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJyZXRyYWN0cyI6InllcyIsInZhbHVlIjo1fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZGI4NTVmY2U4OTg2ZTlhYjQ4MjcwYTgxZjZmNDBhMzFkOTI2OTZmNzViNWNhOTgzZWQ5YjdmMDg5YWRmMDZjNyJ9XSwia2V5Ijoiay1hIiwia2luZCI6ImNoZWNrLXJ1biIsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoid3JpdGVyLmV4YW1wbGUifQ==",
-  "record_sha256": "8b3c5452eb86b72a6110d5d6702c32382bbc5d725a38d1f6e201966c39c15757",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJyZXRyYWN0cyI6InllcyIsInZhbHVlIjo1fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZGI4NTVmY2U4OTg2ZTlhYjQ4MjcwYTgxZjZmNDBhMzFkOTI2OTZmNzViNWNhOTgzZWQ5YjdmMDg5YWRmMDZjNyJ9XSwia2V5Ijoiay1hIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3cml0ZXIuZXhhbXBsZSJ9",
+  "record_sha256": "fb4f1646d44001640a538f088459e816ff24d6088311d563bcd460f35932578d",
   "evidence_items": [
     {
       "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
@@ -16,11 +16,11 @@
     ],
     "formats": [
       "urn:example:verdict-record:format:opaque",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "a6f21d27980da11f4b426ea6f785f4c7db094dbb50e20d128b3c7c7aba1c25aa",
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [
