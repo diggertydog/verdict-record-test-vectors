@@ -1,0 +1,34 @@
+{
+  "name": "g95-entry-digest-under-another-name",
+  "section": "draft-wright-verdict-record-06 Section 2.2",
+  "description": "The evidence entry gives the SHA3-256 digest of the item under the name sha3-256, in place of sha256. The entry breaks Section 2.2 inside evidence, which step 2 reads: FAIL at step 2, refused.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEzLTI1NiI6IjIyNWI4MThjOGM4Zjk2OTJiNDJkM2U2ZjVhMTU4NTI4NTRlY2E4MDRlNWY3YThkOGRjMmQ5MGY5ODJiZTgzNTAifV0sImtleSI6IjhhNGZhYzVkYTMyODU4ZjEwOWJjYWE0NmRkNjVkZWJmIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
+  "record_sha256": "29be08c3f0fcb5b1cd890a807d550f8ab8f93fba3f93ee2d0cab57c60c5ed559",
+  "evidence_items": [
+    {
+      "b64": "ZXZpZGVuY2UgaXRlbSBvbmU6IGFuIG9wYXF1ZSB0ZXN0IGl0ZW0="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "03e2abbfd7f0a621f4612e54fcfb742cb53ba4a34bce9c471f6dc4208f376ff9"
+  },
+  "decided_by": "An entry that gives its digest under another name breaks this section."
+}
