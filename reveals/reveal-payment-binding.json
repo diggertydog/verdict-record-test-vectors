@@ -1,0 +1,68 @@
+{
+ "cases": {
+  "b01-same-request": {
+   "answer": {
+    "item_5_holds": true,
+    "state": "released"
+   },
+   "salt": "28a8fda00ead928ee85049a25993dfd6a4d0e1862619c4d084ac0925da4c32b8"
+  },
+  "b02-another-request": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "05b3a040a63b80fd270cab9494b09933ffc1b9c53f055c0cc0f802afdc391bf1"
+  },
+  "b03-no-digest": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "6b42b1f3abcefa4f27faf0323f2da31b606b203f9dabaa383fe355dcb5422410"
+  },
+  "b04-uppercase-digest": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "2bf2f88c9f3838df43c4dbb77eee2a91cbcc97ebee1a2431ab8b175f23982aad"
+  },
+  "b05-another-member": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "e816b576e037a4b2ec4d8d4cf349b2e136011d345fdb7bba4d8760ff26610464"
+  },
+  "b06-another-id": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "0358c24fd5a0da890c7686c8633eaeb75375815a39dcd664dafc3da9b898ec30"
+  },
+  "b07-no-object": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "40c40319691ba84b6762493f058ed43f990b7f1f6266f27860170c837c396519"
+  },
+  "b08-record-05": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "6258ad0ba6c97f8672d284fdbdab84e1890ac98a6e155bc9faf2b230c3607173"
+  },
+  "b09-request-not-canonical": {
+   "answer": {
+    "item_5_holds": false,
+    "state": "released"
+   },
+   "salt": "22c2851d4cc0d93c71730710be71846f37dde879477ed12b9cc0776801a1b62a"
+  }
+ },
+ "v": "vectors-answer-commitment/1"
+}

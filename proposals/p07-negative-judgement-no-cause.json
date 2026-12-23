@@ -3,8 +3,8 @@
   "proposal": "V13-10 a refusal or held verdict carries its cause",
   "open_question": "Should a negative judgement (a refusal) be required to cite at least one item it rests on, so a bare 'deny' cannot be released?",
   "description": "A model decision refuses a request, by judgement, and cites no evidence at all.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiZXhhbXBsZS1tb2RlbCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgYWdlbnQncyByZXF1ZXN0IHRvIHNlbmQgdGhlIHBheW1lbnQgaXMgYWxsb3dlZC4ifX0sImNoZWNrIjp7InJlc3VsdCI6ImRlbnkiLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbXSwia2V5Ijoiay0wMDAxIiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzEiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
-  "record_sha256": "bbca769acf4a8b929ee5d2bf2fd44e135c0e10114a9bfeb0dd199e9f84d4abc0",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiZXhhbXBsZS1tb2RlbCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgYWdlbnQncyByZXF1ZXN0IHRvIHNlbmQgdGhlIHBheW1lbnQgaXMgYWxsb3dlZC4ifX0sImNoZWNrIjp7InJlc3VsdCI6ImRlbnkiLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbXSwia2V5Ijoiay0wMDAxIiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
+  "record_sha256": "3d061eb5646c02c0698b1dfe9a41d3fc75dc3cf95011ba3713c2c027cbde5d83",
   "evidence_items": [],
   "upper_time_bound": "2026-11-01T12:00:00.000000Z",
   "policy": {
@@ -14,13 +14,13 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1",
+      "verdict-record/2",
       "urn:example:verdict-record:format:provider-attestation",
       "urn:example:verdict-record:format:inference-proof"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "8d5b558e3aee9d0c2eaeb5cbb55edfb17c6bbb321298aa19ce7a33a7b452366b",
+  "policy_sha256": "1be911f5e386bd950d1cc7fdb0a2f30aca8f535ea78f0f4c3974365fce2dfb3f",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [

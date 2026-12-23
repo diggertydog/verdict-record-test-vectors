@@ -3,8 +3,8 @@
   "proposal": "V13-08 erasure receipt; V13-05 cross-border fingerprints",
   "open_question": "Should a salted commitment be an evidence format in its own right, so a record can point at personal data without carrying it, and only a party holding the salt can check what it points at?",
   "description": "A record of a completed forget request cites a commitment to the item, not the item. The checker's policy does not list the salted-commitment format.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIGZvcmdldCByZXF1ZXN0IHdhcyBjYXJyaWVkIG91dCBpbiB0aGUgc3RvcmVzIGNvdmVyZWQuIn19LCJjaGVjayI6eyJyZXN1bHQiOiJlcmFzdXJlLWNvbmZpcm1lZCIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpzYWx0ZWQtY29tbWl0bWVudCIsInNoYTI1NiI6IjVkMGEwYjRmMWI4ZGRkNmJmODdkNmZjZGM0ZjE2YjZlODk3NzQzM2EyYjk0YjY5OGE3ZjE1MmJlZGE1YjEyMzAifV0sImtleSI6ImstMDAwMSIsImtpbmQiOiJtb2RlbC1kZWNpc2lvbiIsInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
-  "record_sha256": "123bfc3279eda757e1bd435cf0d31aa53322cb6492b12ddb53b0757759cbfcef",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6ImV4YW1wbGUtbW9kZWwiLCJtb2RlbF92ZXJzaW9uIjoiMSIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIGZvcmdldCByZXF1ZXN0IHdhcyBjYXJyaWVkIG91dCBpbiB0aGUgc3RvcmVzIGNvdmVyZWQuIn19LCJjaGVjayI6eyJyZXN1bHQiOiJlcmFzdXJlLWNvbmZpcm1lZCIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpzYWx0ZWQtY29tbWl0bWVudCIsInNoYTI1NiI6IjVkMGEwYjRmMWI4ZGRkNmJmODdkNmZjZGM0ZjE2YjZlODk3NzQzM2EyYjk0YjY5OGE3ZjE1MmJlZGE1YjEyMzAifV0sImtleSI6ImstMDAwMSIsImtpbmQiOiJtb2RlbC1kZWNpc2lvbiIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
+  "record_sha256": "6367514e0174449652c626f1c157526f7dafdca05da1c5c85c1341d4910e0d7e",
   "evidence_items": [
     {
       "b64": "eyJjb21taXRtZW50IjoiYmIzODc5MjVhZWE0Nzc3MWRiN2M2NDRmMzg4OTkyNWRiZjU3MGIwYmM1ODk3NDNjODgwZTJlMTI1MzI5ODYwNSIsInByb2JlX3JlY292ZXJlZCI6ZmFsc2UsInNjaGVtZSI6InNoYTI1NihzYWx0fHxpdGVtKSIsInN0b3Jlc19jb3ZlcmVkIjpbImNoYXQtbG9nIiwibWVtb3J5LXN1bW1hcnkiLCJ2ZWN0b3ItaW5kZXgiXX0="
@@ -18,13 +18,13 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1",
+      "verdict-record/2",
       "urn:example:verdict-record:format:provider-attestation",
       "urn:example:verdict-record:format:inference-proof"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "8d5b558e3aee9d0c2eaeb5cbb55edfb17c6bbb321298aa19ce7a33a7b452366b",
+  "policy_sha256": "1be911f5e386bd950d1cc7fdb0a2f30aca8f535ea78f0f4c3974365fce2dfb3f",
   "answer_commitment": {
     "method": "vectors-answer-commitment/1",
     "fields": [
