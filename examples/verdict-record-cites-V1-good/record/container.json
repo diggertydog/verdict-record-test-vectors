@@ -1,0 +1,8 @@
+{
+ "kind": "detached-ed25519-signature",
+ "algorithm": "Ed25519",
+ "writer": "checker.example",
+ "public_key_b64": "QyBRJlCF8r2+YZ5/QKUUm0/VSMwYRqHNU9/Y20mVXeo=",
+ "record_sha256": "396afc68dc367b8035652243855c50e288d223729f8dc7299d6c0dd943be6133",
+ "signature_b64": "t1uZLzTjxPYa+ftTOUQ+10OkCOTHy84sy7OAlqKtH8lItGWdeXY8WDJUYvGrHedBq8K3DevPfn9GUmmtwN0HBw=="
+}
