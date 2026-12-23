@@ -3,7 +3,7 @@ compares each with its expected answer. Also checks, over every report, the repo
 D39 (lines 453-457: no word that speaks for the whole record; a summary line naming the state and every step) and
 D40 (lines 459-463: the upper time bound and the policy's digest over its canonical form are stated).
 
-Usage: python3 run_all.py [--reveal <reveal json>] [--draft <draft xml> ...]   (-03 as posted: drafts/draft-wright-verdict-record-03.xml)
+Usage: python3 run_all.py [--reveal <reveal json> ...] [--draft <draft xml> ...]   (-03 as posted: drafts/draft-wright-verdict-record-03.xml)
        From 30 Nov 2026 the cases publish each expected answer only as a commitment (README, "Answers as
        commitments"). Without --reveal this runs every vector and checks every report's duties, and compares no
        answer; tools/answer_seal.py writes the answers and checks them against the commitments. With --reveal (the
@@ -34,6 +34,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,6 +80,17 @@ def report_problems(v, got):
         c = None
     if isinstance(c, dict) and isinstance(c.get("environment"), dict) and got.get("record_check_environment") != c["environment"]:
         out.append("4.4: the record's check.environment is not repeated")
+    # -06 Section 4.4: "The report repeats the record's not_checked list, as the issuer's statement."
+    try:
+        nc = json.loads(base64.b64decode(v["record_b64"])).get("not_checked")
+    except (ValueError, AttributeError):
+        nc = None
+    # A record checked by the rules of -05 has no such member that the report could repeat.
+    if got.get("revision_used") == "draft-wright-verdict-record-06" and vrcheck.not_checked_ok(nc) and got.get("not_checked") != nc:
+        out.append("4.4: the record's not_checked is not repeated")
+    # -06 Section 4.4: "The report names the revision of this document whose rules the checker used"
+    if got.get("revision_used") not in ("draft-wright-verdict-record-05", "draft-wright-verdict-record-06"):
+        out.append("4.4: the revision used is not named")
     return out
 
 
@@ -111,7 +123,10 @@ def main():
     draft = drafts or None
     reveal = None
     if "--reveal" in sys.argv:
-        reveal = json.load(open(sys.argv[sys.argv.index("--reveal") + 1], encoding="utf-8"))["cases"]
+        reveal = {}                        # --reveal can be given more than once
+        for i, x in enumerate(sys.argv):
+            if x == "--reveal":
+                reveal.update(json.load(open(sys.argv[i + 1], encoding="utf-8"))["cases"])
     plain = answer_seal.plain_answers()
     for rel in plain:
         print("PLAIN ANSWER", rel, "(seal it: tools/answer_seal.py seal <reveal outside this repository>)")
@@ -181,7 +196,21 @@ def main():
                 print("DRAFT POINTER ABSENT %s %s (%s)" % (kind, ptr, note))
         print("pointers the draft makes into this repository: %d, present %d, absent %d; other repositories' commits %d"
               % (len(rows), sum(r[2] is True for r in rows), len(dabsent), sum(r[2] is None for r in rows)))
-    return 0 if (agree == len(paths) and not absent and not stale and not dabsent and not plain
+    # The six cases of Laurent Lemonnier, against his own expected.json
+    lr = subprocess.run([sys.executable, "-B", os.path.join(HERE, "tools", "run_late_response.py")], capture_output=True,
+                        text=True)
+    print((lr.stdout or lr.stderr).strip().split("\n")[-1])
+    # -06 Section 3: change every field of a signed record; the test must also fail with a broken check
+    ef = [subprocess.run([sys.executable, "-B", os.path.join(HERE, "tools", "every_field.py")] + a, capture_output=True,
+                         text=True) for a in ([], ["--break-signature"])]
+    if any("No module named 'cryptography'" in e.stderr for e in ef):
+        fields_ok = True
+        print("every field: NOT RUN, it needs the package cryptography")
+    else:
+        fields_ok = ef[0].returncode == 0 and ef[1].returncode == 1 and ef[1].stdout and "released 0" not in ef[1].stdout
+        print("every field: %s\nevery field, signature check broken: %s" % tuple(
+            (e.stdout or e.stderr).strip().split("\n")[0 if e.stdout else -1] for e in ef))
+    return 0 if (fields_ok and lr.returncode == 0 and agree == len(paths) and not absent and not stale and not dabsent and not plain
                  and undecided == 0) else 1
 
 

@@ -17,6 +17,7 @@ Method vectors-answer-commitment/1 (the text a checker needs to reproduce a comm
                                 by their canonical form; null where no step ran (README, "Retraction cases").
        differs_without_retraction  (-06 Section 7.4) how many pairs of adjacent held versions have results that
                                 differ where the later one does not retract, an integer; null where no step ran.
+       revision_used            (-06 Section 4.4) the revision whose rules the checker used, as a document name.
   2. The commitment input is the JSON object
        {"answer": <answer>, "case": <case name>, "fields": <fields, in the order published>,
         "salt": <64 lowercase hex digits>, "v": "vectors-answer-commitment/1"}
@@ -66,10 +67,12 @@ SETS = [
     ("proposals", "proposals/p[0-9][0-9]-*.json", "expected_under_03", ("expected_under_02",)),
     ("mckenna-tier2-v2", "examples/mckenna-tier2-v2/cases/*.json", "expected", ()),
     ("pria-v2", "examples/pria-v2/cases/*.json", "expected", ()),
+    ("effective-authority", "examples/effective-authority/cases/*.json", "expected", ()),
     ("blind", "blind/z[0-9][0-9][0-9].json", "expected", ("plan",)),
+    ("agent-authority-01", "examples/agent-authority-01/cases/*.json", "expected", ()),
 ]
 OPTIONAL = ("body_inputs_read", "not_relied_on", "policy_members_not_used", "rule_ran", "retractions",
-            "differs_without_retraction")
+            "differs_without_retraction", "revision_used")
 
 
 def canonical(x):
@@ -85,7 +88,7 @@ def fields_of(set_name, plain):
     """The members of the answer a case tests, from its plain answer (Sencor side, at sealing)."""
     if set_name in ("mckenna-tier2-v2", "pria-v2"):
         return ["state"]
-    if set_name == "proposals":
+    if set_name in ("proposals", "effective-authority"):
         return ["state", "steps"]
     f = ["state", "named"]
     if plain.get("steps") is not None or plain.get("no_step_runs"):
@@ -119,7 +122,8 @@ def answer_of(rep, fields):
             "body_inputs_read": rep.get("body_inputs_read", []), "not_relied_on": len(rep.get("not_relied_on", [])),
             "policy_members_not_used": rep.get("policy_members_not_used"),
             "rule_ran": (rep.get("rule_ran") or {}).get("ran"),
-            "retractions": rep.get("retractions"), "differs_without_retraction": rep.get("differs_without_retraction")}
+            "retractions": rep.get("retractions"), "differs_without_retraction": rep.get("differs_without_retraction"),
+            "revision_used": rep.get("revision_used")}
     return {k: full[k] for k in fields}
 
 

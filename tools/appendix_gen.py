@@ -25,6 +25,8 @@ reproduces what -02 printed where the objects did not change.
 import argparse, base64, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from tools.carry_opaque import A1_NOT_CHECKED, A2_NOT_CHECKED, issuer_key  # noqa: E402
 
 def C(o):  # canonical form of Section 2.1 (integers only, code-point member order, UTF-8)
     return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
@@ -32,8 +34,9 @@ def C(o):  # canonical form of Section 2.1 (integers only, code-point member ord
 def H(b): return hashlib.sha256(b).hexdigest()
 
 # ---------------------------------------------------------------- the objects
-GRUSZKA_FORMAT = "https://datatracker.ietf.org/doc/draft-gruszka-signed-evaluation-receipts/"
-DURGA_FORMAT = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/"
+GRUSZKA_FORMAT = "https://datatracker.ietf.org/doc/draft-gruszka-signed-evaluation-receipts/04/"
+DURGA_FORMAT = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/01/"
+A2_KEY_05 = "agenttrust/trace/hop-1"      # the key of A.2's record from -02 to -05. -06 says that a key is opaque.
 RECEIPT_TYPE = b"application/vnd.signed-evidence.eval-receipt+json"
 # Pins stated by draft-gruszka-signed-evaluation-receipts-04, Appendix A.3. They are
 # checked against the file, never written into the draft.
@@ -91,12 +94,13 @@ def objects(receipt):
                "made_by": "builder.example"})
     ev_claim = {"format": "application/json", "sha256": H(claim)}
     ev_receipt = {"format": GRUSZKA_FORMAT, "sha256": H(receipt)}
-    a1 = C({"v": "verdict-record/1", "kind": "model-decision", "key": "verdict-0001", "version": 1,
+    a1 = C({"v": "verdict-record/2", "kind": "model-decision", "key": "verdict-0001", "version": 1,
             "supersedes": None, "writer": "verifier.example",
             "actor": {"type": "system", "id": "checker-7", "model": "example-model", "model_version": "1"},
             "act_time": "2026-10-23T10:00:00.000000Z",
             "evidence": [ev_claim, ev_receipt],
             "check": {"rule": "judgement", "result": "supported"},
+            "not_checked": A1_NOT_CHECKED,
             "body": {"claim": {"ref": ev_claim}}})
     o["A.1"] = {"record": a1, "items": [("claim record", "application/json", claim),
                                         ("P1 receipt, draft-gruszka-signed-evaluation-receipts-04 A.2.1",
@@ -106,7 +110,7 @@ def objects(receipt):
                 "issued_at": 1793460000, "expires_at": 1793463600})
     child = C({"granted_scopes": ["mcp:tool:erp.ledger.read"], "issued_at": 1793460000,
                "expires_at": 1793463600, "parent_record_hash": H(parent)})
-    a2 = C({"v": "verdict-record/1", "kind": "check-run", "key": "agenttrust/trace/hop-1", "version": 1,
+    a2 = C({"v": "verdict-record/2", "kind": "check-run", "key": issuer_key(A2_KEY_05), "version": 1,
             "supersedes": None, "writer": "agenttrust-reference-verifier",
             "actor": {"type": "system", "id": "agenttrust-trace-checker", "model": "none", "model_version": "0"},
             "act_time": "2026-10-31T18:00:00.000000Z",
@@ -118,12 +122,22 @@ def objects(receipt):
                                  "parent_scopes": {"evidence": 0, "pointer": "/granted_scopes"},
                                  "child_scopes": {"evidence": 1, "pointer": "/granted_scopes"}},
                       "result": "attenuated_and_linked"},
+            "not_checked": A2_NOT_CHECKED,
             "body": {"claim": {"text": "hop[1] preserves SHA-256 parent_record_hash continuity and "
                                        "monotonic scope attenuation from hop[0]"}}})
     o["A.2"] = {"record": a2, "items": [("parent hop", DURGA_FORMAT, parent),
                                         ("child hop", DURGA_FORMAT, child)]}
-    # Regression: A.2 is unchanged from -02, so the generator must reproduce -02's digest.
-    assert H(a2) == "62017940a8ddddd5ddd7ff46c8ff2a6ce79dfcccb775d767b8dff8db0ebe19ed", H(a2)
+    # Regression: A.2 was unchanged from -02 to -05 (digest 62017940...). -06 adds the required member not_checked
+    # and sets v to "verdict-record/2" (18 Dec 2026). It also gives the record an opaque key and names the
+    # revision of the hop format (23 Dec 2026). So the generator must reproduce -05's record when those four
+    # changes are undone.
+    a2_05 = json.loads(a2)
+    del a2_05["not_checked"]
+    a2_05["v"] = "verdict-record/1"
+    a2_05["key"] = A2_KEY_05
+    for e in a2_05["evidence"]:
+        e["format"] = DURGA_FORMAT[:-len("01/")]
+    assert H(C(a2_05)) == "62017940a8ddddd5ddd7ff46c8ff2a6ce79dfcccb775d767b8dff8db0ebe19ed", H(C(a2_05))
     assert H(claim) == "f4747f1fa1ad63eaad90e41b587794f8f5c82f9215b9a8e23a6c204edabc7d48", H(claim)
     return o
 
