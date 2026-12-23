@@ -10,7 +10,9 @@ another party's checker exists, the example runs it too and reports agreement an
 | `mckenna-tier2-v2/` | Sarah McKenna | built conduct data; her -03 text decides each case | none exists | 20 of 20 as expected; 20 of 20 deciding sentences in her -03 |
 | `../scitt-composition/` | Justin Dobson, Ziya Yetiş | Justin's registered vectors and Ziya's signed digest list | Justin's `verify_vector.py` (receipts and publisher check) | see that directory |
 | `scitt-profile/` | Jon Geater (request) | the four scitt-composition records as SCITT Signed Statements, registered through SCRAPI on scittles; sebbi.pro's MMR Receipts | scitt-cose 0.5.0 (Action State Group); forestrie merklelog 0.7.1 | 4 of 4 pass; sebbi.pro Receipts refused by scitt-cose for vds 3 |
+| `effective-authority/` | Sankarshan Mukhopadhyay | two revocation cases, built over the Appendix A.2 hops | `effective-authority/second_reading.py` (same author, no shared code) | 6 of 6 agree (22 Dec 2026) |
 | `open-issue-9/` | the SCITT common-layer group | the late-correction verdict as registered at sebbi.pro, with its Receipt; Laurent Lemonnier's PRIA V2 statement and Receipt | none | see that directory |
+| `agent-authority-01/` | draft-wright-agent-authority-record-01 (Sencor) | 33 authority records with their items, signed by keys made for the case, with RFC 3161 tokens from DigiCert | none exists | 33 of 33 equal to the sealed answers on 18 Dec 2026 |
 
 Owed and not yet here:
 
