@@ -1,0 +1,178 @@
+{
+ "record": {
+  "state": "released",
+  "steps": {
+   "1": "PASS",
+   "2": "PASS",
+   "3": "PASS"
+  },
+  "refused_by_section": null,
+  "container": "shows the record",
+  "re_run_result": {
+   "content_root": "2e08be4d82c086f229975c73dc8970c53cf844ebbf06782783698949bdb2f972",
+   "failed_at": null,
+   "order": "not established",
+   "result": "pass"
+  },
+  "reason_contains": null
+ },
+ "controls": {
+  "the action bytes are not held": {
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "refused_by_section": null,
+   "container": "shows the record",
+   "re_run_result": null,
+   "reason_contains": "evidence[2]: no item held with this digest"
+  },
+  "the record cites other action bytes": {
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": {
+    "content_root": "2e08be4d82c086f229975c73dc8970c53cf844ebbf06782783698949bdb2f972",
+    "failed_at": "3.2 step 10",
+    "order": "not established",
+    "result": "fail"
+   },
+   "reason_contains": "\"failed_at\": \"3.2 step 10\""
+  },
+  "one bit of the receipt signature is changed": {
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": null,
+   "reason_contains": "evidence[0]: the format's rules are not met (3.2 step 3"
+  },
+  "the evaluation time is the end of the validity": {
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": {
+    "content_root": "2e08be4d82c086f229975c73dc8970c53cf844ebbf06782783698949bdb2f972",
+    "failed_at": "3.2 step 9",
+    "order": "not established",
+    "result": "fail"
+   },
+   "reason_contains": "\"failed_at\": \"3.2 step 9\""
+  },
+  "the record names its writer's own key as the key of the decision maker": {
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": {
+    "content_root": null,
+    "failed_at": "3.2 step 8",
+    "order": "not established",
+    "result": "fail"
+   },
+   "reason_contains": "\"failed_at\": \"3.2 step 8\""
+  },
+  "the record states another content root": {
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": {
+    "content_root": "2e08be4d82c086f229975c73dc8970c53cf844ebbf06782783698949bdb2f972",
+    "failed_at": null,
+    "order": "not established",
+    "result": "pass"
+   },
+   "reason_contains": "the record states {\"content_root\": \"0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "the checker binds the key to another decision maker": {
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "refused_by_section": null,
+   "container": "shows the record",
+   "re_run_result": null,
+   "reason_contains": "evidence[0]: the format's rules are not met (3.2 step 8"
+  },
+  "the checker does not know the writer's key": {
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   },
+   "refused_by_section": null,
+   "container": "the trust anchors do not bind this key to the writer",
+   "re_run_result": {
+    "content_root": "2e08be4d82c086f229975c73dc8970c53cf844ebbf06782783698949bdb2f972",
+    "failed_at": null,
+    "order": "not established",
+    "result": "pass"
+   },
+   "reason_contains": null
+  },
+  "the receipt fails step 7 under its own key, and the anchors hold a second key": {
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "refused_by_section": null,
+   "container": null,
+   "re_run_result": null,
+   "reason_contains": "evidence[0]: the format's rules are not met (3.2 step 7"
+  },
+  "an entry of not_checked has no reason": {
+   "state": "refused",
+   "steps": null,
+   "refused_by_section": "2.2",
+   "container": null,
+   "re_run_result": null,
+   "reason_contains": "not_checked[0] does not have exactly the members"
+  },
+  "an entry of not_checked has an unknown cause": {
+   "state": "refused",
+   "steps": null,
+   "refused_by_section": "2.2",
+   "container": null,
+   "re_run_result": null,
+   "reason_contains": "not_checked[0].cause is not"
+  },
+  "v is \"verdict-record/1\"": {
+   "state": "refused",
+   "steps": null,
+   "refused_by_section": "2.2",
+   "container": null,
+   "re_run_result": null,
+   "reason_contains": "v is not \"verdict-record/2\""
+  }
+ }
+}
