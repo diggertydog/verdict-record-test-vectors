@@ -1,0 +1,39 @@
+{
+ "name": "h26-pointer-tilde-at-end",
+ "section": "draft-wright-verdict-record-06 Appendix A.2",
+ "description": "The pointer of an input ends in \"~\", which RFC 6901 does not allow. The input is not read as absent: step 3 FAILs.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTAtMzFUMTg6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYWdlbnR0cnVzdC10cmFjZS1jaGVja2VyIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6ImhvcFsxXSBwcmVzZXJ2ZXMgU0hBLTI1NiBwYXJlbnRfcmVjb3JkX2hhc2ggY29udGludWl0eSBhbmQgbW9ub3RvbmljIHNjb3BlIGF0dGVudWF0aW9uIGZyb20gaG9wWzBdIn19LCJjaGVjayI6eyJpbnB1dHMiOnsiY2hpbGRfc2NvcGVzIjp7ImV2aWRlbmNlIjoxLCJwb2ludGVyIjoiL2dyYW50ZWRfc2NvcGVzfiJ9LCJwYXJlbnRfZGlnZXN0Ijp7ImV2aWRlbmNlIjowfSwicGFyZW50X2hhc2giOnsiZXZpZGVuY2UiOjEsInBvaW50ZXIiOiIvcGFyZW50X3JlY29yZF9oYXNoIn0sInBhcmVudF9zY29wZXMiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvZ3JhbnRlZF9zY29wZXMifX0sInJlc3VsdCI6ImF0dGVudWF0ZWRfYW5kX2xpbmtlZCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmhvcC1jb250aW51aXR5LWF0dGVudWF0aW9uOnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJodHRwczovL2RhdGF0cmFja2VyLmlldGYub3JnL2RvYy9kcmFmdC1kdXJnYS1hZ2VudHRydXN0LXRyYWNlLXZlcmlmaWNhdGlvbi8wMS8iLCJzaGEyNTYiOiIxMzM2MzM3ZTg4YWRjNjc4NTNiODBiNDk5ODM2MzIxMGRjNWMwNzk3Y2M3YjdjNzIyMTI4Y2VjYzU2YTM4YzE0In0seyJmb3JtYXQiOiJodHRwczovL2RhdGF0cmFja2VyLmlldGYub3JnL2RvYy9kcmFmdC1kdXJnYS1hZ2VudHRydXN0LXRyYWNlLXZlcmlmaWNhdGlvbi8wMS8iLCJzaGEyNTYiOiI4ODg2Nzk1ZDQ0MDNiNWNkODgyMGViODEzZWUwNzI0ZjFkNmQ1ZDM4MzEyNDM2NGIwOWNkYzUwMjA2MzllMDBjIn1dLCJrZXkiOiI5NTJlMmVkMWE1OWE5M2MyNjVlYjMxMTczMTExZjFiYyIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub19hY2Nlc3MiLCJmaWVsZCI6InRoZSBzaWduYXR1cmUgb2YgZWFjaCBob3AiLCJyZWFzb24iOiJUaGUgaG9wcyBjYXJyeSBubyBzaWduYXR1cmUuIn0seyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoidGhlIG90aGVyIGNoZWNrcyBvZiBTZWN0aW9uIDUgb2YgdGhlIGZvcm1hdCIsInJlYXNvbiI6IlRoZSBydWxlIGFwcGxpZXMgaXRlbXMgMiBhbmQgMyBvZiB0aGF0IHNlY3Rpb24gb25seS4ifV0sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYWdlbnR0cnVzdC1yZWZlcmVuY2UtdmVyaWZpZXIifQ==",
+ "record_sha256": "ab7857a4d807f7965aec80160dde459c99bfdb66fb595c4bbd851796c7aa038d",
+ "evidence_items": [
+  {
+   "b64": "eyJleHBpcmVzX2F0IjoxNzkzNDYzNjAwLCJncmFudGVkX3Njb3BlcyI6WyJtY3A6dG9vbDplcnAubGVkZ2VyLnJlYWQiLCJtY3A6bWF4X3Jvd3M6MTAwIl0sImlzc3VlZF9hdCI6MTc5MzQ2MDAwMH0="
+  },
+  {
+   "b64": "eyJleHBpcmVzX2F0IjoxNzkzNDYzNjAwLCJncmFudGVkX3Njb3BlcyI6WyJtY3A6dG9vbDplcnAubGVkZ2VyLnJlYWQiXSwiaXNzdWVkX2F0IjoxNzkzNDYwMDAwLCJwYXJlbnRfcmVjb3JkX2hhc2giOiIxMzM2MzM3ZTg4YWRjNjc4NTNiODBiNDk5ODM2MzIxMGRjNWMwNzk3Y2M3YjdjNzIyMTI4Y2VjYzU2YTM4YzE0In0="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [],
+  "formats": [
+   "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/01/"
+  ],
+  "citation_depth": 0,
+  "inputs_from_evidence_only": true
+ },
+ "policy_sha256": "47b75478321e122e9ab69cc5ecf1e475150bddfb724773af0ff50d87e95f7a5d",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "f102439bd065939b13252a6b4b6ddde7ef3925510c14c5ed780d14eea1785a05"
+ },
+ "hold": [
+  "appendix_a2_rule.py",
+  "appendix_a2_hops_parse_only.py"
+ ],
+ "decided_by": "a pointer that does not resolve;"
+}
