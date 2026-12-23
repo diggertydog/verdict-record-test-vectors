@@ -431,10 +431,13 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   Laurent Lemonnier's `verdict.py` in `dps-scitt-decision-layer` (`interop/verdict-record`), was written from the -02
   text alone. No code of it was read in writing this checker.
 
-## Changes for draft-wright-verdict-record-06 (not posted)
+## Changes for draft-wright-verdict-record-06
 
--06 is not posted. Posting it is Darren Wright's act.
+-06 is posted: https://datatracker.ietf.org/doc/draft-wright-verdict-record/06/. It names the vectors at commit a69e411.
 
+- **A record that cites a decision receipt** (`examples/verdict-record-cites-V1-good/`). It cites the receipt V1-good of
+  draft-gruszka-audit-decision-receipts. Konrad Gruszka checked the case on 23 December 2026, before the posting. The
+  files are the ones that he checked. So the README of that folder still says that -06 is not posted.
 - **The refund case of Jameel Ahmed Siddiqui** (-06 Section 4.3, g86-g89, `gen06.py`). A rule specification now
   states the position of each input relative to the act. The rule reads the order only from the evidence. In the
   example of Section 1.1, nothing cites the approval, so nothing shows that it came before the execution receipt.
