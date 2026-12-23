@@ -70,6 +70,8 @@ The checker agrees with the expected state on 20 of 20 cases. All 20 deciding se
   learns that they match. Per-interval pseudonyms would need a rule that compares derived references.
 - Her open question 6 (the reaction time to accept) is a policy value here (5 s). The example does not answer it.
 - Judgement stays judgement (t2-08, t2-09). The record shows what it rested on, not that it was right.
+- The rule was written to -03 of this draft. It does not meet Section 4.3 of -06: it does not state how it reads a number, the
+  type of each input, or what an absent member means. An overload event with no `reaction_s` counts as a reaction of 0 s.
 - Not tested: signatures, containers, Transparency Service receipts and real data.
 
 ## Run it
