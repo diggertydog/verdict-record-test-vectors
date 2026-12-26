@@ -1,0 +1,2590 @@
+{
+ "cases": {
+  "z001": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z001.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 787162,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "never",
+      "unlisted"
+     ],
+     "step3": "PASS",
+     "t": 113099
+    }
+   },
+   "salt": "0c859855bea8c3e7868c410f1a6489be491357ca14f12233e6857947029cb366",
+   "set": "blind"
+  },
+  "z002": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z002.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 435564,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 186914
+    }
+   },
+   "salt": "a8d57b99428b32d31dda5364e3dd1be6d95a0cf31fffa611743f77a08b92ef77",
+   "set": "blind"
+  },
+  "z003": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z003.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 576569,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 527123
+    }
+   },
+   "salt": "809703558df8d20c8716d9cd1a030dd03f66ac232a34824845d23cedb4a76f35",
+   "set": "blind"
+  },
+  "z004": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z004.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 519964,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "unlisted",
+      "absent",
+      "unlisted"
+     ],
+     "step3": "PASS",
+     "t": 371254
+    }
+   },
+   "salt": "0b8bdcb2a35dc2839aa63ede331af2a696aa7d21d83e18ffa529333491e69621",
+   "set": "blind"
+  },
+  "z005": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z005.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 233182,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "unlisted",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 597328
+    }
+   },
+   "salt": "61ba237744bac766616602612a69d43b219557ddc25013c39256764680e55def",
+   "set": "blind"
+  },
+  "z006": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z006.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 102889,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 270276
+    }
+   },
+   "salt": "f58249db1ab2f074013793238b99fa897468659e07b0e5f8e385eaf7b67b9ddb",
+   "set": "blind"
+  },
+  "z007": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z007.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 782520,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "never"
+     ],
+     "step3": "FAIL",
+     "t": 57637
+    }
+   },
+   "salt": "b7200676acf480cd482f6ff402addfd3a539b1133876a680a87adc870f547e17",
+   "set": "blind"
+  },
+  "z008": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z008.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 48703,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "unlisted"
+     ],
+     "step3": "NOT RUN",
+     "t": 819147
+    }
+   },
+   "salt": "98f263c67a5c5bf891a5211be0039d3dcad2fd134e9646cbb7a9fe9f44ffa66c",
+   "set": "blind"
+  },
+  "z009": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z009.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 399922,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 703730
+    }
+   },
+   "salt": "1f64a536f58e67a5a6433a72d745271b4a2f3814516e58c1cc788834a91fe4b2",
+   "set": "blind"
+  },
+  "z010": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z010.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 584765,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "PASS",
+     "t": 259862
+    }
+   },
+   "salt": "a5415ee9dc2f879d76354f2c534c76b283ef882da2f007a3d4ac96c06ab387ad",
+   "set": "blind"
+  },
+  "z011": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z011.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 608398,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "never",
+      "absent"
+     ],
+     "step3": "FAIL",
+     "t": 661962
+    }
+   },
+   "salt": "fe3bc3d826c4371142474ad011a932f38ce0e5061c82eb5b4c5b15f5b61f40e3",
+   "set": "blind"
+  },
+  "z012": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z012.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 157493,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 416931
+    }
+   },
+   "salt": "f3458411ab3de5ae8cb921b486e493cd46f37c3da5aa3daed0aa2a0f01c9d667",
+   "set": "blind"
+  },
+  "z013": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z013.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 219465,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 611335
+    }
+   },
+   "salt": "6f81e33a910b0f07c3150ad9a88064afae8220ea197530fa9bc2b3184a67d87b",
+   "set": "blind"
+  },
+  "z014": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z014.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 419660,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 425243
+    }
+   },
+   "salt": "4cfc462cd1537ee9d7644c7fe218e505d917410129d4e9d98e379039053ad412",
+   "set": "blind"
+  },
+  "z015": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z015.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 221136,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 497083
+    }
+   },
+   "salt": "c7482c41a0b56f24ef356bdb9403c22f06625409fa63b858b6ad75fcc2745754",
+   "set": "blind"
+  },
+  "z016": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z016.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 822776,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 664680
+    }
+   },
+   "salt": "df56eb7fa64b81a34fa114b7c529a28de282fd68bb9b4c8e6c7010105fcfbe09",
+   "set": "blind"
+  },
+  "z017": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z017.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 375377,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "never"
+     ],
+     "step3": "FAIL",
+     "t": 627665
+    }
+   },
+   "salt": "ebdeb38a8fbc6029f8c2dc64f51aba82c1ca97bc6e8b6784c15a24d682746884",
+   "set": "blind"
+  },
+  "z018": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z018.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 912424,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 740380
+    }
+   },
+   "salt": "5c75713e58686e6640599a96cce89b80792c2d06ad21f1439ee8615b85baed1b",
+   "set": "blind"
+  },
+  "z019": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z019.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 881111,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 809111
+    }
+   },
+   "salt": "e6a9c8a71fd7c5c23870db614b88ea48386001a991d5ed4cd91f71012466ca48",
+   "set": "blind"
+  },
+  "z020": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z020.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 725394,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "absent",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 612962
+    }
+   },
+   "salt": "e01a9a48b43394ecb58427a77460805406e50fc75209a35fc9b49ced5486785d",
+   "set": "blind"
+  },
+  "z021": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z021.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 602707,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 786423
+    }
+   },
+   "salt": "bbc6bde192d07b99b5ebd36cd36bb2d8aeb96e2374dd8b3eca2fd011e8a1c265",
+   "set": "blind"
+  },
+  "z022": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z022.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 157100,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 359110
+    }
+   },
+   "salt": "d3b47e2b3df45ab36b40eab8ce46d227da8789372236e4aa3e39c0f631260336",
+   "set": "blind"
+  },
+  "z023": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z023.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 350595,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 369016
+    }
+   },
+   "salt": "4c8d233c7480f7001ade1021d81cfa63c1111d49e24873c7a16085e4c055fb79",
+   "set": "blind"
+  },
+  "z024": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z024.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 485465,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 850370
+    }
+   },
+   "salt": "57043c3bb148b239bf045a6453ceca351d97865372fd391cdad232b53c2b3237",
+   "set": "blind"
+  },
+  "z025": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z025.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 862104,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 626561
+    }
+   },
+   "salt": "85a602873195e919303274c765d9131a2fd6dbcf283102828e6d926b97d8abdd",
+   "set": "blind"
+  },
+  "z026": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z026.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 706536,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "ok",
+      "ok",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 103015
+    }
+   },
+   "salt": "7ef30da1ab17b4798fa36982bc6f55087604ff50ecffb1b8ca4b484fa41d57bc",
+   "set": "blind"
+  },
+  "z027": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z027.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 861603,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 138603
+    }
+   },
+   "salt": "bb85a711abc26a1d17fc14c556a3668ad0c94320c6e653f2eb3dd3adb70485a6",
+   "set": "blind"
+  },
+  "z028": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z028.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 747801,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "PASS",
+     "t": 529694
+    }
+   },
+   "salt": "5593c330a33d68ed5874734190752c01c30c3d84f933143099573c7e32224dc8",
+   "set": "blind"
+  },
+  "z029": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z029.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 281187,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "NOT RUN",
+     "t": 457367
+    }
+   },
+   "salt": "f2c0c6665b913202b55f6cf9ec3928f3bb9c5c82e96a0093e908386064fde615",
+   "set": "blind"
+  },
+  "z030": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z030.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 207265,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 394472
+    }
+   },
+   "salt": "892d556c96362347af1fdb2f649cc83b7a91347080f68fe61874284ca0c696df",
+   "set": "blind"
+  },
+  "z031": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z031.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 776501,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "unlisted",
+      "ok",
+      "never"
+     ],
+     "step3": "FAIL",
+     "t": 331830
+    }
+   },
+   "salt": "62d6777f3cd5fad4d9338fd421711b4976cfdcd832bcf9e8789a075f47a18c25",
+   "set": "blind"
+  },
+  "z032": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z032.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 163950,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 696411
+    }
+   },
+   "salt": "ab64d8b1d00b86bc513ff955ceae379d69a4c8da59ac1491a166e6d168ca9118",
+   "set": "blind"
+  },
+  "z033": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z033.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 915136,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "absent"
+     ],
+     "step3": "NOT RUN",
+     "t": 127423
+    }
+   },
+   "salt": "0f85ed43ac12ac3068d0fe84d63deebba0cd5f73a69370edc5d182a2251d12cd",
+   "set": "blind"
+  },
+  "z034": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z034.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 830954,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 434493
+    }
+   },
+   "salt": "8266187a786968605fb09994d86a53ccda29d1c92a01ae0777f18ee5b6c0d6cc",
+   "set": "blind"
+  },
+  "z035": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z035.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 811824,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 831885
+    }
+   },
+   "salt": "dec2296619924c0b14f2f04f745f3ce80e1bc6378deaf20606a31c7f255e9b26",
+   "set": "blind"
+  },
+  "z036": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z036.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 771071,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "unlisted"
+     ],
+     "step3": "FAIL",
+     "t": 119136
+    }
+   },
+   "salt": "a2d88705fd9c25fdfe801e5dc710cf500bb4cee8cd86ef9ad401fe69ca8a4846",
+   "set": "blind"
+  },
+  "z037": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z037.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 902912,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never"
+     ],
+     "step3": "NOT RUN",
+     "t": 639865
+    }
+   },
+   "salt": "b9dc8b18c6300785a6c5914840ad9f6fb5bd90829d8756c688b907150e1e71e9",
+   "set": "blind"
+  },
+  "z038": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z038.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 983319,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "unlisted"
+     ],
+     "step3": "PASS",
+     "t": 949864
+    }
+   },
+   "salt": "cae9bff696e9dc10b284a872094f48882a1ecce8c9207e1ad303104d56fdd8b7",
+   "set": "blind"
+  },
+  "z039": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z039.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 173163,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "never",
+      "unlisted"
+     ],
+     "step3": "PASS",
+     "t": 249332
+    }
+   },
+   "salt": "7b5dbbad0dd32622ba80ce5db0ab9e8db9ae0969454edb78f2800d80da5a7a5d",
+   "set": "blind"
+  },
+  "z040": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z040.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 955397,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent"
+     ],
+     "step3": "NOT RUN",
+     "t": 118324
+    }
+   },
+   "salt": "5f38ee28976c69300f4e99c9e9c93b8b12de41a243aa3b2118f4be8427938de3",
+   "set": "blind"
+  },
+  "z041": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z041.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 40983,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "absent",
+      "never",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 15670
+    }
+   },
+   "salt": "591c0c1075d3fc2010de150d84d0a77aaa091714b974d91fc7ba837c74af5a25",
+   "set": "blind"
+  },
+  "z042": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z042.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 48696,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "NOT RUN",
+     "t": 204137
+    }
+   },
+   "salt": "4b40123c98117115554726aa03dc00d18cfb8ae686354d153d4351b33d698272",
+   "set": "blind"
+  },
+  "z043": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z043.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 902957,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 654801
+    }
+   },
+   "salt": "d480e894da2590fd2dcd43ad15ceb6aaffbf9aa38ff0771d5a47cf959c6ac1a9",
+   "set": "blind"
+  },
+  "z044": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z044.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 884598,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 890838
+    }
+   },
+   "salt": "76ff0f5c88c700050b9014f78ace806147091ef79c3cbdbd8386885c5473c850",
+   "set": "blind"
+  },
+  "z045": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z045.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 391685,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "absent",
+      "never"
+     ],
+     "step3": "FAIL",
+     "t": 949006
+    }
+   },
+   "salt": "143e1b1e367fa4fe50a6d0dd654782ae3964ea6c8c8288a5d1fe106cce9e94cf",
+   "set": "blind"
+  },
+  "z046": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z046.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 21554,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "unlisted"
+     ],
+     "step3": "FAIL",
+     "t": 364687
+    }
+   },
+   "salt": "d91b361d45929f3646390ab76ca8068232aa72da9ead537372d349953b29c3ef",
+   "set": "blind"
+  },
+  "z047": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z047.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 107533,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 470044
+    }
+   },
+   "salt": "c30f1421a96819bdc1c82825648a983f571905573fbe0276471278a5aa8a163c",
+   "set": "blind"
+  },
+  "z048": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z048.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 119547,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "absent",
+      "ok",
+      "unlisted"
+     ],
+     "step3": "NOT RUN",
+     "t": 305723
+    }
+   },
+   "salt": "556d516bf61b288d6cc020c3516de54174372a2cbe6b3ef2439efdc995f6e582",
+   "set": "blind"
+  },
+  "z049": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z049.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 680958,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 471388
+    }
+   },
+   "salt": "47c46e32ad46dfec1f24bbac5fc307e741301dbce2605b2c3577518eae625586",
+   "set": "blind"
+  },
+  "z050": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z050.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 107096,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 192981
+    }
+   },
+   "salt": "2bb56dbfcf0b6398fd7072f16c7276dce81672f0fe13c426be80c8bf0fad57b6",
+   "set": "blind"
+  },
+  "z051": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z051.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 99277,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 641686
+    }
+   },
+   "salt": "8c11287356ee925d6dd69d8f33ff2d9c837dc051091c530f7df4bf9c0d52b309",
+   "set": "blind"
+  },
+  "z052": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z052.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 523038,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "unlisted",
+      "never"
+     ],
+     "step3": "NOT RUN",
+     "t": 394218
+    }
+   },
+   "salt": "f44c9542c99d90e7b8e38a4bf7221d1bd4c240519deb842f132e3f64555155af",
+   "set": "blind"
+  },
+  "z053": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z053.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 544272,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 201548
+    }
+   },
+   "salt": "2ff40fa0b094a92a4f29d7a75c909f4f2e2db12e90b1a2d756fa799be8b1e6fe",
+   "set": "blind"
+  },
+  "z054": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z054.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 775178,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 78677
+    }
+   },
+   "salt": "ca14ab7972ea3d3bbf231ad659aee9f3f574fd054915de0336a6809aedb80d78",
+   "set": "blind"
+  },
+  "z055": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z055.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 62619,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "PASS",
+     "t": 423944
+    }
+   },
+   "salt": "a4caa5ae3d3aef918364e791166966cd734dd0a6fa2c8f385da9d47f22d2a106",
+   "set": "blind"
+  },
+  "z056": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z056.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 748758,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 98061
+    }
+   },
+   "salt": "a8d69c6bd5add0ec3944d55ba5516332d73ca48cf10c8bbe17d78f66d74e80f7",
+   "set": "blind"
+  },
+  "z057": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z057.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 810568,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "never",
+      "unlisted"
+     ],
+     "step3": "PASS",
+     "t": 469885
+    }
+   },
+   "salt": "e9512e58d30413af08b814a0b87d1c90b3234ef09bd8df3a6039e14f756067af",
+   "set": "blind"
+  },
+  "z058": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z058.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 822267,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 612428
+    }
+   },
+   "salt": "1e4b552c276e78a504494c50fda5a7518681e3645e038814ed14c5642f5190c1",
+   "set": "blind"
+  },
+  "z059": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z059.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 521364,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 470977
+    }
+   },
+   "salt": "e0a076c2be2bae8bb17cc12c01127f428d4525b8a67d0924000881d4c6add9aa",
+   "set": "blind"
+  },
+  "z060": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z060.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 691794,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 915883
+    }
+   },
+   "salt": "87d0129c20ca4ff20038994d0150d562ec9fdfd484e40269f4dc73141fda321e",
+   "set": "blind"
+  },
+  "z061": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z061.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 392366,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 413586
+    }
+   },
+   "salt": "104a7809218393fc6faba9cf067651df3f71909d0b755d44328a67f9145ae915",
+   "set": "blind"
+  },
+  "z062": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z062.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 913087,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "ok",
+      "absent"
+     ],
+     "step3": "PASS",
+     "t": 404081
+    }
+   },
+   "salt": "62f82055c3a27522fca7461279aba90598d981658b867ae1a3c5ac23ea904057",
+   "set": "blind"
+  },
+  "z063": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z063.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 296160,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "never",
+      "absent",
+      "never",
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 496131
+    }
+   },
+   "salt": "30e2528d63049ee402159835e972110e9247f0c5929d79aab53bc541f9d2c3ad",
+   "set": "blind"
+  },
+  "z064": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "blind/z064.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "plan": {
+     "m": 278894,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "ok"
+     ],
+     "step3": "PASS",
+     "t": 50886
+    }
+   },
+   "salt": "d2f08840a81cfaa20a46f243d278a69c9673a5b248814a204af228bbf545123d",
+   "set": "blind"
+  },
+  "z065": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z065.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 819463,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "ok",
+      "absent",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 410668
+    }
+   },
+   "salt": "03a19515e6d584799331f56a0bc914b639ed2f7d0afa74055e605d7cdb016814",
+   "set": "blind"
+  },
+  "z066": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z066.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 928636,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "absent",
+      "ok",
+      "ok",
+      "unlisted",
+      "unlisted"
+     ],
+     "step3": "FAIL",
+     "t": 207104
+    }
+   },
+   "salt": "0e58e1038cb1b82ef66cb459c34210a816e9b2d4d631f7d74e9032c6550a505c",
+   "set": "blind"
+  },
+  "z067": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z067.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 189725,
+     "step1": "FAIL",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 972420
+    }
+   },
+   "salt": "38a568fdce817f9442d8306542831226f0d251e22ab93a7221fb155f25060b15",
+   "set": "blind"
+  },
+  "z068": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z068.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 974537,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [],
+     "step3": "FAIL",
+     "t": 125061
+    }
+   },
+   "salt": "22e2c45f5fa72f7bf76f32355fbd27f6b81fd06ec4ec21baa39006e86f4c7d5b",
+   "set": "blind"
+  },
+  "z069": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z069.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 114024,
+     "step1": "FAIL",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "never",
+      "absent",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 742955
+    }
+   },
+   "salt": "d426d8bddfb2a3317ca120904c880f348c7a14aae576f8f409e9a8572bfefca7",
+   "set": "blind"
+  },
+  "z070": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z070.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 283720,
+     "step1": "PASS",
+     "step2": "NOT RUN",
+     "step2_entries": [
+      "unlisted",
+      "unlisted"
+     ],
+     "step3": "NOT RUN",
+     "t": 540204
+    }
+   },
+   "salt": "b9f6da17be5da9f5e4430e187f8a6ba3181d85b9d3a253933cd1205f8aa7e2e8",
+   "set": "blind"
+  },
+  "z071": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "blind/z071.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "plan": {
+     "m": 702934,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok",
+      "ok"
+     ],
+     "step3": "NOT RUN",
+     "t": 154485
+    }
+   },
+   "salt": "7f837632b48366fb7cdf9a95b648caad123799d5d79be297027e0909ebae0baa",
+   "set": "blind"
+  },
+  "z072": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "blind/z072.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    },
+    "plan": {
+     "m": 960622,
+     "step1": "PASS",
+     "step2": "PASS",
+     "step2_entries": [
+      "ok"
+     ],
+     "step3": "FAIL",
+     "t": 590342
+    }
+   },
+   "salt": "dd6f2049b16f1fb389a29ea223d3c41c0876d4b6193cf171a08ef8cee44fbd5e",
+   "set": "blind"
+  }
+ },
+ "v": "vectors-answer-commitment/1"
+}

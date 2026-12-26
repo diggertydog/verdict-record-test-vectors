@@ -1,7 +1,22 @@
 # Blind cases
 
-These 72 cases, z001-z072, are for a blind run. Their answers were never published in plain. Each case publishes its
-answer only as `answer_commitment` (README, "Answers as commitments"; the method is in `tools/answer_seal.py`).
+These 72 cases, z001-z072, were made for a blind run. Each case file publishes its answer only as `answer_commitment`
+(README, "Answers as commitments"; the method is in `tools/answer_seal.py`).
+
+**The reveal is published.** Since 26 December 2026, every salt and every plain answer of these cases is in
+`reveals/reveal-blind.json`. A run that starts after that date is not blind.
+
+Before that, Toshikatsu Oga (The HORIZONs Co., Ltd.) wrote a reader from the text of the draft and published its
+answers, with an account of how it was written:
+https://github.com/ogasurfproject-jpg/tsunagi/tree/96e9faa2a2dd901e0ce543a83dc86ce7e10d83cc/tools/vr05
+Those answers are for the cases at commit 61c4828. To compare them, run this in a checkout of that commit. The last
+argument is a copy of the reveal of these cases, because that commit does not hold it:
+
+    python3 tools/answer_seal.py verify <the answers file> reveals/reveal-open.json <the reveal of these cases>
+
+To check that the reveals open every commitment, run this in the root folder. It must end with 370 of 370:
+
+    python3 tools/answer_seal.py check-reveal reveals/reveal-open.json reveals/reveal-06-*.json reveals/reveal-blind.json
 
 What they test. Each case combines three choices, one for each step of Section 4.3:
 - step 1: a clean check member, or a check member with a member the draft does not allow;
@@ -25,4 +40,4 @@ Limits, stated.
   shows agreement with the reference, not that a checker was written without it.
 - The cases test only the three steps and how their results combine. They do not test Sections 2.1-2.3, binding to
   evidence, citation, or policy members. The open cases test those, and their answers are public.
-- The commitments can be opened only with Sencor's reveal. If Sencor loses the salts, no one can check a run.
+- Before the reveal, only Sencor could open the commitments. Now anyone can.

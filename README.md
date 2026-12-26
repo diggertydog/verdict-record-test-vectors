@@ -40,8 +40,10 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   `examples/pria-v2/` take `reveals/reveal-open.json`. The checks of `examples/agent-authority-01/` and
   `examples/effective-authority/` take `reveals/reveal-06-examples.json`. The nine cases of
   `examples/payment-binding-01/` have their own file, `reveals/reveal-payment-binding.json`.
-- **Blind cases**: `blind/`, z001-z072. Their answers were never published in plain, and no blind case has the
-  structure of an open case. See `blind/README.md`.
+- **Blind cases**: `blind/`, z001-z072. No blind case has the structure of an open case. Their answers were not
+  published in plain before 26 December 2026. On that day Sencor published their reveal, `reveals/reveal-blind.json`,
+  because an outside checker had published its answers first. So from that day these cases are open, and they cannot
+  serve a new blind run. With the three files above, it opens 370 of 370 commitments. See `blind/README.md`.
 - **Contributed open cases**: `contributions/ws-numeric-boundary-05/`, 32 numeric-boundary cases for Section 4.3 by
   Brandon Davis (WorldShepherd R&D), merged from PR #5 on 2 Dec 2026 with his generator, manifest and licence unchanged.
   They extend g49 and g50 and carry the case numbers g54-g85 in name order (`reference-run.json` lists each name with
