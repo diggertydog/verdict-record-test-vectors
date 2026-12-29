@@ -410,7 +410,7 @@ case's positive inputs with each dimension's answer replaced: the held rule give
 ## The work-acceptance interop case
 
 `interop/work-acceptance/run.py` runs four verdict records from babyblueviper1/preaction-governance-conformance
-(`examples/verdict-record-work-acceptance`, commit 076e405). Each record cites a signed work-acceptance record as
+(`examples/verdict-record-work-acceptance`, commit 3f57ee5). Each record cites a signed work-acceptance record as
 evidence and re-derives that record's verdict from its per-criterion results. The evidence is a real record
 (`e62b9963...`, holistis/agent-receipt-verify#103), plus one tampered copy of it.
 
@@ -419,9 +419,11 @@ and "Rule"). The trust anchor is the issuer's published key document. The format
 module says so.
 
 The checker agrees with the case on all four records: p1 is released, n1 is refused at step 3, and n2 and n3 are held.
+The records are `verdict-record/2` (-06). Each one's `not_checked` says that the per-criterion results were taken as
+stated, that the time token beside the cited record was not checked, and that no human review was performed.
 
     git clone https://github.com/babyblueviper1/preaction-governance-conformance wa
-    git -C wa checkout 076e40579aa6fa41899d552360ab771384e57a1e
+    git -C wa checkout 3f57ee5f94f1d0967126f91c99eafcbca8486de1
     WA_CASE=wa python3 interop/work-acceptance/run.py
 
 ## How the expected answers were checked

@@ -17,7 +17,7 @@ import json
 import math
 
 SOURCE = {"url": "https://github.com/babyblueviper1/preaction-governance-conformance/blob/"
-                 "076e40579aa6fa41899d552360ab771384e57a1e/examples/verdict-record-work-acceptance/README.md",
+                 "3f57ee5f94f1d0967126f91c99eafcbca8486de1/examples/verdict-record-work-acceptance/README.md",
           "sections": ["Format", "Rule"],
           "trust_anchor": "anchors['invinoveritas-checker-keys']: the published checker-key document"}
 

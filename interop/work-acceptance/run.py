@@ -9,7 +9,7 @@ the case's README, sections "Format" and "Rule"). What the case states is read f
 
 Usage:
   git clone https://github.com/babyblueviper1/preaction-governance-conformance wa
-  git -C wa checkout 076e40579aa6fa41899d552360ab771384e57a1e
+  git -C wa checkout 3f57ee5f94f1d0967126f91c99eafcbca8486de1
   WA_CASE=wa python3 interop/work-acceptance/run.py      # needs the Python package cryptography
 """
 import json
@@ -21,7 +21,7 @@ TOP = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, TOP)
 import vrcheck  # noqa: E402
 
-CASE_COMMIT = "076e40579aa6fa41899d552360ab771384e57a1e"
+CASE_COMMIT = "3f57ee5f94f1d0967126f91c99eafcbca8486de1"
 STATED = {"p1-pass": "released", "n1-stated-fail": "refused", "n2-tampered-item": "held", "n3-key-not-held": "held"}
 
 
