@@ -104,6 +104,14 @@ class AttachmentFormat:
     NAME = STANDARD_TREE + "/extensions/action-binding"
 
     @staticmethod
+    def parses(b, ctx):
+        # -04 Section 4.3: an item that does not parse by its format's rules FAILs step 2; one that parses and does not verify leaves it NOT RUN. Parsing is: strict JSON valid under the extension's schema.
+        try:
+            return not list(ATTACHMENT_SCHEMA.iter_errors(_strict(b)))
+        except ValueError:
+            return False
+
+    @staticmethod
     def check_item(b, ctx):
         try:
             att = _strict(b)
@@ -129,6 +137,14 @@ class RecordFormat:
     valid under the decision-record schema; seal_hash recomputes (extensions/action-binding/README.md line 124: the
     SHA-256 of the record with the seal_hash value replaced by 64 zeros; the value must occur once)."""
     NAME = STANDARD_TREE + "/standard/v5.0"
+
+    @staticmethod
+    def parses(b, ctx):
+        # -04 Section 4.3: an item that does not parse by its format's rules FAILs step 2; one that parses and does not verify leaves it NOT RUN. Parsing is: strict JSON valid under the decision-record schema.
+        try:
+            return not list(RECORD_SCHEMA.iter_errors(_strict(b)))
+        except ValueError:
+            return False
 
     @staticmethod
     def check_item(b, ctx):

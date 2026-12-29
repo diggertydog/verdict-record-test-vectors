@@ -3,11 +3,11 @@
   "proposal": "V13-07 when a result stops counting (maximum evidence age as the reader's policy)",
   "open_question": "Should a checker's policy be able to set a maximum age for cited evidence, measured between the record's upper time bound and each item's, never by the checker's clock?",
   "description": "An outer record cites a record whose upper time bound is two years earlier than its own.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzEiLCJzaGEyNTYiOiJjMGY3NmVlM2JkOTFiYWU3MWJlNjc2MWQxZWI5ZWMwMDQ4YjhkZGRiMjBiNGRiNjIxMzBlMzgzNjZjOTAxMGEwIn1dLCJrZXkiOiJrLW91dGVyNSIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
-  "record_sha256": "cfeb8fda0dc9b31a02f7cdb5b3af908cb38b9150b1f2cd2a6d393b5da38bf4dc",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiIyZTZlOWVhNzdlNGIxZTc3MjFiNmQzYmQxNTQ3YjllZTgxYTUyMjhhMzhhMTEwYzFhNGU2YjUxOTdmODM1MGI5In1dLCJrZXkiOiI2MGU3Y2U2MTJkZGVmZTgyZTc2OTE0MjI2ZmM5ZDRhMCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "0822d8d4f0f7b408e0ddbbcf27abd38bf80d8e31334f4adf39765b3a52d804ea",
   "evidence_items": [
     {
-      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlM2JmM2EzZmNkNWI5NWU3OGNmMTMwM2Y5ZWUzMDFkOTcwMzIyNzFkZDIxOGYwMzhlMWEyYzgyNjViZDFkNTZkIn1dLCJrZXkiOiJrLW9sZCIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlM2JmM2EzZmNkNWI5NWU3OGNmMTMwM2Y5ZWUzMDFkOTcwMzIyNzFkZDIxOGYwMzhlMWEyYzgyNjViZDFkNTZkIn1dLCJrZXkiOiJiMWY3MDQ3ZGNkYzkxYTk2NTJjYzEwYmZmYWY1NjM0MyIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
       "upper_time_bound": "2024-11-01T11:00:00.000000Z"
     },
     {
@@ -22,21 +22,20 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1",
+      "verdict-record/2",
       "urn:example:verdict-record:format:provider-attestation",
       "urn:example:verdict-record:format:inference-proof"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "8d5b558e3aee9d0c2eaeb5cbb55edfb17c6bbb321298aa19ce7a33a7b452366b",
-  "expected_under_02": {
-    "state": "released",
-    "steps": {
-      "1": "PASS",
-      "2": "PASS",
-      "3": "PASS"
-    },
-    "rests_on": "Sections 4.1 (no step reads the checker's clock), 4.5"
+  "policy_sha256": "1be911f5e386bd950d1cc7fdb0a2f30aca8f535ea78f0f4c3974365fce2dfb3f",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "steps"
+    ],
+    "sha256": "9682b5747ac0b89936f29dc2acdad3ed366b569b7e731b9e464ed4ac1dc04326"
   },
   "proposed": "With the base policy: same state. With a policy member such as max_evidence_age (not defined in -02, so a -02 checker reads past it and gives the same state as under the base policy), step 2 would be NOT RUN for an item older than the limit, and the state held. Two checkers holding the same inputs still give the same result, because no clock is read.",
   "status": "PROPOSAL: not draft text. For discussion at IETF 127."

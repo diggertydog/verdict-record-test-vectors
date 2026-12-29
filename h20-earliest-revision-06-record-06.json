@@ -1,0 +1,36 @@
+{
+  "name": "h20-earliest-revision-06-record-06",
+  "section": "draft-wright-verdict-record-06 Section 4.5",
+  "description": "The policy accepts no revision before -06. The record is written to -06: released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlM2JmM2EzZmNkNWI5NWU3OGNmMTMwM2Y5ZWUzMDFkOTcwMzIyNzFkZDIxOGYwMzhlMWEyYzgyNjViZDFkNTZkIn1dLCJrZXkiOiI4YTRmYWM1ZGEzMjg1OGYxMDliY2FhNDZkZDY1ZGViZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "e196ec5aac52227de75e0761c1cb084bd3efe63ca443ebdb5af21ed449debfb4",
+  "evidence_items": [
+    {
+      "b64": "ZXZpZGVuY2UgaXRlbSBvbmU6IGFuIG9wYXF1ZSB0ZXN0IGl0ZW0="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2,
+    "earliest_revision": "verdict-record/2"
+  },
+  "policy_sha256": "5844db0c8ad0960b08bf39c3f76bed26e12fe128b095bb05b15d23a3e7ca5cf1",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "revision_used"
+    ],
+    "sha256": "8977f21021a16f3838973331631dcf69b03f7bb380c0c87e3e615b8914d5f232"
+  },
+  "decided_by": "the value of v of the earliest revision that the checker accepts"
+}

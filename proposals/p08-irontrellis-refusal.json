@@ -28,14 +28,13 @@
     "citation_depth": 0
   },
   "policy_sha256": "e238e4cf2d6e36d6ea866075b24d88c0401beac6d22966c0ef0ef71571207745",
-  "expected_under_02": {
-    "state": "held",
-    "steps": {
-      "1": "PASS",
-      "2": "PASS",
-      "3": "NOT RUN"
-    },
-    "rests_on": "Sections 2.2 (inputs bound to evidence by JSON Pointer), 4.3 steps 2 and 3. For a checker that holds both items (fetched and matched by digest) and whose format rules accept them, but that does not hold the IronTrellis rule: step 3 NOT RUN, naming the rule. A checker that holds the rule re-runs it: released if the replay gives this result, refused if it does not."
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "steps"
+    ],
+    "sha256": "631e307b1ea1748af53d79b129e670933633e71a849282c063a9ccd13212d2b7"
   },
   "proposed": "No change to -02 is needed for this case: it is the evidence slot doing its job. It shows a refusal carrying its cause mechanically, because the rule and its inputs are in the record. The question for the IronTrellis author: is this the right rule name and input binding for a third party to re-run his replay?",
   "status": "PROPOSAL: not draft text. For discussion at IETF 127."

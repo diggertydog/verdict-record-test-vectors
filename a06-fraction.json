@@ -2,8 +2,8 @@
   "name": "a06-fraction",
   "section": "2.1",
   "description": "A number with a fraction.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LjUsInRocmVzaG9sZCI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJ0aHJlc2hvbGQiLCJ2YWx1ZSI6Im1lYXN1cmVkIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImUzYmYzYTNmY2Q1Yjk1ZTc4Y2YxMzAzZjllZTMwMWQ5NzAzMjI3MWRkMjE4ZjAzOGUxYTJjODI2NWJkMWQ1NmQifV0sImtleSI6ImstMDAwMSIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
-  "record_sha256": "474f76d8ec4e4043249d9c6acbf6ec0146a3bb011c5a70e1a2e65756f337eb4e",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LjUsInRocmVzaG9sZCI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJ0aHJlc2hvbGQiLCJ2YWx1ZSI6Im1lYXN1cmVkIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImUzYmYzYTNmY2Q1Yjk1ZTc4Y2YxMzAzZjllZTMwMWQ5NzAzMjI3MWRkMjE4ZjAzOGUxYTJjODI2NWJkMWQ1NmQifV0sImtleSI6ImstMDAwMSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "d4a12ec6d7e62ecdb9fd756b0dcb97a10a3bb669c0b9c237b624c4c05cd8785c",
   "evidence_items": [
     {
       "b64": "ZXZpZGVuY2UgaXRlbSBvbmU6IGFuIG9wYXF1ZSB0ZXN0IGl0ZW0="
@@ -17,16 +17,19 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
-  "expected": {
-    "state": "refused",
-    "steps": null,
-    "named": "Section 2.1",
-    "no_step_runs": true
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "39184ca52233a828a61245676cb3b93261028781f7db7e1c96ffa23d2707915b"
   },
   "depends_on_interpretation": "I-1",
   "decided_by": "An integer of 0 or more: the depth of citation the checker follows"

@@ -1,0 +1,38 @@
+{
+  "name": "d08-rule-result-evidence-missing-released",
+  "section": "draft-wright-verdict-record-06 Section 5",
+  "description": "The case owes a delivery record that the record does not cite. The rule gives evidence-missing, and the record states it: released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIGFnZW50IHBheW1lbnQgb2YgdGhlIG1lcmNoYW50IGNhc2UgY29tcGxpZXMuIn19LCJjaGVjayI6eyJpbnB1dHMiOnsiY2FzZSI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6IiJ9fSwicmVzdWx0IjoiZXZpZGVuY2UtbWlzc2luZyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOm1lcmNoYW50LWNhc2U6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiIzN2Q1N2U4Y2Q0MGRhNjFjZjVmODhhMDU0MDU2NmQzZmVlNGYxNDBjZDMxOTc1ZTg2NmVlMjY5NmY4OTI4YThlIn1dLCJrZXkiOiI4YTRmYWM1ZGEzMjg1OGYxMDliY2FhNDZkZDY1ZGViZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "701a304d9d86b627210b14f36da140a7bd9e71e521d2b5d4cc8b39d6f7c2ace6",
+  "evidence_items": [
+    {
+      "b64": "eyJjaXRlZCI6WyJyZWNlaXB0Il0sImxhdyI6ImtlcHQiLCJvd2VkIjpbInJlY2VpcHQiLCJkZWxpdmVyeSJdLCJwb2xpY3kiOiJrZXB0In0="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "rule_ran"
+    ],
+    "sha256": "95209233c7cf0cc130c93d7331ba5a78c9805d8c62839f473197a57a85b8f52d"
+  },
+  "hold": [
+    "merchant_case.py"
+  ],
+  "decided_by": "The result evidence-missing names an owed record that the record does not cite."
+}

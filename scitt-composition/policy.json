@@ -1,0 +1,10 @@
+{
+ "citation_depth": 0,
+ "formats": [
+  "application/cose; cose-type=\"cose-sign1\"",
+  "urn:sencor:verdict-record:format:cose-sign1-payload:1",
+  "urn:sencor:verdict-record:format:figure-statement-digest-list:1",
+  "urn:sencor:verdict-record:format:cosign-bundle-hashedrekord:1"
+ ],
+ "judgement_kinds": []
+}

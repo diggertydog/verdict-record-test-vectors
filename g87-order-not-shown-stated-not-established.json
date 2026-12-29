@@ -1,0 +1,44 @@
+{
+  "name": "g87-order-not-shown-stated-not-established",
+  "section": "draft-wright-verdict-record-06 Section 4.3",
+  "description": "The evidence of g86. The record states \"order not established\", the result the rule gives: released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXVkaXRvci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSBwYXltZW50IHdhcyBhcyBhcHByb3ZlZC4ifX0sImNoZWNrIjp7ImlucHV0cyI6eyJhcHByb3ZhbCI6eyJldmlkZW5jZSI6MH0sIm91dGNvbWUiOnsiZXZpZGVuY2UiOjJ9LCJyZWNlaXB0Ijp7ImV2aWRlbmNlIjoxfX0sInJlc3VsdCI6Im9yZGVyIG5vdCBlc3RhYmxpc2hlZCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmFzLWFwcHJvdmVkLW9yZGVyZWQ6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJiMTU0YjQ1NGRkY2FlNjM0NTU0NjVkMmMxY2VlMmQwNmI4ZTI5ZDJkOTFjOTI4NzAwOTA1ZDJkMjAzMmFkNzkzIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMDIyYzNiMzA2YmJiOGJjYWJlZjJhMzQ0MDgwNzczYmJkM2U4MDNiM2M2ZDU4ODAxYzdmN2U1NTQzOTJlMThiZSJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjM2ODNmYTI5ZGRiODM2MmNlN2NlNzU2OGFiOTkyNzRkZmZmNDY0MmUwNWIyODFhOTUxODE4MzAyMTQ1N2U3NzcifV0sImtleSI6IjYyZjY0YTNjMWFhYjJiM2FmZDc5MTIzNGZhYWQxYjdmIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJhdWRpdG9yLmV4YW1wbGUifQ==",
+  "record_sha256": "efae15d552a01d5c20530f5c4d60500da5c553a584115cf2d837788229dbf953",
+  "evidence_items": [
+    {
+      "b64": "eyJhbW91bnRfbWlub3IiOjEyMDAwLCJhcHByb3ZlZF9ieSI6InBlcnNvbi5leGFtcGxlIiwiY3VycmVuY3kiOiJFVVIiLCJyZWZ1bmQiOiJyLTEiLCJzdGF0ZWRfdGltZSI6IjIwMjYtMTEtMDFUMDk6MDA6MDBaIn0="
+    },
+    {
+      "b64": "eyJhZ2VudCI6ImFnZW50LTEiLCJjdXJyZW5jeSI6IkVVUiIsInJlZnVuZCI6InItMSIsInNlbnRfbWlub3IiOjE1MDAwLCJzdGF0ZWRfdGltZSI6IjIwMjYtMTEtMDFUMDk6MDU6MDBaIn0="
+    },
+    {
+      "b64": "eyJhbW91bnRfbWlub3IiOjE1MDAwLCJjdXJyZW5jeSI6IkVVUiIsInByb3ZpZGVyIjoicHNwLmV4YW1wbGUiLCJyZWZ1bmQiOiJyLTEifQ=="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "rule_ran"
+    ],
+    "sha256": "42261e57354bf44578c0f0a4a68ab1ced488be13c08aa69566b06f15358a8c1f"
+  },
+  "hold": [
+    "refund_order.py"
+  ],
+  "decided_by": "Where the evidence does not show the order, the rule gives the result that its specification names for that case: the order is not established."
+}

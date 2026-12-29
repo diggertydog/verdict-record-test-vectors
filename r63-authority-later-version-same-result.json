@@ -1,0 +1,94 @@
+{
+  "name": "r63-authority-later-version-same-result",
+  "section": "draft-wright-agent-authority-record-01 Section 4.1",
+  "description": "AR2 has the same result as AR1 and does not retract: released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImI3NTI4M2QyN2NmYjkxMzgwMWY3M2MzMmQ2YTM3ZGU5NTg1MTRjOTk1NzI4YTQzNmVmM2ZkZjc1MzY4ZjhiZTgifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiI4MzQwMGZhNzJmN2ZiN2JhM2MwNjVjMGIxOTllNjVhMiIsImtpbmQiOiJhZ2VudC1hY3QiLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYWdlbnQuZXhhbXBsZSJ9",
+  "record_sha256": "a86bd720e8a822c03881fa2fa4c0c13d5066e0896e91eab18ee5de383be9a5c8",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImYzNWJiZDIxYjI1M2NkNWY0YzZkNzdkODMyNmVmYjY4Iiwia2luZCI6ImFnZW50LWF1dGhvcml0eSIsIm5vdF9jaGVja2VkIjpbXSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXIuZXhhbXBsZSJ9",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "b75283d27cfb913801f73c32d6a37de958514c995728a436ef3fdf75368f8be8",
+        "writer": "issuer.example",
+        "key_ref": "key-i"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImYzNWJiZDIxYjI1M2NkNWY0YzZkNzdkODMyNmVmYjY4Iiwia2luZCI6ImFnZW50LWF1dGhvcml0eSIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6ImI3NTI4M2QyN2NmYjkxMzgwMWY3M2MzMmQ2YTM3ZGU5NTg1MTRjOTk1NzI4YTQzNmVmM2ZkZjc1MzY4ZjhiZTgiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
+      "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "c8132d2c03b46166f278551254f36ae4203b57113fdc068a12ab7eadc3fe598d",
+        "writer": "issuer.example",
+        "key_ref": "key-i"
+      }
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on",
+      "retractions",
+      "differs_without_retraction"
+    ],
+    "sha256": "947a8c62f8fd45cc29d5e86cc7c4b65ef304abe4971e269d762517187656571e"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "agent.example": [
+        "key-g"
+      ],
+      "authority.example": [
+        "key-a"
+      ],
+      "citer.example": [
+        "key-c"
+      ],
+      "grantor.example": [
+        "key-r"
+      ],
+      "issuer.example": [
+        "key-i"
+      ],
+      "other.example": [
+        "key-o"
+      ],
+      "payer.example": [
+        "key-p"
+      ],
+      "third.example": [
+        "key-t"
+      ],
+      "verifier.example": [
+        "key-v"
+      ],
+      "writer.example": [
+        "key-w"
+      ]
+    }
+  },
+  "decided_by": "Where the later version changes the result"
+}

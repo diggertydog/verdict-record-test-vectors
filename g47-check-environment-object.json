@@ -1,0 +1,36 @@
+{
+  "name": "g47-check-environment-object",
+  "section": "draft-wright-verdict-record-04 (working copy) Section 2.2",
+  "description": "check carries environment, an object: allowed, read by no step; released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJlbnZpcm9ubWVudCI6eyJtYWNoaW5lIjoieDg2XzY0Iiwic29mdHdhcmUiOnsiY2hlY2tlciI6ImV4YW1wbGUgMS4wIn0sInN5c3RlbSI6IkxpbnV4IiwidmFudGFnZSI6Im5vbmUifSwiaW5wdXRzIjp7Im1pbiI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9tIn0sInZhbHVlIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiL24ifX0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImYzY2UzN2JiNmEyM2QyMTI0MmRmYjNlNmMzMDNkOGE3MTdhOTFjMGFhY2EwZDFlYzViZTRiNmU1NmIwNjRhNTEifV0sImtleSI6ImstMDAwNCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "82b2193659755322022916d5e7b75f552a8aacffda1d670c1d5e62b853507b5d",
+  "evidence_items": [
+    {
+      "b64": "eyJtIjo1LCJuIjo3LCJzIjoic2V2ZW4ifQ=="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "urn:example:verdict-record:format:never-verifies",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "10dbb9588a34d3c0e09d9a9fd3d018a02dd2a5f8737b12fbcbb55304dc158031"
+  },
+  "credit": "Alex Konviser; Thomas Meister",
+  "decided_by": "optional, an object that states where and how the result was obtained"
+}

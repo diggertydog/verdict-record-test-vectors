@@ -1,0 +1,38 @@
+{
+  "name": "d07-rule-result-stated-as-held-refused",
+  "section": "draft-wright-verdict-record-06 Section 5",
+  "description": "The case of d06. The record states \"held\", the -05 reading of the fifth outcome. The re-run gives question-open: FAIL at step 3, refused.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIGFnZW50IHBheW1lbnQgb2YgdGhlIG1lcmNoYW50IGNhc2UgY29tcGxpZXMuIn19LCJjaGVjayI6eyJpbnB1dHMiOnsiY2FzZSI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6IiJ9fSwicmVzdWx0IjoiaGVsZCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOm1lcmNoYW50LWNhc2U6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiIxNWU3ZTJhNTJmNzY3M2IxMGNlYWQ3MGU3ZGQwOTBhNDI4MTU1OGY3OTI5YWFhZjM5MmM2MmNlOGU0NDcwZGIzIn1dLCJrZXkiOiI4YTRmYWM1ZGEzMjg1OGYxMDliY2FhNDZkZDY1ZGViZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "b314941895a04ef74b6d1de6cd62fdc1040365efc2f3ff6b4e1c016cdd46878e",
+  "evidence_items": [
+    {
+      "b64": "eyJjaXRlZCI6WyJyZWNlaXB0Il0sImxhdyI6Im9wZW4iLCJvd2VkIjpbInJlY2VpcHQiXSwicG9saWN5Ijoia2VwdCJ9"
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "rule_ran"
+    ],
+    "sha256": "1da7eaa693eb013f6b6cf0d9eb664ca0d41e7425e9680bc6a840bcb8f036ca72"
+  },
+  "hold": [
+    "merchant_case.py"
+  ],
+  "decided_by": "Each is a rule result with its own name:"
+}

@@ -1,0 +1,59 @@
+{
+ "key_file": "~/.clawdbot/keys/record-writer/writer.ed25519",
+ "publishers": {
+  "financeratecalc": {
+   "bundle_url": "https://financeratecalc.com/transparency/statement-digests.sigstore.json",
+   "list_path": "transparency/statement-digests.json",
+   "list_url": "https://financeratecalc.com/transparency/statement-digests.json",
+   "repo": "financeratecalc/financeratecalc.github.io"
+  }
+ },
+ "reliance_socket": "sencor-verdict-reliance.sock",
+ "service_key_x": "f8f3fbc3ec304d7c79a510b2f469d9996b4c56be4be65bbd726742dfd22eed49",
+ "state_dir": "~/.clawdbot/verdicts-over-vectors",
+ "subjects": {
+  "current": {
+   "check_url": "https://frc-mcp.ziyetis.workers.dev/statement/official-hud-lpt-2026-08-serious-delinquency-rate",
+   "claim": "Each figure statement that the agent receipt registered at sebbi.pro as scitt-vectors/current relied on is one its publisher lists as issued, and is the last one listed for its figure.",
+   "entry_id": "af4ca40ac85ea06e109942645db73526bdfe722ca7bab1f882da217f0762c745",
+   "iss": "https://sebbi.pro",
+   "notes": [],
+   "publisher": "financeratecalc",
+   "sig_structure_sha256": "a5224c414b1fbc5f679bc048be5267ac1e77b9c3504d2721bd93d42a268ca1db",
+   "sub": "scitt-vectors/current",
+   "verdict_sub": "verdicts-over-vectors/current"
+  },
+  "late-correction": {
+   "check_url": "https://frc-mcp.ziyetis.workers.dev/statement/test-staged-correction",
+   "claim": "Each figure statement that the agent receipt registered at sebbi.pro as scitt-vectors/late-correction relied on is one its publisher lists as issued, and is the last one listed for its figure.",
+   "entry_id": "15e37f0a59d5835428a1146bf83c2faf2839e9f4de2a57e702462c381d897599",
+   "iss": "https://sebbi.pro",
+   "notes": [
+    "The publisher issued revision 2 of this test subject on 26 Nov 2026 at 02:33 UTC. No verdict was written before revision 2, so a verdict from before it does not exist. Every version here was written after revision 2 existed.",
+    "The revision-2 statement says it was issued after Bitcoin block 977556, where the receipt's seal is anchored. Its signed bytes carry that height and the block's time, not the block hash. So the bytes do not order the receipt before revision 2 (Tiago Pinto, SCITT list, 26 Nov 2026)."
+   ],
+   "publisher": "financeratecalc",
+   "sig_structure_sha256": "efcd0a6214b3175df37d25262065167204c4135ca3429cfce473a9615b566734",
+   "sub": "scitt-vectors/late-correction",
+   "verdict_sub": "verdicts-over-vectors/late-correction"
+  },
+  "unrecognized": {
+   "check_url": "https://frc-mcp.ziyetis.workers.dev/statement/official-hud-lpt-2026-08-serious-delinquency-rate",
+   "claim": "Each figure statement that the agent receipt registered at sebbi.pro as scitt-vectors/unrecognized relied on is one its publisher lists as issued, and is the last one listed for its figure.",
+   "entry_id": "c70f6acbf4b1b2e9e953e72595bb2760e90f72a10c85ff7ea72cc0e779276397",
+   "iss": "https://sebbi.pro",
+   "notes": [],
+   "publisher": "financeratecalc",
+   "sig_structure_sha256": "527197487947b47aa5895a4394535554248340a22920cb939d1b2ae64bac7a3a",
+   "sub": "scitt-vectors/unrecognized",
+   "verdict_sub": "verdicts-over-vectors/unrecognized"
+  }
+ },
+ "transparency_service": "https://sebbi.pro",
+ "trigger": "Reliance. A version is written when someone relies on a verdict (the socket sencor-verdict-writer.socket, or writer.py rely) and the rule over the publisher's live signed list gives a result that differs from the latest version's. No timer, polling loop or fixed interval starts the writer. The publisher offers no change event.",
+ "user_agent": "Mozilla/5.0 (compatible; verdict-writer/1)",
+ "vantage": {
+  "from": "one server in Helsinki, Finland (Hetzner); direct HTTPS; no proxy, no cache of its own"
+ },
+ "writer": "sencor.ai"
+}

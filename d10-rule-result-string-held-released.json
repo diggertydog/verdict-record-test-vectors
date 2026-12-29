@@ -1,0 +1,38 @@
+{
+  "name": "d10-rule-result-string-held-released",
+  "section": "draft-wright-verdict-record-06 Section 4.4",
+  "description": "Rule echo gives the string held, and the record states it. Steps 1 to 3 PASS, so the state is released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHJ1bGUgcmVzdWx0IGlzIHRoZSB3b3JkIGluIGJvZHkuIn0sInNhaWQiOiJoZWxkIn0sImNoZWNrIjp7ImlucHV0cyI6eyJ2YWx1ZSI6InNhaWQifSwicmVzdWx0IjoiaGVsZCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmVjaG86djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlM2JmM2EzZmNkNWI5NWU3OGNmMTMwM2Y5ZWUzMDFkOTcwMzIyNzFkZDIxOGYwMzhlMWEyYzgyNjViZDFkNTZkIn1dLCJrZXkiOiI4YTRmYWM1ZGEzMjg1OGYxMDliY2FhNDZkZDY1ZGViZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "2bb385ba8be76f89debe2745752e68fe02ae930fe4e3186d0817bccd4bc6f859",
+  "evidence_items": [
+    {
+      "b64": "ZXZpZGVuY2UgaXRlbSBvbmU6IGFuIG9wYXF1ZSB0ZXN0IGl0ZW0="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "rule_ran"
+    ],
+    "sha256": "ed482a301e661e6244ee4da6fe795f6f5f11f2c6cccc9280778507528bd3a041"
+  },
+  "hold": [
+    "merchant_case.py"
+  ],
+  "decided_by": "A record whose rule result is the string \"held\" is released when steps 1 to 3 PASS."
+}

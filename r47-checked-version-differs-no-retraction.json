@@ -1,0 +1,90 @@
+{
+  "name": "r47-checked-version-differs-no-retraction",
+  "section": "draft-wright-verdict-record-06 Section 7.4",
+  "description": "The checker checks A2, which differs from A1 and does not retract. A2 is released, and the report says that it differs without a retraction.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjo3LCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6ImZhaWwiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOiJkMTNkNTIyZjY0YmNlYzZlOTZhOTAwN2FlZWRiOTZkODkxNmYyNjM4OTIzM2Q2M2Y2Y2I5YzUyNjQ1MTM1ZWQzIiwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoyLCJ3cml0ZXIiOiJ3cml0ZXIuZXhhbXBsZSJ9",
+  "record_sha256": "483b1692be9caf0c06ef2f2e0748d9e29d750c0a4269e7ac51ed562511d89ff4",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoid3JpdGVyLmV4YW1wbGUifQ==",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "d13d522f64bcec6e96a9007aeedb96d8916f26389233d63f6cb9c52645135ed3",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    }
+  ],
+  "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on",
+      "retractions",
+      "differs_without_retraction"
+    ],
+    "sha256": "b46a6a51df4fc5201f6230b056c7c6478eb9ded36620d41bab587da0b30c67f2"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "agent.example": [
+        "key-g"
+      ],
+      "authority.example": [
+        "key-a"
+      ],
+      "citer.example": [
+        "key-c"
+      ],
+      "grantor.example": [
+        "key-r"
+      ],
+      "issuer.example": [
+        "key-i"
+      ],
+      "other.example": [
+        "key-o"
+      ],
+      "payer.example": [
+        "key-p"
+      ],
+      "third.example": [
+        "key-t"
+      ],
+      "verifier.example": [
+        "key-v"
+      ],
+      "writer.example": [
+        "key-w"
+      ]
+    }
+  },
+  "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "483b1692be9caf0c06ef2f2e0748d9e29d750c0a4269e7ac51ed562511d89ff4",
+    "writer": "writer.example",
+    "key_ref": "key-w"
+  },
+  "decided_by": "Where they differ and the later one does not retract, the report says so."
+}

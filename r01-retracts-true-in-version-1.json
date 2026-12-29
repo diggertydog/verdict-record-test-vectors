@@ -1,0 +1,72 @@
+{
+  "name": "r01-retracts-true-in-version-1",
+  "section": "draft-wright-verdict-record-06 Section 2.2",
+  "description": "A version 1 record whose body has retracts true. Section 2.2 refuses it before any step.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJyZXRyYWN0cyI6dHJ1ZSwidmFsdWUiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibWluIiwidmFsdWUiOiJ2YWx1ZSJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWEiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6IndyaXRlci5leGFtcGxlIn0=",
+  "record_sha256": "41ba1fd3e388dc0136dc87e7f543803be4de6f412a319a3fcee7338a5e074b9d",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on"
+    ],
+    "sha256": "de6e5f37467ea2e98efdc37a905a48567a8058c9e40dc155753bcd9b6640569f"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "agent.example": [
+        "key-g"
+      ],
+      "authority.example": [
+        "key-a"
+      ],
+      "citer.example": [
+        "key-c"
+      ],
+      "grantor.example": [
+        "key-r"
+      ],
+      "issuer.example": [
+        "key-i"
+      ],
+      "other.example": [
+        "key-o"
+      ],
+      "payer.example": [
+        "key-p"
+      ],
+      "third.example": [
+        "key-t"
+      ],
+      "verifier.example": [
+        "key-v"
+      ],
+      "writer.example": [
+        "key-w"
+      ]
+    }
+  },
+  "decided_by": "Any other value, or the value true in a record whose version is 1, breaks this section."
+}

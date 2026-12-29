@@ -1,0 +1,114 @@
+{
+  "name": "r31-retraction-checked-at-depth-2",
+  "section": "draft-wright-verdict-record-06 Section 7.1",
+  "description": "C cites B, which cites A1. A1 is reached at depth 2, so A2 is checked as if at depth 2. A2 cites E1, at depth 3, beyond citation_depth 2. A2 is held. The checker does not rely on it, B is released: released.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQyMzRmZjJiZDYwYWY5MWY4OWJmMzUzOTViZGZjZTMxNGI2NDk0YzllNzU3YTc5YTFiYWU1YjIzZmQzZTNiMzMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
+  "record_sha256": "d22af4ecc7d0151e4f19f61f9c472496334b24f7b0777568b7d182e880cb6528",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6NH0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWIiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Im90aGVyLmV4YW1wbGUifQ==",
+      "upper_time_bound": "2026-11-01T10:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "d234ff2bd60af91f89bf35395bdfce314b6494c9e757a79a1bae5b23fd3e3b33",
+        "writer": "other.example",
+        "key_ref": "key-o"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoid3JpdGVyLmV4YW1wbGUifQ==",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "d13d522f64bcec6e96a9007aeedb96d8916f26389233d63f6cb9c52645135ed3",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjo3LCJyZXRyYWN0cyI6dHJ1ZSwidmFsdWUiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibWluIiwidmFsdWUiOiJ2YWx1ZSJ9LCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiJiZjRlNjE5Mzk4YzMxMzZhOGJjYTdjZGYwMjhjZjI3ZTBmOTZiZjZmMTkyM2M4NjNmN2M2NTIzYWZjNjQ3YmY3In0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZGI4NTVmY2U4OTg2ZTlhYjQ4MjcwYTgxZjZmNDBhMzFkOTI2OTZmNzViNWNhOTgzZWQ5YjdmMDg5YWRmMDZjNyJ9XSwia2V5Ijoiay1hIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6IndyaXRlci5leGFtcGxlIn0=",
+      "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "65b30b77158041b7e63001292b7d1397c8e23685fc37a35cc64c2776ccf6d72b",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6NH0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstZSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidGhpcmQuZXhhbXBsZSJ9",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "bf4e619398c3136a8bca7cdf028cf27e0f96bf6f1923c863f7c6523afc647bf7",
+        "writer": "third.example",
+        "key_ref": "key-t"
+      }
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on",
+      "retractions",
+      "differs_without_retraction"
+    ],
+    "sha256": "3df55bcc2c7d2017f6d980f0561bc05e2ac00d4874b4c20f124705cf52533490"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "agent.example": [
+        "key-g"
+      ],
+      "authority.example": [
+        "key-a"
+      ],
+      "citer.example": [
+        "key-c"
+      ],
+      "grantor.example": [
+        "key-r"
+      ],
+      "issuer.example": [
+        "key-i"
+      ],
+      "other.example": [
+        "key-o"
+      ],
+      "payer.example": [
+        "key-p"
+      ],
+      "third.example": [
+        "key-t"
+      ],
+      "verifier.example": [
+        "key-v"
+      ],
+      "writer.example": [
+        "key-w"
+      ]
+    }
+  },
+  "decided_by": "The checker checks a retraction of a record that it reaches at citation depth d as if the retraction were at depth d."
+}

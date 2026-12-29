@@ -1,0 +1,96 @@
+# current-v1: scitt_cose.cli --statement current-v1.cose --statement-pubkey keys/writer-sencor.ai.pem --receipt current-v1.receipt.cose --receipt-log-pubkey sebbi/sebbi-service.pem --leaf-entry-hex b42ca9ff81a846ff88668b56ab67d5d41706e0e4e39c1e19d471337b3bdb4744 --json
+{
+  "draft_tracking": "scitt-cose implements RFC 9943 (SCITT Architecture) and RFC 9942 (COSE Receipts). Substrate RFCs used: RFC 9052, RFC 9053, RFC 9162, RFC 9597, RFC 9942, RFC 9943, RFC 9964 (9964 recognized, ML-DSA signing not implemented).",
+  "statement": {
+    "signature_verified": true,
+    "issuer": "sencor.ai",
+    "subject": "verdicts-over-vectors/current",
+    "content_type": "application/json",
+    "alg": "EdDSA",
+    "unverified": null,
+    "payload_len": 3150
+  },
+  "receipt": {
+    "ok": false,
+    "root": null,
+    "tree_size": null,
+    "leaf_index": null,
+    "failed_at": "structure",
+    "errors": [
+      "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+    ]
+  }
+}
+# exit 1
+# unrecognized-v1: scitt_cose.cli --statement unrecognized-v1.cose --statement-pubkey keys/writer-sencor.ai.pem --receipt unrecognized-v1.receipt.cose --receipt-log-pubkey sebbi/sebbi-service.pem --leaf-entry-hex c07d08357a39c9c8315d221c67e30fd2a95b69bb4d47e78e989b0c519c93529b --json
+{
+  "draft_tracking": "scitt-cose implements RFC 9943 (SCITT Architecture) and RFC 9942 (COSE Receipts). Substrate RFCs used: RFC 9052, RFC 9053, RFC 9162, RFC 9597, RFC 9942, RFC 9943, RFC 9964 (9964 recognized, ML-DSA signing not implemented).",
+  "statement": {
+    "signature_verified": true,
+    "issuer": "sencor.ai",
+    "subject": "verdicts-over-vectors/unrecognized",
+    "content_type": "application/json",
+    "alg": "EdDSA",
+    "unverified": null,
+    "payload_len": 3163
+  },
+  "receipt": {
+    "ok": false,
+    "root": null,
+    "tree_size": null,
+    "leaf_index": null,
+    "failed_at": "structure",
+    "errors": [
+      "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+    ]
+  }
+}
+# exit 1
+# late-correction-v1: scitt_cose.cli --statement late-correction-v1.cose --statement-pubkey keys/writer-sencor.ai.pem --receipt late-correction-v1.receipt.cose --receipt-log-pubkey sebbi/sebbi-service.pem --leaf-entry-hex fcc6596c98e7519fea2a6c3ce7a556c94c67f143a96ca1dc894a7f0453e0c96e --json
+{
+  "draft_tracking": "scitt-cose implements RFC 9943 (SCITT Architecture) and RFC 9942 (COSE Receipts). Substrate RFCs used: RFC 9052, RFC 9053, RFC 9162, RFC 9597, RFC 9942, RFC 9943, RFC 9964 (9964 recognized, ML-DSA signing not implemented).",
+  "statement": {
+    "signature_verified": true,
+    "issuer": "sencor.ai",
+    "subject": "verdicts-over-vectors/late-correction",
+    "content_type": "application/json",
+    "alg": "EdDSA",
+    "unverified": null,
+    "payload_len": 3830
+  },
+  "receipt": {
+    "ok": false,
+    "root": null,
+    "tree_size": null,
+    "leaf_index": null,
+    "failed_at": "structure",
+    "errors": [
+      "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+    ]
+  }
+}
+# exit 1
+# late-correction-v2: scitt_cose.cli --statement late-correction-v2.cose --statement-pubkey keys/writer-sencor.ai.pem --receipt late-correction-v2.receipt.cose --receipt-log-pubkey sebbi/sebbi-service.pem --leaf-entry-hex 00286fa74872b80c08630922a162269484e7ad141e6c8aad62156cf1a56aea43 --json
+{
+  "draft_tracking": "scitt-cose implements RFC 9943 (SCITT Architecture) and RFC 9942 (COSE Receipts). Substrate RFCs used: RFC 9052, RFC 9053, RFC 9162, RFC 9597, RFC 9942, RFC 9943, RFC 9964 (9964 recognized, ML-DSA signing not implemented).",
+  "statement": {
+    "signature_verified": true,
+    "issuer": "sencor.ai",
+    "subject": "verdicts-over-vectors/late-correction",
+    "content_type": "application/json",
+    "alg": "EdDSA",
+    "unverified": null,
+    "payload_len": 3761
+  },
+  "receipt": {
+    "ok": false,
+    "root": null,
+    "tree_size": null,
+    "leaf_index": null,
+    "failed_at": "structure",
+    "errors": [
+      "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+    ]
+  }
+}
+# exit 1

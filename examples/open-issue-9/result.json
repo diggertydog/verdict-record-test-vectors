@@ -1,0 +1,144 @@
+{
+ "records": {
+  "pria": {
+   "forms": {
+    "receipt-and-sig": {
+     "bytes": 1720,
+     "right": "refuse",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "refuse",
+     "rule_C_registered_form": "refuse",
+     "sha256_envelope": "56a4575277c50740e5159a4330309f2ae547b62b280887d9eb2859dcd8331fd1",
+     "sha256_registered_form": "54ebef8c9f4b40419b97dcbca447f92f519a106442682148c53228f0d07ec94d",
+     "sha256_sig_structure": "5840fe6c29969414d4e1f88e7f6633c6a1807d514733b07754ba1a112d05c1ee",
+     "signature_verifies": false
+    },
+    "registered": {
+     "bytes": 1236,
+     "right": "accept",
+     "rule_A_whole_envelope": "accept",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "accept",
+     "rule_C_registered_form": "accept",
+     "sha256_envelope": "82d79b1000536d512a3dae5555c081aa9aea63172e08abbee9f52282853b91ea",
+     "sha256_registered_form": "82d79b1000536d512a3dae5555c081aa9aea63172e08abbee9f52282853b91ea",
+     "sha256_sig_structure": "5840fe6c29969414d4e1f88e7f6633c6a1807d514733b07754ba1a112d05c1ee",
+     "signature_verifies": true
+    },
+    "sig-byte-changed": {
+     "bytes": 1236,
+     "right": "refuse",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "refuse",
+     "rule_C_registered_form": "refuse",
+     "sha256_envelope": "54ebef8c9f4b40419b97dcbca447f92f519a106442682148c53228f0d07ec94d",
+     "sha256_registered_form": "54ebef8c9f4b40419b97dcbca447f92f519a106442682148c53228f0d07ec94d",
+     "sha256_sig_structure": "5840fe6c29969414d4e1f88e7f6633c6a1807d514733b07754ba1a112d05c1ee",
+     "signature_verifies": false
+    },
+    "with-receipt": {
+     "bytes": 1720,
+     "right": "accept",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "accept",
+     "rule_C_registered_form": "accept",
+     "sha256_envelope": "a2c28b0f357cff98202c95a0ed928812f6362617d19a368ed9baa4be91d80cfa",
+     "sha256_registered_form": "82d79b1000536d512a3dae5555c081aa9aea63172e08abbee9f52282853b91ea",
+     "sha256_sig_structure": "5840fe6c29969414d4e1f88e7f6633c6a1807d514733b07754ba1a112d05c1ee",
+     "signature_verifies": true
+    }
+   },
+   "issuer_key": "the issuer key verifies the registered statement",
+   "receipt_sha256": "361fe26492eeb7416a6cbf89745f95bfc6ae7563909c128d2e5a3455699a9c9b",
+   "registered_form_sha256": "82d79b1000536d512a3dae5555c081aa9aea63172e08abbee9f52282853b91ea",
+   "registered_signature_verifies": true,
+   "sig_structure_sha256": "5840fe6c29969414d4e1f88e7f6633c6a1807d514733b07754ba1a112d05c1ee",
+   "source": "ts.isoluce.net entry ab776ad4...; key dps-scitt-decision-layer e444fff",
+   "statement_sha256": "82d79b1000536d512a3dae5555c081aa9aea63172e08abbee9f52282853b91ea"
+  },
+  "verdict": {
+   "forms": {
+    "receipt-and-sig": {
+     "bytes": 4312,
+     "right": "refuse",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "refuse",
+     "rule_C_registered_form": "refuse",
+     "sha256_envelope": "d31b2435671eb28a6b3bb12dbd9461447745b53291e51660c263b33f3b1422fe",
+     "sha256_registered_form": "7a389895036346bb8a44ad9318ff253512fda1fc7b937fffc7baeab51f28071a",
+     "sha256_sig_structure": "0a4c3596d9a735d8b68d21f7228da39779153ccb7ea8d8ff7d42f101117509db",
+     "signature_verifies": false
+    },
+    "registered": {
+     "bytes": 4119,
+     "right": "accept",
+     "rule_A_whole_envelope": "accept",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "accept",
+     "rule_C_registered_form": "accept",
+     "sha256_envelope": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+     "sha256_registered_form": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+     "sha256_sig_structure": "0a4c3596d9a735d8b68d21f7228da39779153ccb7ea8d8ff7d42f101117509db",
+     "signature_verifies": true
+    },
+    "sig-byte-changed": {
+     "bytes": 4119,
+     "right": "refuse",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "refuse",
+     "rule_C_registered_form": "refuse",
+     "sha256_envelope": "7a389895036346bb8a44ad9318ff253512fda1fc7b937fffc7baeab51f28071a",
+     "sha256_registered_form": "7a389895036346bb8a44ad9318ff253512fda1fc7b937fffc7baeab51f28071a",
+     "sha256_sig_structure": "0a4c3596d9a735d8b68d21f7228da39779153ccb7ea8d8ff7d42f101117509db",
+     "signature_verifies": false
+    },
+    "with-receipt": {
+     "bytes": 4312,
+     "right": "accept",
+     "rule_A_whole_envelope": "refuse",
+     "rule_B0_sig_structure_only": "accept",
+     "rule_B_sig_structure_plus_signature": "accept",
+     "rule_C_registered_form": "accept",
+     "sha256_envelope": "24161146ec7db6b00076e8e93e6baeeefe9c80c484d6856ae1caa3fb4c38be58",
+     "sha256_registered_form": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+     "sha256_sig_structure": "0a4c3596d9a735d8b68d21f7228da39779153ccb7ea8d8ff7d42f101117509db",
+     "signature_verifies": true
+    }
+   },
+   "issuer_key": "the issuer key verifies the registered statement",
+   "receipt_sha256": "694e4fdee6fda02bdc02b1208605ae7e616eb0b87138a1c9616accee74357fa9",
+   "registered_form_sha256": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+   "registered_signature_verifies": true,
+   "sig_structure_sha256": "0a4c3596d9a735d8b68d21f7228da39779153ccb7ea8d8ff7d42f101117509db",
+   "source": "vectors ef6be3d scitt-composition/verdicts/late-correction/v1.container.json",
+   "statement_sha256": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e"
+  }
+ },
+ "tally": {
+  "rule_A_whole_envelope": {
+   "not_established": 0,
+   "right": 6,
+   "wrong": 2
+  },
+  "rule_B0_sig_structure_only": {
+   "not_established": 0,
+   "right": 4,
+   "wrong": 4
+  },
+  "rule_B_sig_structure_plus_signature": {
+   "not_established": 0,
+   "right": 8,
+   "wrong": 0
+  },
+  "rule_C_registered_form": {
+   "not_established": 0,
+   "right": 8,
+   "wrong": 0
+  }
+ }
+}

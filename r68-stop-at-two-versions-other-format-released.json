@@ -1,0 +1,80 @@
+{
+  "name": "r68-stop-at-two-versions-other-format-released",
+  "section": "draft-wright-verdict-record-06 Section 7.1",
+  "description": "Two held versions 1 of one record, A1a and A1b. A2 retracts and supersedes A1a, and cites A1b's bytes under the opaque format. Its walk stops before the two versions. A2 does not depend on itself, so the checker relies on it. C cites A1b's bytes under the opaque format, not as \"verdict-record/2\". The cause of Section 7.1 does not reach that citation: released. r16 is the same stop with a \"verdict-record/2\" citation: held.",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6OX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI5N2NjODUyMDM4ZjMxNTYxNDVkYTUwYTY1NDQ3YjdlN2I0NDZlZTQ2OTY4ZGVmNzRiOWMxYzlkYjQ5NDQ1MmE1In1dLCJrZXkiOiJrLWEiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
+  "record_sha256": "c10e2c83254d7a4204d8ef564b5cf33f774f4cad45bd3cbb9cc40d70e987ab6b",
+  "evidence_items": [
+    {
+      "b64": "eyJpdGVtIjoieCIsIm5vdGUiOiJhbiBvcGFxdWUgdGVzdCBpdGVtIn0="
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoid3JpdGVyLmV4YW1wbGUifQ==",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "d13d522f64bcec6e96a9007aeedb96d8916f26389233d63f6cb9c52645135ed3",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6Nn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoid3JpdGVyLmV4YW1wbGUifQ==",
+      "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "97cc852038f3156145da50a65447b7e7b446ee46968def74b9c1c9db494452a5",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    },
+    {
+      "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJyZXRyYWN0cyI6dHJ1ZSwidmFsdWUiOjR9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibWluIiwidmFsdWUiOiJ2YWx1ZSJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiOTdjYzg1MjAzOGYzMTU2MTQ1ZGE1MGE2NTQ0N2I3ZTdiNDQ2ZWU0Njk2OGRlZjc0YjljMWM5ZGI0OTQ0NTJhNSJ9XSwia2V5Ijoiay1hIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6IndyaXRlci5leGFtcGxlIn0=",
+      "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+      "container": {
+        "kind": "test-writer-key",
+        "record_sha256": "8ca44d0723a993af65e98a6a9e0de8b833b91b92a23a61d47358cc1dca88bc70",
+        "writer": "writer.example",
+        "key_ref": "key-w"
+      }
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "adad080e312902c14404526c6b64125a3d78263d7cda09d70149b45a53198935",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps",
+      "not_relied_on",
+      "retractions",
+      "differs_without_retraction"
+    ],
+    "sha256": "f130b289a8d19eb2398cf6d71e0150847f7b0c4fd7afa17890c21dc9e18dc723"
+  },
+  "hold": [
+    "test_writer_key.py"
+  ],
+  "trust_anchors": {
+    "writers": {
+      "writer.example": [
+        "key-w"
+      ],
+      "citer.example": [
+        "key-c"
+      ]
+    }
+  },
+  "decided_by": "A citation of any of these versions under another format is not affected."
+}

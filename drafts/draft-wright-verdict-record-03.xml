@@ -1,0 +1,1020 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="exp" docName="draft-wright-verdict-record-03" ipr="trust200902" version="3" xml:lang="en" tocInclude="true" sortRefs="true" symRefs="true">
+  <front>
+    <title abbrev="Verdict Records">Verdict Records: Results on Claims that Cite Receipts as Evidence</title>
+    <seriesInfo name="Internet-Draft" value="draft-wright-verdict-record-03"/>
+    <author fullname="Darren Wright" initials="D." surname="Wright">
+      <organization>Sencor AI S.L.</organization>
+      <address>
+        <postal>
+          <country>Spain</country>
+        </postal>
+        <email>darren@sencor.ai</email>
+      </address>
+    </author>
+    <date day="22" month="November" year="2026"/>
+    <keyword>verdict</keyword>
+    <keyword>claim</keyword>
+    <keyword>receipt</keyword>
+    <keyword>evidence</keyword>
+    <abstract>
+      <t>This document defines a verdict record: a statement, bound to its issuer, of a result reached on a claim, together with the evidence the result relies on and the rule by which the result can be re-derived. Evidence is cited by digest and can be a receipt or record in any format, such as a SCITT Receipt or an Agent Action Capsule. The document defines how a checker checks a verdict record and what such a check does and does not show. It defines no receipt format and changes none.</t>
+    </abstract>
+  </front>
+  <middle>
+    <section anchor="intro">
+      <name>Introduction</name>
+      <t>Many formats record that something happened or that something was said. A SCITT Signed Statement, registered on a Transparency Service, yields a Receipt <xref target="RFC9943"/>. An Agent Action Capsule records one agent action and its disposition <xref target="I-D.mih-scitt-agent-action-capsule"/>. A Signed Evaluation Receipt records one evaluation result <xref target="I-D.gruszka-signed-evaluation-receipts"/>. A Receipt is issued by the Transparency Service on which the statement is registered.</t>
+      <t>These formats record acts and statements. They do not record a conclusion about them. This document defines that conclusion: a verdict record. A verdict record states a result reached on a claim, and cites receipts and records as its evidence. It does not define how evidence is captured. It does not replace any receipt format.</t>
+      <t>A verdict record names the rule that gave its result. Where the rule is mechanical, any checker that holds the evidence can run the rule again and compare. Where no mechanical rule can give the result, the record says so. A check then shows only what the result was based on, and when.</t>
+      <t>A check of a verdict record never shows that a claim is true. It shows that the issuer stated the result, on the stated evidence, under the stated rule.</t>
+      <t>The audit architecture <xref target="I-D.kuehlewind-audit-architecture"/> describes an Auditor. The Auditor decides whether recorded behaviour matched the user's intent and the authorization in force, and whether recorded evidence supports or contradicts a claim. A verdict record is one way to record that decision. A party that trusts neither the agent nor its operator can then check what the decision was based on. The records that the architecture defines can be its evidence.</t>
+      <section anchor="overview">
+        <name>An Example</name>
+        <t>A person approves a refund of 120.00 EUR. An agent then sends a payment of 150.00 EUR. Three signed records exist: the approval, the agent's execution receipt, and the payment provider's record of what was paid.</t>
+        <t>An auditor writes a verdict record. Its claim is "the payment was as approved". Its evidence is the three records, each cited by the SHA-256 digest of its bytes. Its rule compares the approved amount with the paid amount. Its result is that the payment was not as approved.</t>
+        <t>A checker who holds the three records runs the same rule on them. If the checker gets the same result, the record is released. If the checker gets a different result, the record is refused. If the checker cannot read one of the records, the record is held, and the report names the missing record. The record never says that the auditor is right. It lets anyone see what the result rests on, and repeat it.</t>
+      </section>
+      <section anchor="reqlang">
+        <name>Requirements Language</name>
+        <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when, they appear in all capitals, as shown here.</t>
+      </section>
+      <section anchor="terms">
+        <name>Terminology</name>
+        <dl newline="false" spacing="normal">
+          <dt>Claim:</dt>
+          <dd>A statement whose support is in question. A record or receipt in any format can carry a claim. A claim can also be stated as text.</dd>
+          <dt>Evidence item:</dt>
+          <dd>A sequence of bytes that a verdict record cites by its digest, such as a receipt, a signed statement or a record.</dd>
+          <dt>Issuer:</dt>
+          <dd>The party whose key binds a verdict record. The record names it in its <tt>writer</tt> member.</dd>
+          <dt>Checker:</dt>
+          <dd>Whoever runs the checks of <xref target="checking"/>. A checker needs no access to the issuer's systems.</dd>
+          <dt>Presenter:</dt>
+          <dd>Whoever gives the checker a verdict record and its evidence items. That can be the issuer, a party that relies on the record, or anyone.</dd>
+          <dt>Rule:</dt>
+          <dd><t>A named, specified procedure that gives a result again from the inputs a record names (<xref target="members"/>). The name <tt>judgement</tt> means that no mechanical rule can give the result again.</t><t>A rule name other than <tt>judgement</tt> SHOULD identify the version of the specification it names. A changed rule then has a new name. A rule name can be a URI that carries the SHA-256 digest of the specification's bytes, such as an ni URI <xref target="RFC6920"/>. A checker then holds a specification under that name only if the specification's bytes have that digest.</t></dd>
+          <dt>Verdict:</dt>
+          <dd><t>In this document, the result a verdict record states. The record's issuer reaches it on a claim, and it is checked as <xref target="checking"/> says.</t><t>Other documents use the word for other things: the status an acting party records about its own action <xref target="I-D.noa-scitt-ai-agent-receipt"/>; a Verifier's finding on a delivery within one task contract <xref target="I-D.laxsharma-pact"/>; or a field in the output of a settlement function <xref target="I-D.oga-musubi-settlement"/>. A verdict record can cite each of these as evidence. None of them is a verdict record.</t></dd>
+        </dl>
+      </section>
+    </section>
+    <section anchor="record">
+      <name>The Verdict Record</name>
+      <section anchor="encoding">
+        <name>Encoding and Digests</name>
+        <t>A verdict record is a JSON object <xref target="RFC8259"/> in canonical form. The canonical form is that of the JSON Canonicalization Scheme <xref target="RFC8785"/>, restricted by this section to ASCII member names and integer numbers. In canonical form:</t>
+        <ul>
+          <li>Object members are sorted by name, compared as sequences of UTF-16 code units. For ASCII names, this is the same as comparing code points.</li>
+          <li>There is no whitespace outside strings.</li>
+          <li>Strings escape only the quotation mark (as \"), the reverse solidus (as \\) and the control characters U+0000 to U+001F, each written as \b, \t, \n, \f or \r where one of those applies and otherwise as \u followed by four lowercase hex digits.</li>
+          <li>Every other character, the solidus and U+007F included, is written as its UTF-8 bytes.</li>
+          <li>Numbers are integers.</li>
+          <li>Arrays keep their order.</li>
+        </ul>
+        <t>Re-serializing the parsed record MUST give the same bytes. A member name that holds a character outside ASCII (U+0000 to U+007F), at any depth, breaks this section. A member value can hold any character.</t>
+        <t>A verdict record MUST be strict JSON:</t>
+        <ul>
+          <li>valid UTF-8 that does not start with a byte-order mark;</li>
+          <li>no object, at any depth, has the same member name twice;</li>
+          <li>no escape forms a lone surrogate.</li>
+        </ul>
+        <t>A checker MUST refuse JSON nested deeper than 32 levels at any point. The record itself is at level 1. Each object or array inside it adds one level.</t>
+        <t>An integer is written as an optional minus sign and digits only. It has no leading zero, no fraction and no exponent. It lies between -(2^53 - 1) and 2^53 - 1. A number in the record's bytes written with a fraction or an exponent, such as 1.0 or 1e2, breaks this section.</t>
+        <t>A time is UTC, written YYYY-MM-DDTHH:MM:SS.ffffffZ with exactly six fraction digits. It names a day that exists in the Gregorian calendar and a second from 00 to 59. Two times are compared as the instants they name. In this form, that is the order of their strings.</t>
+        <t>Hex is lowercase, two characters per byte, with no prefix.</t>
+        <t>A member of the wrong JSON type is refused at the step that reads it.</t>
+        <t>Three kinds of record are refused before any step runs: bytes that break the rules of this section; a record that breaks <xref target="members"/> other than in <tt>evidence</tt> and <tt>check</tt>; and a record that breaks <xref target="claim"/>. The state is then refused, and no step has a result.</t>
+        <t>A refusal before any step is named by the section whose rule the record breaks: this section, <xref target="members"/> or <xref target="claim"/>. A rule of form that this section states and <xref target="members"/> applies to a member, such as the form of a time or of hex, is a rule of this section. Where a record breaks rules of more than one of the three sections, the refusal is named by the first of them in that order. Two checkers name the same refusal by the same section. Their words for the rule broken can differ.</t>
+        <t>The digest of a verdict record, and of an evidence item, is the SHA-256 hash <xref target="FIPS180-4"/> of its exact bytes, written in hex. This document defines no salted or hiding form of digest.</t>
+      </section>
+      <section anchor="members">
+        <name>Members</name>
+        <t>A verdict record has exactly the members below. No other member is allowed. The members <tt>v</tt>, <tt>kind</tt>, <tt>key</tt>, <tt>version</tt>, <tt>writer</tt> and <tt>body</tt> MUST be present. A record without <tt>evidence</tt> or <tt>check</tt> can be parsed, but fails step 1 or step 2 of <xref target="steps"/>.</t>
+        <dl newline="false" spacing="normal">
+          <dt><tt>v</tt>:</dt>
+          <dd>A string. This document defines the value "verdict-record/1". A record with any other value breaks this section.</dd>
+          <dt><tt>kind</tt>:</dt>
+          <dd>A string: the record kind. This document defines two kinds. "check-run" is a run of a mechanical rule on the inputs the record names. "model-decision" is a decision made by an AI model. A kind that starts with "x-" is private. A checker reads any string as a kind, including one this document does not define. Only step 1 depends on the kind.</dd>
+          <dt><tt>key</tt>:</dt>
+          <dd>A non-empty string: the record's key within its kind, chosen by the issuer. It MUST be opaque.</dd>
+          <dt><tt>version</tt>:</dt>
+          <dd>An integer of 1 or more: the version of this record for this key.</dd>
+          <dt><tt>supersedes</tt>:</dt>
+          <dd>Null, or absent, for version 1. For a later version it MUST be present and is the digest of the previous version. The previous version is a record with the same <tt>writer</tt>, <tt>kind</tt> and <tt>key</tt>, and a <tt>version</tt> one lower. <xref target="state"/> says what a checker reports about it.</dd>
+          <dt><tt>writer</tt>:</dt>
+          <dd>A non-empty string: the issuer, the party whose key binds the record.</dd>
+          <dt><tt>actor</tt>:</dt>
+          <dd>An object: who reached the result. Its members are <tt>type</tt> ("person" or "system") and <tt>id</tt>. For a system, it also has <tt>model</tt> and <tt>model_version</tt>. It has no other members. The values of <tt>id</tt>, <tt>model</tt> and <tt>model_version</tt> are strings.</dd>
+          <dt><tt>act_time</tt>:</dt>
+          <dd>A time: when the result was reached, by the issuer's statement.</dd>
+          <dt><tt>evidence</tt>:</dt>
+          <dd>An array of the evidence items this record relies on. Each entry is an object with exactly two members: <tt>sha256</tt>, the digest of the item (<xref target="encoding"/>); and <tt>format</tt>, a non-empty string that names the format by whose rules the item is verified (<xref target="formats"/>).</dd>
+          <dt><tt>check</tt>:</dt>
+          <dd><t>An object with exactly these members:</t><ul><li><tt>rule</tt>: a non-empty string, the name of the rule;</li><li><tt>inputs</tt>: optional, described below;</li><li><tt>result</tt>: any JSON value, the result the rule gave. The rule's specification fixes the results it can give.</li></ul><t>The member <tt>inputs</tt> is an object. Each of its members names one input of the rule. Its value says where the checker reads that input:</t><ul><li>A string: the name of a member of <tt>body</tt>. The input is that member's value.</li><li>An object with the member <tt>evidence</tt>, an integer index into the <tt>evidence</tt> array, and optionally the member <tt>pointer</tt>, and no other member. With no <tt>pointer</tt>, the input is the digest the checker computes from the item it holds for that entry. With <tt>pointer</tt>, a JSON Pointer <xref target="RFC6901"/>, the input is the value at that pointer in the item's bytes. The checker parses the item as strict JSON by the rules of <xref target="encoding"/>. The item need not be in canonical form. The pointer "" means the whole document <xref target="RFC6901"/>, so it makes the whole parsed item the input. That is how a rule runs a format's own check again over an item.</li></ul><t>An issuer SHOULD bind an input to evidence, not copy a value from an evidence item into <tt>body</tt>. A copy is the issuer's statement. A bound input is read from the cited bytes.</t></dd>
+          <dt><tt>body</tt>:</dt>
+          <dd>An object: the content of the record. Its members depend on <tt>kind</tt>. It holds the claim (<xref target="claim"/>) and any values that the rule reads from <tt>body</tt>.</dd>
+        </dl>
+      </section>
+      <section anchor="claim">
+        <name>The Claim</name>
+        <t>The member <tt>body.claim</tt>, which MUST be present, names the claim the verdict is about. It is an object with exactly one of two members:</t>
+        <ul>
+          <li><tt>text</tt>: a string that states the claim; or</li>
+          <li><tt>ref</tt>: an evidence entry, as in <tt>evidence</tt>, for the record or receipt that carries the claim.</li>
+        </ul>
+        <t>When <tt>ref</tt> is used, the same entry MUST also appear in <tt>evidence</tt>. That is, <tt>evidence</tt> is an array with an entry equal to <tt>ref</tt> as a JSON value (<xref target="steps"/>). A record whose <tt>ref</tt> does not appear in <tt>evidence</tt>, including a record with no <tt>evidence</tt> array, breaks this section and is refused before any step runs (<xref target="encoding"/>).</t>
+      </section>
+    </section>
+    <section anchor="carriage">
+      <name>Carrying a Verdict Record</name>
+      <t>This document does not define how a verdict record is signed, time-stamped or made available. A checker needs three things from the container that carries the record:</t>
+      <ul>
+        <li>the exact bytes of the record;</li>
+        <li>a key that bound those bytes, shown to belong to the party the record names in <tt>writer</tt>;</li>
+        <li>an upper time bound: a time no later than which the record existed. The checker sets this bound itself.</li>
+      </ul>
+      <t>By default, the upper time bound is the time at which the checker first held the record's bytes. The checker can hold an earlier bound from outside the issuer's reach, such as a Receipt it verifies or a time-stamp token from an authority it trusts. It may use that bound instead. A time stated by the issuer, in the record or in an item, is not an upper time bound.</t>
+      <t>One such container is a SCITT Signed Statement whose payload is the verdict record, registered on a Transparency Service whose Receipt the checker verifies <xref target="RFC9943"/>.</t>
+      <t>The container may not show that the record is the writer's. The steps of <xref target="steps"/> still run and are reported. The state is held, with the reason (<xref target="state"/>), even where a step FAILs. A failure in bytes not shown to be the writer's is not reported as the writer's.</t>
+    </section>
+    <section anchor="checking">
+      <name>Checking a Verdict Record</name>
+      <section anchor="results">
+        <name>Results of a Step</name>
+        <dl newline="false" spacing="normal">
+          <dt>PASS:</dt>
+          <dd>the step ran and its condition holds.</dd>
+          <dt>FAIL:</dt>
+          <dd>the step ran and its condition does not hold. The result names the step.</dd>
+          <dt>NOT RUN:</dt>
+          <dd>an input the step needs is missing, or is not shown to come from outside the issuer's reach (<xref target="inputs"/>). The result names the step and the input it needs.</dd>
+        </dl>
+        <t>When a step cannot run, the check continues with its other steps. If any step FAILs, the check FAILs at the first step that FAILed, whether or not an earlier step could not run. Otherwise, the check is NOT RUN at the first step that could not run. That step is the step the check names. A record refused before any step names no step. A section names its refusal (<xref target="encoding"/>).</t>
+        <t>Two checkers that implement this document and hold the same inputs MUST give the same result and name the same step. No step reads the checker's clock.</t>
+      </section>
+      <section anchor="inputs">
+        <name>Inputs</name>
+        <t>Every input that a step relies on MUST come from outside the issuer's reach. In this document, an input is outside the issuer's reach in two ways only:</t>
+        <ul>
+          <li>the checker computes it from bytes it holds: a digest, a signature, or the re-run of a rule; or</li>
+          <li>it is the checker's own input: its policy (<xref target="policy"/>), its trust anchors, this document, and the rule specifications it holds.</li>
+        </ul>
+        <t>A checker MUST NOT take its own inputs from the record or from the issuer.</t>
+        <t>A statement made by the issuer alone, such as the content of the record, can be reported. It MUST NOT make a step PASS that would otherwise not pass.</t>
+        <t>A step MUST NOT rely on the absence of a statement that the issuer or the presenter could withhold.</t>
+        <t>There is one exception. Under the default policy (<xref target="policy"/>), step 3 can rely on a value in <tt>body</tt> that <tt>check.inputs</tt> names. That value is the issuer's statement. The report names each such input, so a reader can see which inputs came from the issuer.</t>
+      </section>
+      <section anchor="steps">
+        <name>Steps</name>
+        <t>Step 1. The member <tt>check</tt> MUST be present. It MUST name a rule and give a result. The rule <tt>judgement</tt> is allowed only for kinds that the checker's policy lists. Otherwise step 1 FAILs.</t>
+        <t>Step 2. The member <tt>evidence</tt> MUST be an array of entries as in <xref target="members"/>. For each entry, the checker MUST hold an item whose digest equals the entry's <tt>sha256</tt>. If it does not, step 2 is NOT RUN, naming the entry.</t>
+        <t>Each item is verified by the rules of the format its entry names. The checker does not rely on an item in these cases:</t>
+        <ul>
+          <li>the item does not verify;</li>
+          <li>the checker's policy does not list its format;</li>
+          <li>the policy lists its format, but the checker holds no rules for that format.</li>
+        </ul>
+        <t>Step 2 is then NOT RUN, naming the item. Step 2 examines every entry. When it is NOT RUN, it names every entry it cannot rely on, each with its reason. An <tt>evidence</tt> array with no entries passes step 2.</t>
+        <t>An item that is itself a verdict record is checked by this section, as a record of its own. It verifies only when its own state is released. An item's verification can give it an upper time bound. That bound MUST NOT be later than the upper time bound of the record that cites it. If it is later, step 2 is NOT RUN.</t>
+        <t>The checker's policy sets how deep such citations are followed. The record being checked is at depth 0, so following one citation needs a depth of 1 or more. Beyond that depth, step 2 is NOT RUN.</t>
+        <t>Step 3. If the rule is <tt>judgement</tt>, step 3 runs nothing again and PASSes. If <tt>check</tt> does not name a rule and give a result, step 3 is NOT RUN. Otherwise the checker resolves each input that <tt>check.inputs</tt> names (<xref target="members"/>), whether or not it holds the rule's specification.</t>
+        <t>If <tt>check.inputs</tt> is present and is not an object, that is a FAIL of this step, not a result of the rule. The same applies when an input cannot be resolved:</t>
+        <ul>
+          <li>no such member of <tt>body</tt>;</li>
+          <li>no such evidence entry;</li>
+          <li>a binding object without <tt>evidence</tt>, or with another member;</li>
+          <li>an index or a pointer of the wrong JSON type;</li>
+          <li>a pointer that does not resolve;</li>
+          <li>an item that is not JSON by the rules of <xref target="encoding"/>.</li>
+        </ul>
+        <t>An item read through a pointer is parsed by the strict-JSON and nesting rules of <xref target="encoding"/> only. It need not be in canonical form, and its numbers need not be integers.</t>
+        <t>Some inputs make step 3 NOT RUN: an input bound to an evidence item that the checker does not hold, or that step 2 does not rely on; and an input read from <tt>body</tt> when the checker's policy reads inputs from evidence only (<xref target="policy"/>).</t>
+        <t>If the rule is not <tt>judgement</tt>, the checker MUST hold the rule's specification to run it again. If it does not, step 3 is NOT RUN, naming the rule's specification as the input it needs.</t>
+        <t>A rule specification MUST state how its inputs are compared. This includes what a value present in one input and absent from the other means. The specification names that meaning as one of three:</t>
+        <ul>
+          <li>the value carries over from the input where it is present;</li>
+          <li>the absent value is a default that the specification declares; or</li>
+          <li>the two inputs are not comparable on that value, and the rule gives the result its specification names for that case.</li>
+        </ul>
+        <t>A rule specification MUST state the inputs the rule takes and the JSON type of each. It MUST give a result for every set of inputs of those types. For a rule the checker holds, a different set of inputs, or an input of another JSON type, is a FAIL of this step.</t>
+        <t>A rule specification MUST state what its result speaks to: what the rule tests, and what a result does not say. For example, a rule that tests whether an item conforms to a stated specification says nothing about whether the item is fit for a purpose.</t>
+        <t>A rule specification MAY name a result by which the rule declines to decide, for example where its inputs are not comparable. That result is compared with <tt>check.result</tt> like any other result. A record whose rule declined is released when the re-run also declines. It shows only that the rule declined on the stated evidence (<xref target="shows"/>). An input the checker cannot read is not a reason for a rule to decline. It makes step 3 NOT RUN.</t>
+        <t>Within step 3, a FAIL outranks a NOT RUN: if any input makes the step FAIL, the step FAILs, whatever the other inputs give. The checker runs the rule again only when every input has been read and is of the stated type. The result of the re-run MUST equal <tt>check.result</tt> as a JSON value. If it does not, step 3 FAILs.</t>
+        <t>Two JSON values are equal when:</t>
+        <ul>
+          <li>both are strings with the same sequence of code points;</li>
+          <li>both are numbers with the same mathematical value;</li>
+          <li>both are true, both are false, or both are null;</li>
+          <li>both are arrays of the same length whose members are equal in order; or</li>
+          <li>both are objects with the same member names whose values are equal name by name.</li>
+        </ul>
+        <t>The check passes when steps 1 to 3 PASS.</t>
+      </section>
+      <section anchor="state">
+        <name>State and Report</name>
+        <t>A checker reports the record's state. There are four states:</t>
+        <ul>
+          <li>released: steps 1 to 3 PASS;</li>
+          <li>held: no step FAILs, and at least one step is NOT RUN;</li>
+          <li>refused: a step FAILs. There is one exception: where the container does not show the record to be the writer's, the state is held (<xref target="carriage"/>);</li>
+          <li>no verdict: the checker's own policy is invalid.</li>
+        </ul>
+        <t>With the state, the checker reports each step's result. For each step that FAILed or did not run, it reports the step. For a step that did not run, it also reports the input that the step needed. It names the step that the check names (<xref target="results"/>). For a record refused before any step, it names the section that names the refusal (<xref target="encoding"/>).</t>
+        <t>The report names each rule input read from <tt>body</tt>, which step 3 can rely on under the default policy. It also names each rule input read from an evidence item. A reader can then see which inputs are the issuer's statement and which the checker read from cited bytes (<xref target="inputs"/>). The report names, as not used, each member of the checker's policy that this document does not define (<xref target="policy"/>).</t>
+        <t>A checker MUST NOT report any word or member that speaks for the whole record and that a reader could take as "this is true". Examples are verified, valid, true, trusted, correct, proven, confirmed and OK. A summary line, where one is printed, names the state and every step's result.</t>
+        <t>This applies to the report on the verdict record. A format's own verification can report a word such as verified for one of its dimensions. A checker can give that report beside its own, attributed to the format. It never puts that word inside its own report or its summary line.</t>
+        <t>A state speaks as of the record's upper time bound. The report states that time and how the checker set it. It also states the SHA-256 digest of the checker's policy, over its canonical form (<xref target="encoding"/>), and of each set of trust anchors the checker used. Another checker can then see what the state rests on.</t>
+        <t>A record's <tt>supersedes</tt> can name an earlier version. Where the checker holds a record with that digest, it checks that record as a record of its own. It reports that state beside the state of the later record. The earlier version's state does not change the later record's state, because the later version can be the correction of the earlier one. Where the checker does not hold a record with that digest, the report states "supersedes not held". No step relies on <tt>supersedes</tt>.</t>
+        <t>Some evidence items that step 2 relies on name, through their verification, the key that signed them. For each such item, the report states how that key stands to the key that bound the record:</t>
+        <ul>
+          <li>the same key;</li>
+          <li>a different key held by the same party;</li>
+          <li>a key held by a different party; or</li>
+          <li>not established.</li>
+        </ul>
+        <t>The checker derives this from its trust anchors and the keys it verified. It never derives it from the record or from a statement in an item. Where its trust anchors do not say whether two keys are held by the same party, the report says not established. This does not change the record's state. It lets a reader who needs evidence from a party other than the writer see whether the record has it.</t>
+      </section>
+      <section anchor="policy">
+        <name>Checker Policy</name>
+        <t>A checker's policy is its own input. It is a JSON object with these members:</t>
+        <dl newline="false" spacing="normal">
+          <dt><tt>judgement_kinds</tt>:</dt><dd>An array of strings: the kinds for which <tt>judgement</tt> is allowed.</dd>
+          <dt><tt>formats</tt>:</dt><dd>An array of strings: the evidence formats that the checker can verify.</dd>
+          <dt><tt>citation_depth</tt>:</dt><dd>An integer of 0 or more: the depth of citation the checker follows (<xref target="steps"/>).</dd>
+          <dt><tt>inputs_from_evidence_only</tt>:</dt><dd>Optional. True or false, and false when absent: whether rule inputs are read from evidence only. By default, each input is read from <tt>body</tt> or from evidence, as the input says.</dd>
+        </dl>
+        <t>A policy that is not a JSON object, that lacks one of the first three members, or that states any of these four members in a form other than these, is invalid. A checker whose policy is invalid gives no verdict.</t>
+        <t>A policy member that this document does not define does not make the policy invalid. The checker does not apply it, and the report names it as not used (<xref target="state"/>). The policy's digest covers it. So a limit stated under a name that this document does not define is not applied, and a reader of the report can see that it was not.</t>
+        <t>Reading inputs from evidence only means that step 3 reads bytes that the record cites by digest, not values written into <tt>body</tt>. Those bytes are outside the issuer's reach only as far as their verification in step 2 shows that another party made them. A record can still carry values in <tt>body</tt>. Under this policy, an input bound to <tt>body</tt> makes step 3 NOT RUN (<xref target="steps"/>), and other values in <tt>body</tt> take no part in the check.</t>
+      </section>
+    </section>
+    <section anchor="shows">
+      <name>What a Check Shows and Does Not Show</name>
+      <t>A released verdict record shows that its issuer stated the result, on the stated evidence, under the stated rule, no later than its upper time bound. It never shows that the claim is true.</t>
+      <t>A state does not say how far a relying party should trust the issuer. That is the relying party's choice. It can use the issuer's other records to make it.</t>
+      <t>For the rule <tt>judgement</tt>, a check shows only what the result was based on, and when. It does not show that the judgement is correct.</t>
+      <t>A result speaks only to what its rule's specification says the rule tests (<xref target="steps"/>). A rule can decline to decide. A released record with that result shows that the rule declined, on the stated evidence. It shows nothing about the claim either way.</t>
+      <t>The values in <tt>body</tt> that a rule reads are the issuer's statement. A check does not show that they are true. An input bound to an evidence item shows only that the rule read the cited bytes. It does not show that what those bytes state is true.</t>
+      <t>A check does not show any of these:</t>
+      <ul>
+        <li>that the issuer kept its key secret;</li>
+        <li>that no other version of the record exists, beyond those the checker holds;</li>
+        <li>that no evidence item has been withdrawn (<xref target="reassess"/>);</li>
+        <li>that the evidence a record cites is all the evidence there was;</li>
+        <li>that the issuer wrote a record for every result it reached.</li>
+      </ul>
+      <t>A verdict record gives no completeness property. Where completeness matters, it comes from outside the record: from the container, or from the formats of the evidence items. An example is a sequence that makes an omitted record visible, as the per-boundary sequence and sealing record of <xref target="I-D.sirkkavaara-vaara-receipt"/> do.</t>
+      <t>The state held does not by itself say why evidence is missing. For each entry that step 2 cannot rely on, the report names the entry and its reason:</t>
+      <ul>
+        <li>the checker holds no item with that digest;</li>
+        <li>the item does not verify by its format; or</li>
+        <li>the checker's policy does not list the format, or the checker holds no rules for it (<xref target="steps"/>).</li>
+      </ul>
+      <t>So evidence that is cited and not held is told apart from evidence that is held and could not be read. Evidence that was expected and is missing is not told apart from evidence that was never owed. A record cites only what it relies on, and no step relies on the absence of a statement (<xref target="inputs"/>). That difference is left to the evidence, to the container, and to the formats of the evidence items.</t><t>The evidence can carry that difference. Before an action, a party can sign a list of the records the action owes: their source, their record class, and the interval they cover. A verdict record can cite that list as evidence, with a rule that compares the records the list names with the evidence the verdict record cites. The rule's result then names each owed record that is missing. A record that the list does not name was never owed. The list needs evidence of when it existed that its signer does not control, such as a Receipt or a time-stamp token: a list written after the action could be made to fit the result. No step relies on an absence. The rule reads only the list and the items the checker holds (<xref target="inputs"/>).</t>
+    </section>
+    <section anchor="reassess">
+      <name>Reassessment and Withdrawn Evidence</name>
+      <t>A result can change. Evidence can arrive late. A cited item can be withdrawn or superseded. The rule or the policy can change. A verdict record does not change. A reassessment is a new record.</t>
+      <t>An issuer that reassesses its own result writes a new version of the same key. Its <tt>supersedes</tt> is the digest of the earlier version. Both versions remain checkable.</t>
+      <t>A party that reassesses another issuer's record writes a record of its own and cites the earlier record as evidence. If it cites the earlier record with the format "verdict-record/1", the new record is released only while the earlier one is. To reassess a record that is no longer released, it cites the earlier record's bytes under another format.</t>
+      <t>Where a record cites another verdict record, the cited record is checked each time the citing record is checked. The citing record relies on it only if the cited record is released. Otherwise step 2 is NOT RUN (<xref target="steps"/>). A change to the state of a cited record therefore reaches every record that cites it, to the depth the checker follows, the next time that record is checked.</t>
+      <t>The check is deterministic (<xref target="results"/>). So such a change comes only from a change in the items the checker holds, or in its own inputs, such as its trust anchors or policy. No notice is sent to the citing records. The aim is comparable to truth maintenance <xref target="DOYLE79"/>, but nothing keeps justification links: the dependency is computed again when a record is checked.</t>
+      <t>A later version of a cited record does not by itself change the state of the earlier version. How a checker that holds a later version treats a citation of the earlier one is an open question (<xref target="open"/>).</t>
+      <t>No step relies on the absence of a statement (<xref target="inputs"/>). So a checker cannot conclude that an evidence item has not been withdrawn. A withdrawal, retraction or revocation changes a check in two cases only: where the verification rules of the item's format take it as input, or where the checker's trust anchors or policy change. No step of <xref target="steps"/> reads it otherwise.</t>
+      <t>Each record cites its evidence by the digest of the item's bytes. A party that keeps an index from each item's digest to the records that cite it can find every record that relied on an item when the item is withdrawn. It can then write a reassessment of each. Quality management calls this forward traceability, and uses it to find every product built from a recalled part. Carried through to holding each affected result and recording a decision on it, this document calls it retraction propagation. This document defines no such index and requires none. A reassessment written this way is a record like any other, checked as this section says.</t>
+    </section>
+    <section anchor="formats">
+      <name>Relation to Receipt Formats</name>
+      <t>Receipts and records of other formats enter a verdict record as evidence items. Examples are SCITT Signed Statements and Receipts <xref target="RFC9943"/>, Agent Action Capsules <xref target="I-D.mih-scitt-agent-action-capsule"/> and Signed Evaluation Receipts <xref target="I-D.gruszka-signed-evaluation-receipts"/>. A verdict record adds no property to them. It requires none of them.</t>
+      <t>The <tt>format</tt> member of an evidence entry names the format of the item:</t>
+      <ul><li>a media type <xref target="RFC6838"/>, where one is registered for the item;</li><li>otherwise, a URI that names the specification of the item's format;</li><li>for an item that is itself a verdict record, the string "verdict-record/1".</li></ul>
+      <t>A checker verifies an item only by the specification so named. A format URI SHOULD identify the version of the specification it names, so that a changed format has a new name, as for rule names (<xref target="terms"/>). A format URI that carries the digest of its specification is held under the same condition as a rule name that does.</t>
+      <t>The digest in an evidence entry is the digest of the exact bytes that the item's format verifies. For a format whose items are signed envelopes, such as COSE_Sign1 or DSSE, those bytes include the envelope. Some formats identify an item by a different digest, for example a digest of the envelope's payload. That digest does not replace the one a verdict record uses. An issuer that wants to relate the two can cite the payload as an item of its own.</t>
+      <t>A Receipt from a Transparency Service <xref target="RFC9942"/> shows that a statement was registered in the log that the service served when it issued the Receipt. It does not show that the log served the same history to other parties. An issuer whose result relies on the state of the log SHOULD cite, as an item of its own, the signed state of the log against which it checked the Receipt. A checker can then compare it with log states it holds.</t>
+      <t>In the RFC9162_SHA256 receipt type, the signature does not cover the tree size that a Receipt states <xref target="RFC9942-EID9316"/>. So a Receipt of that type shows that a statement is in the log, and not the size of the log. A rule that reads the size of the log reads it from a signed log state cited as an evidence item.</t>
+      <t>Some formats report several separate results about an item, and leave to the checker which of them it requires. One is the action binding extension of the Decision Provenance Standard <xref target="DPS-AB"/>. For a checker that cites an attachment, the extension sets two groups of results apart:</t>
+      <ul><li>results about the attachment itself and the bytes it names: <tt>structural_validity</tt>, <tt>specifications</tt>, and <tt>issuer_signature</tt> with its key state under the report's <tt>trust_policy</tt>;</li><li>results that check or report what the attachment records, as its issuer recorded it.</li></ul>
+      <t>The extension says that the attachment never establishes <tt>identity_assurance</tt>, <tt>authority_assurance</tt> or <tt>legal_signature</tt>. It also says that the checker chooses which results it requires, and at which step. Read with this document, the extension works as follows. This is this document's reading of that paragraph, not the extension's own:</t>
+      <ul><li>the first group decides whether the item verifies at step 2;</li><li>the results about what the attachment records are content that a rule can read at step 3, and a rule that requires one of them names it in its specification;</li><li><tt>time_assurance</tt> is not a condition of step 2.</li></ul>
+      <t>A record of another format can also be converted into a verdict record, rather than cited as an evidence item. Konrad Gruszka mapped a decision receipt of <xref target="PROOFBUNDLE-DR"/> onto a verdict record. The two part ways in six places:</t>
+      <ul><li>Evidence digest. The receipt binds a content root: SHA-256 over the <xref target="RFC8785"/> bytes of its statement. An evidence entry gives the digest of the exact bytes of the item the checker holds (<xref target="encoding"/>). The two match only when the item is exactly those canonical bytes.</li><li>Canonical form. A verdict record's canonical form is that of <xref target="RFC8785"/>, restricted to integers no larger than 2^53 - 1 in magnitude and to ASCII member names (<xref target="encoding"/>). A receipt canonicalized by <xref target="RFC8785"/> alone can carry numbers that are not integers, and member names outside ASCII.</li><li>Signature. The receipt's DSSE signature covers its statement bytes, not the converted record. So it does not sign the converted record, and the party the record names in <tt>writer</tt> is bound to no key (<xref target="carriage"/>).</li><li>Time. A verdict record needs an upper time bound that the checker establishes (<xref target="carriage"/>). The receipt has one only through detached anchors. Without an anchor, it gives the converted record none.</li><li>Causes and gaps. The receipt's <tt>reasonCodes</tt>, <tt>notChecked</tt> and <tt>decisionChangeConditions</tt> have no member of their own in a verdict record. Converted, they sit in <tt>body</tt>, where no step checks them (<xref target="open"/>).</li><li>State and decision. Released, held and refused describe the check of a verdict record. ALLOW, DENY and REFUSE describe the decision a receipt records. A refused verdict record is not a receipt whose decision is REFUSE.</li></ul>
+    </section>
+    <section anchor="related">
+      <name>Related Work</name>
+      <t>Several documents define records of what an AI agent did, was permitted to do, or was decided about. A verdict record differs from each in the same way. It records a result reached on a claim. It cites such records as evidence. Where the rule is mechanical, it names a rule that a checker re-runs.</t>
+      <t>This section describes the published revisions cited, in one entry each. A longer comparison with each document is kept with the test vectors, at https://github.com/diggertydog/verdict-record-test-vectors/blob/main/related-work.md.</t>
+      <ul><li>The Agent Authorization Envelope <xref target="I-D.kroehl-agentic-trust-aae"/> states what an agent is mandated to do. It answers whether an agent was permitted to act; a verdict record answers whether what came of it holds. Agent authorization and delegation are within the charter of the IETF OAuth working group <xref target="OAUTH-CHARTER"/>.</li><li>Decision provenance for SCITT <xref target="I-D.lemonnier-scitt-decision-provenance"/> places a decision record under a release statement, a build attestation or an agent action record. Its records can be evidence items. As agreed between the authors, the two documents stay separate and cite each other.</li><li>The audit architecture <xref target="I-D.kuehlewind-audit-architecture"/> defines an Auditor that reaches a determination over its records, and no format for the result. A verdict record is one such format.</li><li>The AI Agent Execution Profile of SCITT <xref target="I-D.emirdag-scitt-ai-agent-execution"/> records material agent actions in a hash-chained evidence chain. Its records can be evidence items.</li><li>The pre-execution authorization profile <xref target="I-D.munoz-scitt-permit-profile"/> binds a decision to the request before the action runs. A verdict record can cite such a decision as evidence.</li><li>The AI-agent action receipt profile <xref target="I-D.noa-scitt-ai-agent-receipt"/> records the verdict of the acting producer's own enforcement boundary. That verdict is a status the acting party reports, not a verdict record. Step 2 follows its rule that a failure to authenticate one object yields no finding about another.</li><li>The Vaara receipt <xref target="I-D.sirkkavaara-vaara-receipt"/> records the decision an enforcing engine made about one action, bound by digest to its evidence. A verdict record can carry a verdict that a checker computes over such receipts, citing them as evidence items.</li><li>PACT <xref target="I-D.laxsharma-pact"/> defines a Verdict within one contract, which is disputed through a Facilitator. A verdict record is a result on any claim, checked without a Facilitator. PACT records can be evidence items.</li><li>Witness answers <xref target="I-D.oga-audit-witness-answer"/> state that a party other than the operator recomputed a published record. A verdict record can cite one as evidence. That document cites this one.</li><li>Continuity evaluation <xref target="I-D.stafordtituss-agentic-mandate-evidence"/> returns preserved, violated or unresolved over audit records, and has no record type for its output. A verdict record can carry it. Its unresolved is a result of the rule; NOT RUN is a state of the check.</li><li>The dual-receipt profile <xref target="I-D.jones-scitt-dual-receipt"/> has a validator independent of the approver sign a Policy Evaluation Statement. Such a statement can be an evidence item.</li><li>Accountability conformance <xref target="I-D.mih-agent-accountability-conformance"/> derives an aggregate disposition from records of several parties, and does not define how the result is carried. A verdict record can carry it. Both documents agree that an unknown value never counts as a pass.</li><li>Selo <xref target="I-D.hamlett-selo-architecture"/> has a policy checker sign a log of its decisions on agreements between organizations' agents. A verdict record lets a third party check an audit of that log.</li><li>Collection attestation <xref target="I-D.mckenna-webbotauth-collection-attestation"/> has an Anchor appraise the conduct a collector states. That document names a verdict record as one way to make an appraisal re-checkable.</li><li>The AI agent extension for vCon <xref target="I-D.birkholz-vcon-ai-agent-extension"/> records what an agent did in a conversation. A verdict record can cite such records as evidence.</li><li>Automated discovery of audit reports <xref target="I-D.dkg-audits-json"/> says where an organization's audit reports are found. A verdict record is one form an audit result found there can take.</li><li>The proofbundle decision receipt <xref target="PROOFBUNDLE-DR"/> identifies its policy by digest. It does not specify a re-run of the policy by a checker (<xref target="formats"/>).</li><li>Permission receipts <xref target="I-D.izmaylov-agent-permission-receipts"/> and MUSUBI settlement <xref target="I-D.oga-musubi-settlement"/> each fix one rule for a verifier. A verdict record names its rule per record.</li><li>The Gravit Epistemic Verification Protocol <xref target="I-D.gravit-gevp"/> moves claims to a committed state by convergence. A check of a verdict record never shows that a claim is true.</li><li>What an agent audit record can and cannot establish <xref target="I-D.zhang-audit-record-limits"/> states that a verifier never reports an unchecked property as passed. <xref target="shows"/> and <xref target="state"/> follow the same discipline.</li><li>Decision receipts <xref target="I-D.gruszka-audit-decision-receipts"/> give approvals, declined actions and executed actions each a signed record. They can be evidence items. That document cites this one.</li><li>Execution-trace verification for agents <xref target="I-D.durga-agenttrust-trace-verification"/> chains delegation hop records by digest. Its hop records can be evidence items, and a rule can apply two of its checks (<xref target="example-hops"/>).</li><li>Post-quantum agentic delegation <xref target="I-D.durga-pquip-pqc-agentic-delegation"/> defines hybrid signatures over delegation chains. Its receipts can be evidence items.</li><li>The Verifiable Agent Trust Envelope <xref target="VATE"/> records a new assessment for a late receipt and keeps the earlier one. <xref target="reassess"/> takes the same approach.</li><li>PALA-1 <xref target="I-D.sparysh-pala-audit"/> reports completeness as not checked where it cannot be checked. A verdict record makes no completeness claim (<xref target="shows"/>).</li></ul>
+    </section>
+    <section anchor="impl">
+      <name>Implementation Status</name>
+      <t>This section records the status of known implementations of the protocol defined by this specification at the time of posting of this Internet-Draft, and is based on a proposal described in <xref target="RFC7942"/>. It is to be removed before publication.</t><ul><li>The author's reference checker and the test vectors, at https://github.com/diggertydog/verdict-record-test-vectors. Each vector names the sentence of this document that decides its expected answer.</li><li>A checker of -02 by Lars Kersten Kroehl (MolTrust). He wrote it from the text of -02 and the test vectors' description of their file format. Its run on the 71 vectors of -02 is published with its inputs pinned <xref target="MOLTRUST-RUN"/>. It agreed with the reference checker on the state of 69 of 71 vectors, and on all three step results of 68. The run is pinned to -02. Its results on g15 and g16 are differences against -02 that this revision closes (<xref target="policy"/>). Its result on c11, refused before any step, is the same under either reading of the policy, and is what this revision states (<xref target="claim"/>).</li><li>A checker of -02 by Laurent Lemonnier, in its author's words: "a checker of verdict records written from the text of -02 alone, by Laurent Lemonnier with an AI assistant, no code of yours read, reproducing both Appendix A digests and giving the A.2 record the four states the text predicts; interop/verdict-record in dps-scitt-decision-layer, with its ambiguity log". Here "yours" is this document's author.</li><li>A third checker, written outside Sencor by Konrad Gruszka (b7n0de). He wrote it after reading the test vectors' README and the reference checker's code, so it is not independent of that checker. He reports that the 37 main vectors it ran gave the expected results. He reports that the proposal cases p01 to p07 agree with the reference checker, and that p08 differs at step 2, in the format rules for its two items.</li><li>A second checker by Konrad Gruszka, written from the text of -02 alone. He did not read the reference checker or the checker of Lars Kersten Kroehl. He reports that it agrees on the state of 77 of the 79 vectors of -02. At the vectors' head, it agrees on 97 of 99 with the readings of this revision; the cases left are g37, g38 and p08. He also reports that eight container cases, written down before the run, behave as stated. This revision settles g37 and g38 (<xref target="members"/>). It states how the container case relates to the state (<xref target="state"/>).</li></ul>
+    </section>
+    <section anchor="security">
+      <name>Security Considerations</name>
+      <t>A verdict record is its issuer's statement. Its result can be wrong. A mechanical rule can be re-run correctly on values that are false. A released state is a statement about what was asserted and on what evidence, not about the claim.</t>
+      <t>A presenter can withhold evidence items, or later versions of a record. No step relies on the absence of a statement that could be withheld (<xref target="inputs"/>). So withholding can leave a step NOT RUN, but cannot make a step PASS.</t>
+      <t>The rule <tt>judgement</tt> admits any result. A checker's policy limits it to the kinds for which the checker accepts a result that no rule re-derives.</t>
+      <t>The check is deterministic and reads no clock (<xref target="results"/>). So two checkers that hold the same inputs report the same state.</t>
+      <t>Every evidence item is given to the checker in full. Before citing an item, an issuer ought to consider whether the item is fit to pass to every party that may check the record.</t>
+      <t>Key compromise, revocation and the trustworthiness of time sources are properties of the container (<xref target="carriage"/>). They are outside the scope of this document.</t>
+      <t>This document defines no signature; the container binds a record to its writer (<xref target="carriage"/>). A large quantum computer could break some signature algorithms. That leaves a record's bytes and its evidence digests as they were. But it would let a forger bind other bytes to the writer's key. A checker can rely on such a binding only as far as it can place the record's upper time bound before the algorithm could be broken. A Receipt or a time-stamp token established at the time is one way to place it. A container for records that are to be checked over many years SHOULD bind them with a hybrid or post-quantum signature, such as ML-DSA <xref target="FIPS204"/> beside a classical algorithm, and the report states the algorithm of the key that bound the record. The digests by which a record cites its evidence are SHA-256, and this document keeps them.</t>
+    </section>
+    <section anchor="privacy">
+      <name>Privacy Considerations</name>
+      <t>A verdict record cites evidence by digest and carries none of it. Its <tt>body</tt> holds the claim and any values its rule reads. The issuer chooses what goes there. This document defines no store, registry or log for verdict records. Where a record is registered with a Transparency Service, that service's properties apply (<xref target="carriage"/>).</t>
+      <t>A digest of content that can be guessed lets anyone who holds the record confirm a guess. An issuer SHOULD NOT cite such an item by its plain digest in a record that may reach parties other than those entitled to check it. Instead, it cites an item whose format commits to the content with a salt that is not published, such as the salted argument commitment of <xref target="I-D.sirkkavaara-vaara-receipt"/>. It gives the salt only to the parties who check, for example the parties to a dispute.</t>
+      <t>Every evidence item is given to the checker in full (<xref target="security"/>). The members <tt>writer</tt>, <tt>actor</tt> and <tt>key</tt> can identify people. The member <tt>key</tt> is opaque (<xref target="members"/>). An issuer SHOULD make the others no more identifying than a checker needs.</t>
+      <t>A record cannot be withdrawn once it has left the issuer. A reassessment adds a record rather than removing one (<xref target="reassess"/>). This document does not define how long records and evidence are kept; a deployment states it. Where content is hidden, the existence, number and times of records can still reveal activity.</t>
+    </section>
+    <section anchor="iana">
+      <name>IANA Considerations</name>
+      <t>This document has no IANA actions. A later version may ask IANA for registries of record kinds, rule names and evidence format names, which this version lists in <xref target="members"/>, <xref target="steps"/> and <xref target="formats"/>.</t>
+    </section>
+  </middle>
+  <back>
+    <references anchor="sec-references">
+      <name>References</name>
+      <references anchor="sec-normative-references">
+        <name>Normative References</name>
+        <reference anchor="RFC2119" target="https://www.rfc-editor.org/info/rfc2119" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml">
+          <front>
+            <title>Key words for use in RFCs to Indicate Requirement Levels</title>
+            <author fullname="S. Bradner" initials="S." surname="Bradner"/>
+            <date month="March" year="1997"/>
+            <abstract>
+              <t>In many standards track documents several words are used to signify the requirements in the specification. These words are often capitalized. This document defines these words as they should be interpreted in IETF documents. This document specifies an Internet Best Current Practices for the Internet Community, and requests discussion and suggestions for improvements.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="2119"/>
+          <seriesInfo name="DOI" value="10.17487/RFC2119"/>
+        </reference>
+        <reference anchor="RFC8174" target="https://www.rfc-editor.org/info/rfc8174" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml">
+          <front>
+            <title>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</title>
+            <author fullname="B. Leiba" initials="B." surname="Leiba"/>
+            <date month="May" year="2017"/>
+            <abstract>
+              <t>RFC 2119 specifies common key words that may be used in protocol specifications. This document aims to reduce the ambiguity by clarifying that only UPPERCASE usage of the key words have the defined special meanings.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="8174"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8174"/>
+        </reference>
+        <reference anchor="RFC6901" target="https://www.rfc-editor.org/info/rfc6901"><front><title>JavaScript Object Notation (JSON) Pointer</title><author fullname="P. Bryan" initials="P." role="editor" surname="Bryan"/><author fullname="K. Zyp" initials="K." surname="Zyp"/><author fullname="M. Nottingham" initials="M." role="editor" surname="Nottingham"/><date month="April" year="2013"/></front><seriesInfo name="RFC" value="6901"/><seriesInfo name="DOI" value="10.17487/RFC6901"/></reference><reference anchor="RFC8259" target="https://www.rfc-editor.org/info/rfc8259" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8259.xml">
+          <front>
+            <title>The JavaScript Object Notation (JSON) Data Interchange Format</title>
+            <author fullname="T. Bray" initials="T." role="editor" surname="Bray"/>
+            <date month="December" year="2017"/>
+            <abstract>
+              <t>JavaScript Object Notation (JSON) is a lightweight, text-based, language-independent data interchange format. It was derived from the ECMAScript Programming Language Standard. JSON defines a small set of formatting rules for the portable representation of structured data.</t>
+              <t>This document removes inconsistencies with other specifications of JSON, repairs specification errors, and offers experience-based interoperability guidance.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="STD" value="90"/>
+          <seriesInfo name="RFC" value="8259"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8259"/>
+        </reference>
+        <reference anchor="FIPS180-4" target="https://doi.org/10.6028/NIST.FIPS.180-4">
+          <front>
+            <title>Secure Hash Standard (SHS)</title>
+            <author>
+              <organization>National Institute of Standards and Technology</organization>
+            </author>
+            <date year="2015" month="August"/>
+          </front>
+          <seriesInfo name="FIPS PUB" value="180-4"/>
+          <seriesInfo name="DOI" value="10.6028/NIST.FIPS.180-4"/>
+        </reference>
+      <reference anchor="RFC8785" target="https://www.rfc-editor.org/info/rfc8785" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8785.xml">
+          <front>
+            <title>JSON Canonicalization Scheme (JCS)</title>
+            <author fullname="A. Rundgren" initials="A." surname="Rundgren"/>
+            <author fullname="B. Jordan" initials="B." surname="Jordan"/>
+            <author fullname="S. Erdtman" initials="S." surname="Erdtman"/>
+            <date month="June" year="2020"/>
+            <abstract>
+              <t>Cryptographic operations like hashing and signing need the data to be expressed in an invariant format so that the operations are reliably repeatable. One way to address this is to create a canonical representation of the data. Canonicalization also permits data to be exchanged in its original form on the "wire" while cryptographic operations performed on the canonicalized counterpart of the data in the producer and consumer endpoints generate consistent results.</t>
+              <t>This document describes the JSON Canonicalization Scheme (JCS). This specification defines how to create a canonical representation of JSON data by building on the strict serialization methods for JSON primitives defined by ECMAScript, constraining JSON data to the Internet JSON (I-JSON) subset, and by using deterministic property sorting.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="8785"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8785"/>
+        </reference>
+      </references>
+      <references anchor="sec-informative-references">
+        <name>Informative References</name>
+        <reference anchor="FIPS204" target="https://doi.org/10.6028/NIST.FIPS.204"><front><title>Module-Lattice-Based Digital Signature Standard</title><author><organization>National Institute of Standards and Technology</organization></author><date month="August" year="2024"/></front><seriesInfo name="FIPS PUB" value="204"/><seriesInfo name="DOI" value="10.6028/NIST.FIPS.204"/></reference>
+        <reference anchor="RFC6920" target="https://www.rfc-editor.org/info/rfc6920">
+  <front>
+    <title>Naming Things with Hashes</title>
+    <author fullname="S. Farrell" initials="S." surname="Farrell"/>
+    <author fullname="D. Kutscher" initials="D." surname="Kutscher"/>
+    <author fullname="C. Dannewitz" initials="C." surname="Dannewitz"/>
+    <author fullname="B. Ohlman" initials="B." surname="Ohlman"/>
+    <author fullname="A. Keranen" initials="A." surname="Keranen"/>
+    <author fullname="P. Hallam-Baker" initials="P." surname="Hallam-Baker"/>
+    <date month="April" year="2013"/>
+    <abstract>
+      <t>This document defines a set of ways to identify a thing (a digital object in this case) using the output from a hash function. It specifies a new URI scheme for this purpose, a way to map these to HTTP URLs, and binary and human-speakable formats for these names. The various formats are designed to support, but not require, a strong link to the referenced object, such that the referenced object may be authenticated to the same degree as the reference to it. The reason for this work is to standardise current uses of hash outputs in URLs and to support new information-centric applications and other uses of hash outputs in protocols.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="RFC" value="6920"/>
+  <seriesInfo name="DOI" value="10.17487/RFC6920"/>
+</reference>
+        <reference anchor="RFC9942" target="https://www.rfc-editor.org/info/rfc9942">
+  <front>
+    <title>CBOR Object Signing and Encryption (COSE) Receipts</title>
+    <author fullname="O. Steele" initials="O." surname="Steele"/>
+    <author fullname="H. Birkholz" initials="H." surname="Birkholz"/>
+    <author fullname="A. Delignat-Lavaud" initials="A." surname="Delignat-Lavaud"/>
+    <author fullname="C. Fournet" initials="C." surname="Fournet"/>
+    <date month="June" year="2026"/>
+    <abstract>
+      <t>CBOR Object Signing and Encryption (COSE) Receipts prove properties of a Verifiable Data Structure (VDS) to a verifier. VDSs and associated Proof Types enable security properties, such as minimal disclosure, transparency, and non-equivocation. Transparency helps maintain trust over time and has been applied to certificates, end-to-end encrypted messaging systems, and supply chain security. This specification enables concise transparency-oriented systems by building on Concise Binary Object Representation (CBOR) and COSE. The extensibility of the approach is demonstrated by providing CBOR encodings for Merkle inclusion and consistency proofs.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="RFC" value="9942"/>
+  <seriesInfo name="DOI" value="10.17487/RFC9942"/>
+</reference>
+        <reference anchor="I-D.sirkkavaara-vaara-receipt" target="https://datatracker.ietf.org/doc/html/draft-sirkkavaara-vaara-receipt-15">
+  <front>
+    <title>The Vaara Receipt: A Recomputable Receipt Format for Decisions About Autonomous Actions</title>
+    <author fullname="Henri Sirkkavaara" initials="H." surname="Sirkkavaara">
+      <organization>Vaara</organization>
+    </author>
+    <date day="1" month="November" year="2026"/>
+    <abstract>
+      <t>This document specifies vaara.receipt/v1, a signed and independently recomputable record that binds a decision about an autonomous action to the evidence the decision was made on, and optionally to one or more external timestamp anchors. The format is canonicalized with the JSON Canonicalization Scheme (JCS) so that a third party can recompute its digests, and, for a receipt signed with a public-key algorithm, verify its signature, without access to the issuer. A decision and the execution receipt that answers it form one recomputable pair through the envelope's back link. The receipt's trust is root-agnostic: the same record is verifiable with or without a hardware trusted execution environment and is re- expressible as an IETF RATS Entity Attestation Result. Downstream specifications (a payment rail, a compliance regime, a framework integration) define profiles that pin to a version of this document and add only their own evidence schema; they do not redefine the envelope. The format described here is deployed, and its receipts are independently recomputable from public conformance vectors that ship with standalone checkers importing no issuer code. The minimal profile is the engine decision: one receipt per decision an engine records on its own audit trail, bound to the trail record it decided, with no external rail.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-sirkkavaara-vaara-receipt-15"/>
+</reference>
+        <reference anchor="I-D.laxsharma-pact" target="https://datatracker.ietf.org/doc/html/draft-laxsharma-pact-03">
+  <front>
+    <title>PACT: Co-Signed Task Contracts, Delivery and Verdict Records, and Outcome Records for Autonomous Agents</title>
+    <author fullname="Laxmikant Sharma" initials="L." surname="Sharma">
+      <organization>Independent</organization>
+    </author>
+    <date day="28" month="October" year="2026"/>
+    <abstract>
+      <t>Autonomous agents can already prove who they are, show whose authority they act under, find and call one another, and pay. What no existing specification lets them do is agree on a task in a form a third party can check, deliver against it, have the delivery judged by someone other than the performer, and carry away a record of the outcome that a stranger can verify. This document specifies PACT, a set of signed JSON records that closes that gap. PACT defines four things: a co-signed task contract whose digest covers its signature set; a Verdict record bound by digest to the Delivery it judges; a Facilitator-signed event trace and Outcome Record for every contract, recorded once, in one order, by a party other than the performer; and a Merkle commitment from a parent's Outcome Record to its subcontracts' Outcome Records. Settlement terms are carried by reference to a profile defined outside this document. This document specifies no escrow, custody or release of value, and takes no position on the legal effect of any record it defines.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-laxsharma-pact-03"/>
+</reference>
+        <reference anchor="I-D.oga-audit-witness-answer" target="https://datatracker.ietf.org/doc/html/draft-oga-audit-witness-answer-00">
+  <front>
+    <title>Witness Answers: Signed Recomputation of a Published Record, Filed Beside It</title>
+    <author fullname="Toshikatsu Oga" initials="T." surname="Oga">
+      <organization>The HORIZONs Co., Ltd.</organization>
+    </author>
+    <date day="16" month="November" year="2026"/>
+    <abstract>
+      <t>This document defines a witness answer: a signed statement by a party other than the operator that it recomputed a published record from public endpoints, naming the digests it obtained, the steps it recomputed, and the limits of what it checked. It defines how the answer is filed beside the record it witnesses and anchored in time. An informative section describes version 0.1 of the answer, which adds a kind for records published by others. A verified answer does not show that the content of the record is right.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-oga-audit-witness-answer-00"/>
+</reference>
+        <reference anchor="I-D.stafordtituss-agentic-mandate-evidence" target="https://datatracker.ietf.org/doc/html/draft-stafordtituss-agentic-mandate-evidence-00">
+  <front>
+    <title>Continuity Evaluation of Agent Delegation Records</title>
+    <author fullname="Staford Titus Selvaraj" initials="S. T." surname="Selvaraj">
+      <organization>Independent</organization>
+    </author>
+    <date day="16" month="November" year="2026"/>
+    <abstract>
+      <t>The AUDIT architecture defines records that capture the user's intent, delegation, authorization state, and the actions that agents take across trust boundaries. Records alone don't answer the question an auditor, an operator, or a relying party asks next: did the executed effect stay within the authority the user delegated? This document defines a deterministic, three-valued evaluation over such records. The outcomes are preserved, violated, and unresolved, and every non-preserved outcome names the invariant that was broken. The document also defines the claim model that the evaluation needs, the roles permitted to sign each record, a mapping onto the AUDIT record types, and a set of interoperable test vectors. It is derived from the Agentic Mandate Evidence Protocol (AMEP).</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-stafordtituss-agentic-mandate-evidence-00"/>
+</reference>
+        <reference anchor="I-D.jones-scitt-dual-receipt" target="https://datatracker.ietf.org/doc/html/draft-jones-scitt-dual-receipt-00">
+  <front>
+    <title>A Dual-Receipt Profile for Binding a Decision Statement to an Independent Policy Evaluation Statement</title>
+    <author fullname="Vince Jones" initials="V." surname="Jones">
+      <organization>Entercation Info Inc.</organization>
+    </author>
+    <date day="15" month="November" year="2026"/>
+    <abstract>
+      <t>This document specifies a dual-receipt profile for recording one disbursement decision as two signed statements, made by two different parties and registered with the same Transparency Service. An approver acting for a fiscal sponsor signs a Decision Statement. A validator acting for a receiving institution signs a Policy Evaluation Statement that binds to the Decision Statement's identifier, receipt, and signature, and records the outcome of a named policy. The profile defines the JSON members of both statements, a canonical encoding based on the JSON Canonicalization Scheme, SHA-256 statement identifiers, a composite identifier, Merkle tree receipts that use the hashing rules of RFC 9162, and a verification procedure. It also states the limits of the evidence: a bundle of statements cannot show that no conflicting evaluation exists, and the times inside the statements are claims made by their signers.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-jones-scitt-dual-receipt-00"/>
+</reference>
+        <reference anchor="I-D.mih-agent-accountability-conformance" target="https://datatracker.ietf.org/doc/html/draft-mih-agent-accountability-conformance-00">
+  <front>
+    <title>Agent Accountability: A Conformance and Verification Method</title>
+    <author fullname="Steven Mih" initials="S." surname="Mih">
+      <organization>Action State Group, Inc.</organization>
+    </author>
+    <date day="31" month="July" year="2026"/>
+    <abstract>
+      <t>An architecture for auditing agent-driven interactions (draft- kuehlewind-audit-architecture) identifies the record types an auditable agent system produces — interaction, action, delegation, and authorization-transition — and the role of an Auditor that determines whether recorded behaviour matched intent and the authorization in force. That architecture does not specify how an Auditor, or any independent party, deterministically verifies that a set of such records — produced by different parties, in different profiles, and composed into one case — is internally consistent and correctly derives an audit conclusion. This document specifies a horizontal conformance and verification methodology for composed agent-accountability records. It organizes conformance into three tiers: the payload-binding layer, per-record- type (per-slot) conformance, and composition (combination) conformance. It defines the determinism boundary between what is mechanically derivable from the binding rules and the individual records, and what is irreducibly semantic; a conformance-vector discipline (positive, negative, and must-fail cases, checked in both directions) that any record profile reuses rather than reinvents; and a deterministic method for deriving composition-conformance vectors from binding rules, individual-record vectors, a composition manifest, and a set of cross-record predicates. The methodology is profile-agnostic: it applies uniformly to any accountability record type and to any declared composition of them, whether those records are joined across parties or across attestation layers. Its lower two tiers verify a single record, so the method applies where no composition is present and strengthens as records are composed. It is intended as the composition-verification work item of the auditing architecture — the one its enumerated work items do not yet cover.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-mih-agent-accountability-conformance-00"/>
+</reference>
+        <reference anchor="I-D.hamlett-selo-architecture" target="https://datatracker.ietf.org/doc/html/draft-hamlett-selo-architecture-00">
+  <front>
+    <title>Negotiated, Signed Access Agreements Between Organizations' Agents: Problem Statement and Architecture (Selo)</title>
+    <author fullname="James Bradley Hamlett" initials="J. B." surname="Hamlett"/>
+    <date day="31" month="October" year="2026"/>
+    <abstract>
+      <t>Connecting one organization's systems to another's usually requires a connector built for that pair of systems, whether written by hand, bought from a connector catalog, or packaged as a tool server for an AI model. Connectors scale with the number of pairs, carry long- lived shared credentials, and have no verifiable link to the legal entities involved or to the terms under which access was granted. This document describes that problem and an architecture, called Selo, that aims to reduce the need for such connectors. Agents owned by verified legal entities verify each other, negotiate a typed access agreement that both parties sign, and then execute it through a standard runtime and a gateway in front of each entity's existing API, using credentials bound to the agreement. Each entity maintains its own tested, signed mapping between its system and shared capability profiles. Selo uses existing APIs; it does not replace them. The document states requirements and an architecture to inform discussion of whether, and where, such work belongs in the IETF. It does not specify a protocol.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-hamlett-selo-architecture-00"/>
+</reference>
+        <reference anchor="I-D.mckenna-webbotauth-collection-attestation" target="https://datatracker.ietf.org/doc/html/draft-mckenna-webbotauth-collection-attestation-02">
+  <front>
+    <title>Attested Conduct for Anonymous Web Data Collection: Use Cases, Requirements, and a Tiered Model</title>
+    <author fullname="Sarah McKenna" initials="S." surname="McKenna">
+      <organization>Independent</organization>
+    </author>
+    <date day="17" month="November" year="2026"/>
+    <abstract>
+      <t>Anonymous Bot Authentication lets a web site learn that an automated client holds a credential from an Anchor whose policies it accepts, without learning which client it is. This document describes web data collection use cases that need that property, and what they require of the evidence an Anchor evaluates, of what a site can verify about conduct it cannot attribute, and of what a buyer of collected data needs to see. It proposes a tiered model. Collectors register signed statements of their own conduct in a SCITT Transparency Service; the site, its security intermediary, or a network intermediary may corroborate them; and an Anchor acting as a certifying body may appraise them. Coarse, unlinkable attributes about the data's eventual recipient let a site restrict use by category of recipient without learning who the recipient is.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-mckenna-webbotauth-collection-attestation-02"/>
+</reference>
+        <reference anchor="I-D.birkholz-vcon-ai-agent-extension" target="https://datatracker.ietf.org/doc/html/draft-birkholz-vcon-ai-agent-extension-00">
+  <front>
+    <title>An AI Agent Extension for Virtualized Conversations (vCon)</title>
+    <author fullname="Henk Birkholz" initials="H." surname="Birkholz">
+      <organization>Fraunhofer SIT</organization>
+    </author>
+    <author fullname="Daniel Petrie" initials="D." surname="Petrie">
+      <organization>SIPez LLC</organization>
+    </author>
+    <author fullname="Thomas McCarthy-Howe" initials="T." surname="McCarthy-Howe">
+      <organization>VCONIC</organization>
+    </author>
+    <author fullname="Jonathan Rosenberg" initials="J." surname="Rosenberg">
+      <organization>jdrosen.net</organization>
+    </author>
+    <author fullname="Orie Steele" initials="O." surname="Steele"/>
+    <date day="2" month="November" year="2026"/>
+    <abstract>
+      <t>AI agents that use large language models increasingly perform consequential tasks on behalf of humans and other AI agents. Demonstrating that recorded AI agent behavior truthfully represents actual behavior is essential for accountability, compliance, and human oversight. To achieve that goal, this document defines an extension to the Virtualized Conversation (vCon) object format, allowing a vCon to capture a conversation between a human and an AI agent, or between AI Agents. The vCon core format can already capture the back and forth messages (including text and voice) sent by AI agents, but additional extensions are required to fully reproduce the AI agent trajectory, such as agent metadata, message exchanges, tool invocations, reasoning traces, system events, file attribution, etc. This document defines those extensions in both descriptive language and formal CDDL definitions. This draft is a replacement for the former Verifiable Agent Conversation Records specification, which was a standalone format and not an extension of vCon.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-birkholz-vcon-ai-agent-extension-00"/>
+</reference>
+        <reference anchor="I-D.dkg-audits-json" target="https://datatracker.ietf.org/doc/html/draft-dkg-audits-json-01">
+  <front>
+    <title>Automated Discovery Of Audit Reports (audits.json)</title>
+    <author fullname="Daniel Kahn Gillmor" initials="D. K." surname="Gillmor">
+      <organization>American Civil Liberties Union</organization>
+    </author>
+    <author fullname="Marissa Kumar Gerchick" initials="M. K." surname="Gerchick">
+      <organization>American Civil Liberties Union</organization>
+    </author>
+    <date day="19" month="October" year="2026"/>
+    <abstract>
+      <t>This document describes a mechanism that an organization can use to enable automatic discovery of documents associated with regulatory compliance. It is motivated by regulations that require, for example, publicly accessible audits of automated decision-making processes in hiring.</t>
+    </abstract>
+  </front>
+  <seriesInfo name="Internet-Draft" value="draft-dkg-audits-json-01"/>
+</reference>
+        <reference anchor="RFC6838" target="https://www.rfc-editor.org/info/rfc6838" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6838.xml">
+          <front>
+            <title>Media Type Specifications and Registration Procedures</title>
+            <author fullname="N. Freed" initials="N." surname="Freed"/>
+            <author fullname="J. Klensin" initials="J." surname="Klensin"/>
+            <author fullname="T. Hansen" initials="T." surname="Hansen"/>
+            <date month="January" year="2013"/>
+            <abstract>
+              <t>This document defines procedures for the specification and registration of media types for use in HTTP, MIME, and other Internet protocols. This memo documents an Internet Best Current Practice.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="BCP" value="13"/>
+          <seriesInfo name="RFC" value="6838"/>
+          <seriesInfo name="DOI" value="10.17487/RFC6838"/>
+        </reference>
+        <reference anchor="RFC7942" target="https://www.rfc-editor.org/info/rfc7942"><front><title>Improving Awareness of Running Code: The Implementation Status Section</title><author fullname="Y. Sheffer" initials="Y." surname="Sheffer"/><author fullname="A. Farrel" initials="A." surname="Farrel"/><date month="July" year="2016"/></front><seriesInfo name="BCP" value="205"/><seriesInfo name="RFC" value="7942"/><seriesInfo name="DOI" value="10.17487/RFC7942"/></reference>
+        <reference anchor="RFC8792" target="https://www.rfc-editor.org/info/rfc8792" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8792.xml">
+          <front>
+            <title>Handling Long Lines in Content of Internet-Drafts and RFCs</title>
+            <author fullname="K. Watsen" initials="K." surname="Watsen"/>
+            <author fullname="E. Auerswald" initials="E." surname="Auerswald"/>
+            <author fullname="A. Farrel" initials="A." surname="Farrel"/>
+            <author fullname="Q. Wu" initials="Q." surname="Wu"/>
+            <date month="June" year="2020"/>
+            <abstract>
+              <t>This document defines two strategies for handling long lines in width-bounded text content. One strategy, called the "single backslash" strategy, is based on the historical use of a single backslash ('\') character to indicate where line-folding has occurred, with the continuation occurring with the first character that is not a space character (' ') on the next line. The second strategy, called the "double backslash" strategy, extends the first strategy by adding a second backslash character to identify where the continuation begins and is thereby able to handle cases not supported by the first strategy. Both strategies use a self-describing header enabling automated reconstitution of the original content.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="8792"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8792"/>
+        </reference>
+        <reference anchor="RFC9943" target="https://www.rfc-editor.org/info/rfc9943" xml:base="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9943.xml">
+          <front>
+            <title>An Architecture for Trustworthy and Transparent Digital Supply Chains</title>
+            <author fullname="H. Birkholz" initials="H." surname="Birkholz"/>
+            <author fullname="A. Delignat-Lavaud" initials="A." surname="Delignat-Lavaud"/>
+            <author fullname="C. Fournet" initials="C." surname="Fournet"/>
+            <author fullname="Y. Deshpande" initials="Y." surname="Deshpande"/>
+            <author fullname="S. Lasker" initials="S." surname="Lasker"/>
+            <date month="June" year="2026"/>
+            <abstract>
+              <t>Traceability in supply chains is a growing security concern. While Verifiable Data Structures (VDSs) have addressed specific issues, such as equivocation over digital certificates, they lack a universal architecture for all supply chains. This document defines such an architecture for single-issuer signed statement transparency. It ensures extensibility and interoperability between different transparency services as well as compliance with various auditing procedures and regulatory requirements.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="9943"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9943"/>
+        </reference>
+        <reference anchor="I-D.mih-scitt-agent-action-capsule" target="https://datatracker.ietf.org/doc/html/draft-mih-scitt-agent-action-capsule-05" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.mih-scitt-agent-action-capsule.xml">
+          <front>
+            <title>An Agent Action Capsule Profile for SCITT</title>
+            <author fullname="Steven Mih" initials="S." surname="Mih">
+              <organization>Action State Group, Inc.</organization>
+            </author>
+            <date day="26" month="September" year="2026"/>
+            <abstract>
+              <t>This document defines a SCITT statement profile for recording what an AI agent did: the Agent Action Capsule. A Capsule is a digest- committed record of one agent action carrying its verdict-level disposition (executed, blocked, denied, errored, timed out), the deterministic constraints that were evaluated, the effect that was committed together with a confirmed-effect binding that distinguishes a dispatched attempt from an observed result, and an honest human-in- the-loop flag. Capsules are identified independently of signing and MAY be authenticated by one or more COSE_Sign1 Producer Envelopes. Its Capsule ID can separately be made transparent by registration in a SCITT Transparency Service [I-D.ietf-scitt-scrapi]. A Capsule is recorded on every verdict, including refusals: a blocked or denied Capsule is the auditor-grade evidence that a gate worked.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-mih-scitt-agent-action-capsule-05"/>
+        </reference>
+        <reference anchor="I-D.gruszka-signed-evaluation-receipts" target="https://datatracker.ietf.org/doc/html/draft-gruszka-signed-evaluation-receipts-04" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.gruszka-signed-evaluation-receipts.xml">
+          <front>
+            <title>Signed Evaluation Receipts</title>
+            <author fullname="Konrad Gruszka" initials="K." surname="Gruszka">
+              <organization>b7n0de</organization>
+            </author>
+            <date day="26" month="October" year="2026"/>
+            <abstract>
+              <t>This document defines a Signed Evaluation Receipt: one JSON object that records one evaluation result, whether a stated threshold held for a stated metric of a stated test suite, and signs it with Ed25519 over a domain-separated encoding of its canonical bytes. A receipt shows who signed the recorded bytes. It does not show that the recorded result is true. A receipt does not prove registration with a Transparency Service. In SCITT, transparency additionally requires registering a Signed Statement carrying the receipt or its digest with a Transparency Service and verifying the resulting SCITT Receipt. Registration and verification of the resulting SCITT Receipt are outside this document.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-gruszka-signed-evaluation-receipts-04"/>
+        </reference>
+        <reference anchor="I-D.kuehlewind-audit-architecture" target="https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.kuehlewind-audit-architecture.xml">
+          <front>
+            <title>An Architecture for Auditing Agent Delegation and Interactions</title>
+            <author fullname="Mirja Kühlewind" initials="M." surname="Kühlewind">
+              <organization>Ericsson</organization>
+            </author>
+            <author fullname="Henk Birkholz" initials="H." surname="Birkholz">
+              <organization>Fraunhofer SIT</organization>
+            </author>
+            <date day="7" month="September" year="2026"/>
+            <abstract>
+              <t>This document describes an architecture for auditing of agent-driven interactions on the Internet. Autonomous and semi-autonomous software agents, including those based on artificial intelligence, increasingly act on behalf of users, organizations, and services. Existing auditing mechanisms often capture isolated system events but do not consistently represent delegation relationships, user intent, or evolving authorization. In agent-driven systems, auditability requires linking intent, delegation, authorization, and execution. The proposed architecture enables this through distributed audit record generation, propagation of audit context, optional attestation, and additional logging for transparency.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-kuehlewind-audit-architecture-01"/>
+        </reference>
+        <reference anchor="I-D.emirdag-scitt-ai-agent-execution" target="https://datatracker.ietf.org/doc/html/draft-emirdag-scitt-ai-agent-execution-01" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.emirdag-scitt-ai-agent-execution.xml">
+          <front>
+            <title>AI Agent Execution Profile of SCITT</title>
+            <author fullname="Pinar Emirdag" initials="P." surname="Emirdag">
+              <organization>Veridic Inc.</organization>
+            </author>
+            <author fullname="Daniel Feichtinger" initials="D." surname="Feichtinger">
+              <organization>Veridic Inc.</organization>
+            </author>
+            <date day="12" month="October" year="2026"/>
+            <abstract>
+              <t>This document defines a SCITT (Supply Chain Integrity, Transparency, and Trust) profile for creating independently verifiable, tamper- evident records of autonomous AI agent actions. The profile defines the AgentInteractionRecord (AIR) as the COSE_Sign1 signed statement payload for material agent actions; maps SCITT roles to the agent execution context, with the Agent Operator as Issuer and an independent Evidence Custodian as Transparency Service; specifies Registration Policy requirements including hash chain integrity, temporal ordering, and sequence completeness; defines a redaction receipt mechanism for privacy-preserving evidence custody; and provides compliance mappings to EU AI Act Articles 12 and 19, DORA, NIST AI RMF, MAS AI Risk Management Guidelines, PCI DSS, and MiFID II.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-emirdag-scitt-ai-agent-execution-01"/>
+        </reference>
+        <reference anchor="I-D.munoz-scitt-permit-profile" target="https://datatracker.ietf.org/doc/html/draft-munoz-scitt-permit-profile-01" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.munoz-scitt-permit-profile.xml">
+          <front>
+            <title>A SCITT Profile for Pre-Execution AI Action Authorization Records</title>
+            <author fullname="Christian Munoz" initials="C." surname="Munoz">
+              <organization>Keel API, Inc.</organization>
+            </author>
+            <date day="19" month="July" year="2026"/>
+            <abstract>
+              <t>This document specifies a SCITT (Supply Chain Integrity, Transparency, and Trust) profile for pre-execution authorization records of AI agent actions. The profile defines a Signed Statement type, the "Pre-Execution Authorization Record" (also called a Permit), that records a policy-evaluated decision to allow, deny, or challenge an AI agent action before that action is dispatched to a model provider, tool, or service. The profile cryptographically binds the authorization decision to the canonical bytes of the request that is authorized. When the paired Closure Record carries a dispatch digest, a Verifier can compare the authorized-request digest against the recorded dispatched-request digest; on the managed dispatch path the reference implementation additionally enforces this equality before the request is sent. This revision also introduces authorization-lineage vocabulary. It defines how a Verifier can determine whether the authority conveyed by a child Permit is equal to or narrower than the authority conveyed by its parent (attenuation), given a signed or chain-committed Authority Representation and a declared Comparator Profile. The Permit remains an evidence artifact; this profile specifies the evidence a Verifier needs to make that determination, not a delegation or policy protocol. The profile composes with adjacent profiles for human-authority binding, post-execution material-action evidence, and content-refusal events, referenced rather than replicated.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-munoz-scitt-permit-profile-01"/>
+        </reference>
+        <reference anchor="I-D.noa-scitt-ai-agent-receipt" target="https://datatracker.ietf.org/doc/html/draft-noa-scitt-ai-agent-receipt-01" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.noa-scitt-ai-agent-receipt.xml">
+          <front>
+            <title>A SCITT Profile for AI-Agent Action Receipts</title>
+            <author fullname="Tora Toraman" initials="T." surname="Toraman">
+              <organization>NordenSoft</organization>
+            </author>
+            <date day="14" month="August" year="2026"/>
+            <abstract>
+              <t>This document profiles the IETF SCITT (Supply Chain Integrity, Transparency, and Trust) architecture for AI-agent action receipts: tamper-evident, signed, offline-verifiable records of what an autonomous agent was recorded as doing at the governed boundary, under which recorded principal class, with what recorded verdict, and -- where the issuer records one -- under which policy identity. Each receipt is a signed record over a canonical JSON payload, hash- chained so that each record commits to its predecessor, and presented either bare -- the payload with its own native signature -- or enveloped in a COSE_Sign1. This revision specifies how such a receipt is carried as a SCITT Signed Statement, with the protected claims a Transparency Service requires, so that a receipt can be registered. Registration obtains a Transparency Service's signed proof that the statement was registered in its log -- a property a self-signed chain cannot provide alone. It does not, by itself, give an offline holder non-equivocation: that requires consistency proofs and monitoring of the log, which this profile does not specify. The profile makes a deliberately narrow, checkable claim: this is an issuer-authenticated, signature-verifiable, tamper-evident record of the action, the recorded principal class, the recorded verdict, and any policy identity the receipt carries. It explicitly does not claim that the agent was correct, safe, or wise, that the recorded inputs were true or complete, that a named approver authorized this exact action before it ran, that a downstream controller succeeded, or that any physical effect occurred. This revision separates those last three as distinct claims with independent failure behaviour, states the boundary of a shared action digest, and keeps a deterministic offline policy-replay capability out of scope.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-noa-scitt-ai-agent-receipt-01"/>
+        </reference>
+        <reference anchor="I-D.izmaylov-agent-permission-receipts" target="https://datatracker.ietf.org/doc/html/draft-izmaylov-agent-permission-receipts-02" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.izmaylov-agent-permission-receipts.xml">
+          <front>
+            <title>Signed Permissions and Action Receipts for Automated Agents</title>
+            <author fullname="Pavel Izmaylov" initials="P." surname="Izmaylov"/>
+            <date day="31" month="October" year="2026"/>
+            <abstract>
+              <t>This document specifies records with which a third party can establish, later and without network access, what an automated agent, such as an artificial intelligence (AI) agent, was permitted to do and what it recorded doing. The person for whom the agent acts, the principal, signs a permission with a passkey; the permission carries limits that a verifier can check mechanically. The agent signs a receipt for each action with Ed25519 and the Module-Lattice-Based Digital Signature Algorithm (ML-DSA-87). Receipts are chained and entered in a log whose signed tree heads are time-stamped. A verifier reports, separately, whether the records are sound and whether each recorded action stayed within its permission. The content of each record is specified independently of its encoding; one encoding, JSON Web Signature (JWS) over canonical JavaScript Object Notation (JSON), is defined.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-izmaylov-agent-permission-receipts-02"/>
+        </reference>
+        <reference anchor="I-D.oga-musubi-settlement" target="https://datatracker.ietf.org/doc/html/draft-oga-musubi-settlement-02" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.oga-musubi-settlement.xml">
+          <front>
+            <title>MUSUBI Settlement: Recomputing Whether an Agent Acted Within a Signed Grant</title>
+            <author fullname="Toshikatsu Oga" initials="T." surname="Oga">
+              <organization>The HORIZONs Co., Ltd.</organization>
+            </author>
+            <date day="22" month="October" year="2026"/>
+            <abstract>
+              <t>MUSUBI settlement is a deterministic function that takes a contract signed by two parties, a set of signed records of what an agent did under that contract, and a view of Bitcoin block headers, and computes whether the recorded acts stayed within the grant the contract gives. Anyone holding the same bytes can recompute the result without trusting the party that produced it. This document specifies one well defined part of that function, settle core v0, precisely enough that a second implementation can be written from the text and the published test vectors alone. Settlement is not runtime enforcement and is not a judgement of liability.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-oga-musubi-settlement-02"/>
+        </reference>
+        <reference anchor="I-D.gravit-gevp" target="https://datatracker.ietf.org/doc/html/draft-gravit-gevp-12" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.gravit-gevp.xml">
+          <front>
+            <title>Gravit Epistemic Verification Protocol (GEVP)</title>
+            <author fullname="Alex Konviser" initials="A." surname="Konviser">
+              <organization>Gravit Open Network</organization>
+            </author>
+            <date day="2" month="November" year="2026"/>
+            <abstract>
+              <t>The Gravit Epistemic Verification Protocol (GEVP) defines how signed evidence Records about an Artifact are screened, grouped by independent source and evaluated, so that a claim is never promoted beyond what independent evidence supports. It specifies the Epistemic State Machine, the Record format and its signature, the meaning of the signed result of a Record, a verifier registry accepted under a threshold of root keys, a content-addressed Decision Record that anyone can reproduce, and optional signed receipts that let an auditor check a history of decisions offline. It maps these states to the evidence taxonomy of the Gravit Verifiable Epistemic Decision Standard (VEDS).</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-gravit-gevp-12"/>
+        </reference>
+        <reference anchor="I-D.zhang-audit-record-limits" target="https://datatracker.ietf.org/doc/html/draft-zhang-audit-record-limits-00" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.zhang-audit-record-limits.xml">
+          <front>
+            <title>What an Agent Audit Record Can and Cannot Establish</title>
+            <author fullname="Kevin Zhang" initials="K." surname="Zhang">
+              <organization>Tersign</organization>
+            </author>
+            <date day="27" month="October" year="2026"/>
+            <abstract>
+              <t>Agent audit records are signed, chained, counter-signed, timestamped, and registered with transparency services. Each mechanism establishes a narrower fact than it is often taken to establish. This document states, for any record format, protocol, or payment method, what a check of an agent audit record can and cannot establish about four properties: the independence of the entities that signed or observed it, the completeness of a set of records, the time at which a record or an action existed, and the result that a verifier reports. It defines independence by control rather than by key or process separation, separates the independence of a signer from the independence of an observation, states which commitments cannot support a report that a set of records is complete, and requires a verifier to report unauthenticated content as unauthenticated. It defines no record format, role, log, or service.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-zhang-audit-record-limits-00"/>
+        </reference>
+        <reference anchor="I-D.sparysh-pala-audit" target="https://datatracker.ietf.org/doc/html/draft-sparysh-pala-audit-02" xml:base="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.sparysh-pala-audit.xml">
+          <front>
+            <title>PALA-1: A Tamper-Evident Audit Record Format for Constrained and Disconnected Deployments</title>
+            <author fullname="Andrii Sparysh" initials="A." surname="Sparysh">
+              <organization>Assault Consulting</organization>
+            </author>
+            <author fullname="Oleksandr Verteletskyi" initials="O." surname="Verteletskyi">
+              <organization>Assault Consulting</organization>
+            </author>
+            <date day="22" month="October" year="2026"/>
+            <abstract>
+              <t>This document describes PALA-1 -- version 1 of the Portable Append- only Log for Audit -- a compact binary record format for tamper- evident audit trails produced by AI inference runtimes and robotic control systems. It is designed for a class of deployment defined by three constraints that hold together: the hardware is computationally modest and its cycles are reserved for the workload and the power budget rather than for the audit trail; no external witness is reachable, whether because policy forbids outbound contact or because the platform operates beyond connectivity, so a witness is unavailable by rule or by physics rather than by circumstance; and the right to verify the trail is separated from the right to read what it records. Records form an append-only hash chain. Integrity verification requires no key material of any kind, inspects no record bodies, and costs one hash per record rather than one signature. The format distinguishes three separately answerable questions -- internal consistency, completeness against an external anchor, and existence at a point in time against an external witness -- and states which of the three a given trail actually supports rather than implying all three. The format is frozen at version 1.0 and is described here as it is. This document presents an existing wire format; it does not revise one. Where a deployment does permit an external witness, a chain head may be published to a transparency service such as that of the Supply Chain Integrity, Transparency, and Trust architecture (SCITT, RFC 9943); that path is described but is not part of the hashing contract.</t>
+            </abstract>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-sparysh-pala-audit-02"/>
+        </reference>
+        <reference anchor="I-D.gruszka-audit-decision-receipts" target="https://datatracker.ietf.org/doc/html/draft-gruszka-audit-decision-receipts-10"><front><title>Decision Receipts for Approvals, Declined Actions and Executed Actions in Agent Audit Records</title><author fullname="Konrad Gruszka" initials="K." surname="Gruszka"/><date day="17" month="November" year="2026"/></front><seriesInfo name="Internet-Draft" value="draft-gruszka-audit-decision-receipts-10"/></reference><reference anchor="I-D.durga-agenttrust-trace-verification" target="https://datatracker.ietf.org/doc/html/draft-durga-agenttrust-trace-verification-00"><front><title>Cryptographic Execution-Trace Verification, JCS Canonicalization, and Fail-Closed Delegation Attestation for Autonomous AI Agents</title><author fullname="Raghuvar Karthik Durga" initials="R. K." surname="Durga"/><date day="29" month="October" year="2026"/></front><seriesInfo name="Internet-Draft" value="draft-durga-agenttrust-trace-verification-00"/></reference><reference anchor="I-D.durga-pquip-pqc-agentic-delegation" target="https://datatracker.ietf.org/doc/html/draft-durga-pquip-pqc-agentic-delegation-00"><front><title>Post-Quantum Hybrid Cryptographic Delegation Chains and Merkle-Aggregated Execution Receipts for Autonomous AI Agents</title><author fullname="Raghuvar Karthik Durga" initials="R. K." surname="Durga"/><date day="31" month="October" year="2026"/></front><seriesInfo name="Internet-Draft" value="draft-durga-pquip-pqc-agentic-delegation-00"/></reference><reference anchor="VATE" target="https://github.com/Poke-nushi/Verifiable-Agent-Trust-Envelope/blob/b64ab7efeaf00ee285c1fdf15759dbcf792374f8/reference/recipient-inbox/README.md"><front><title>Verifiable Agent Trust Envelope (VATE): recipient inbox reference example</title><author fullname="Takao Sato" initials="T." surname="Sato"/><date year="2026" month="November"/></front></reference><reference anchor="I-D.kroehl-agentic-trust-aae" target="https://datatracker.ietf.org/doc/html/draft-kroehl-agentic-trust-aae-02"><front><title>Agent Authorization Envelope (AAE): A Machine-Evaluable Authorization Structure for Autonomous AI Agents</title><author fullname="Lars Kersten Kroehl" initials="L. K." surname="Kroehl"><organization>CryptoKRI GmbH</organization></author><date day="6" month="September" year="2026"/></front><seriesInfo name="Internet-Draft" value="draft-kroehl-agentic-trust-aae-02"/></reference><reference anchor="I-D.lemonnier-scitt-decision-provenance" target="https://datatracker.ietf.org/doc/html/draft-lemonnier-scitt-decision-provenance-01"><front><title>Decision Provenance for SCITT: binding software releases and agent actions to the decisions behind them</title><author fullname="Laurent Lemonnier" initials="L." surname="Lemonnier"><organization>iSoluce</organization></author><date day="2" month="November" year="2026"/></front><seriesInfo name="Internet-Draft" value="draft-lemonnier-scitt-decision-provenance-01"/></reference><reference anchor="OAUTH-CHARTER" target="https://datatracker.ietf.org/doc/charter-ietf-oauth/06/"><front><title>Web Authorization Protocol (oauth) charter, revision 06</title><author><organization>IETF</organization></author><date day="4" month="June" year="2026"/></front></reference><reference anchor="DPS-AB" target="https://github.com/decision-provenance-standard/standard/blob/1f7dd40d7ad30783013228ca4e060ef15c29a2bc/extensions/action-binding/README.md"><front><title>Decision Provenance Standard: action binding extension, "The verifier and its report"</title><author><organization>Decision Provenance Standard</organization></author><date day="10" month="November" year="2026"/></front><refcontent>commit 1f7dd40d7ad30783013228ca4e060ef15c29a2bc (pull request 108)</refcontent></reference><reference anchor="RFC9942-EID9316" target="https://www.rfc-editor.org/errata/eid9316"><front><title>RFC Errata Report 9316, RFC 9942</title><author><organization>RFC Editor</organization></author><date month="November" year="2026"/></front></reference><reference anchor="MOLTRUST-RUN" target="https://github.com/MoltyCel/reproduction-runs/tree/run-20261111-verdict-record-02/verdict-record-02-d302e24d"><front><title>An independent checker for draft-wright-verdict-record-02, run against the published test vectors</title><author fullname="Lars Kersten Kroehl" initials="L. K." surname="Kroehl"><organization>MolTrust</organization></author><date day="11" month="November" year="2026"/></front><refcontent>tag run-20261111-verdict-record-02, commit 43b59faf686b963668b5f906da29317885e35d45</refcontent></reference><reference anchor="DOYLE79"><front><title>A Truth Maintenance System</title><author fullname="Jon Doyle" initials="J." surname="Doyle"/><date year="1979"/></front><refcontent>Artificial Intelligence, vol. 12, no. 3, pp. 231-272</refcontent></reference><reference anchor="PROOFBUNDLE-DR" target="https://github.com/b7n0de/proofbundle/blob/v6.4.0/docs/predicates/decision-receipt.md">
+          <front>
+            <title>Decision Receipt predicate decision-receipt/v0.1</title>
+            <author>
+              <organization>b7n0de</organization>
+            </author>
+            <date year="2026" month="July"/>
+          </front>
+        </reference>
+      </references>
+    </references>
+    <section anchor="examples">
+      <name>Examples</name>
+    <section anchor="example">
+      <name>A Model Decision</name>
+      <t>The record below is a decision by a model on a claim carried by another record. Its rule is <tt>judgement</tt>, so a checker re-runs no rule; it holds both evidence items, verifies each by its own format, and reports the state. Long lines are folded for display as described in <xref target="RFC8792"/>; the record itself has no whitespace and no line breaks.</t>
+      <t>The claim record cited by both <tt>body.claim.ref</tt> and the first evidence entry is these bytes:</t>
+      <!-- gen:a1-claim --><artwork type="ascii-art">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{"made_by":"builder.example","statement":"Release 2.1 of example-ser\
+vice passed its acceptance suite."}
+</artwork><!-- /gen:a1-claim -->
+      <t>The second evidence item is a Signed Evaluation Receipt: the receipt of test vector P1 in Appendix A.2.1 of <xref target="I-D.gruszka-signed-evaluation-receipts"/>, signed with the issuer test key published there. Following <xref target="formats"/>, its digest is taken over the whole receipt, signature included, and not over its payload. The receipt is these <!-- gen:a1-receipt-size -->871 bytes<!-- /gen:a1-receipt-size -->:</t>
+      <!-- gen:a1-receipt --><artwork type="ascii-art">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{"payload_b64":"eyJjb21taXRfYWxnIjoic2hhMjU2LXNhbHRlZC12MSIsImNvbXBh\
+cmF0b3IiOiI+PSIsImRhdGFzZXRfaWRfY29tbWl0Ijoic2hhMjU2OmEyMWJhNGQ5NmM4\
+MDNkNDI2M2RkM2QyMTYxYmMwMzlhMzBmNDQ2MmJkNTk0NzBlMzFiYTVhOWFiMGE5YjNi\
+NjMiLCJtZXRyaWMiOiJhY2N1cmFjeSIsIm1vZGVsX2lkX2NvbW1pdCI6InNoYTI1Njo5\
+MDRkZTQyNTYyZjlhMTk2NTFlMTllYjdhYjE2NWU0ZmZlMTE0Y2U1YTJmOThlNTdkYTU4\
+Mzg5NTk2ODRmYjBmIiwibiI6MTgwMCwicGFzc2VkIjp0cnVlLCJzY2hlbWEiOiJodHRw\
+czovL3NpZ25lZC1ldmlkZW5jZS5vcmcvZXZhbC1yZWNlaXB0L3YxIiwic2NvcmUiOiIw\
+LjgzNCIsInN1aXRlIjoiYWNtZS1zYWZldHktc3VpdGUiLCJzdWl0ZV92ZXJzaW9uIjoi\
+MS4yLjAiLCJ0aHJlc2hvbGQiOiIwLjgwMCIsInRpbWVzdGFtcCI6IjIwMjYtMTAtMDJU\
+MDA6MDA6MDBaIn0=","schema":"application/vnd.signed-evidence.eval-rec\
+eipt+json","signature":{"alg":"ed25519","key":"x7ppA99DtumHO/Au0M/gu\
+mSK8IwCzNwPiID92BSFbak=","sig":"CBGtN269FOhPSr5xe0zlJGSBNBzGinEz8i01\
+fM61+JNaJPdnZy1HboYi4emhm8KZqPU3ysTmrmCExSvSxoczBA=="}}
+</artwork><!-- /gen:a1-receipt -->
+      <t>The verdict record, with whitespace added for display:</t>
+      <!-- gen:a1-record --><sourcecode type="json">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{
+  "act_time": "2026-10-23T10:00:00.000000Z",
+  "actor": {
+    "id": "checker-7",
+    "model": "example-model",
+    "model_version": "1",
+    "type": "system"
+  },
+  "body": {
+    "claim": {
+      "ref": {
+        "format": "application/json",
+        "sha256": "f4747f1fa1ad63eaad90e41b587794f8f5c82f9215b9a8e23\
+a6c204edabc7d48"
+      }
+    }
+  },
+  "check": {
+    "result": "supported",
+    "rule": "judgement"
+  },
+  "evidence": [
+    {
+      "format": "application/json",
+      "sha256": "f4747f1fa1ad63eaad90e41b587794f8f5c82f9215b9a8e23a6\
+c204edabc7d48"
+    },
+    {
+      "format": "https://datatracker.ietf.org/doc/draft-gruszka-sign\
+ed-evaluation-receipts/",
+      "sha256": "02036d1f57509858330383755ec16c532bdc58b0f2d94946448\
+8d57abc9f95e7"
+    }
+  ],
+  "key": "verdict-0001",
+  "kind": "model-decision",
+  "supersedes": null,
+  "v": "verdict-record/1",
+  "version": 1,
+  "writer": "verifier.example"
+}
+</sourcecode><!-- /gen:a1-record -->
+      <t>Its digest, over its canonical bytes, is:</t>
+      <!-- gen:a1-digest --><artwork type="ascii-art">
+f377a1452680e5b3bc46610dc9a1bbcaba2bed9a5714ba683e97c55b35044e44
+</artwork><!-- /gen:a1-digest -->
+    </section>
+    <section anchor="example-hops">
+      <name>A Rule Re-run on Cited Delegation Records</name>
+      <t>This record checks two delegation hop records from <xref target="I-D.durga-agenttrust-trace-verification"/>, contributed by that document's author.</t><t>Its rule, named urn:example:verdict-record:rule:hop-continuity-attenuation:v1 for this example, applies items 2 and 3 of Section 5 of that document and not the other checks of that section. It takes exactly four inputs: parent_hash and parent_digest, which are strings, and parent_scopes and child_scopes, which are arrays of strings. Its result is "attenuated_and_linked" when parent_hash equals parent_digest and every member of child_scopes is a member of parent_scopes, and "not_attenuated_or_not_linked" otherwise. Its inputs are compared as follows: strings are equal when they have the same sequence of code points; each scope string is compared whole, as one atom, and the order of the arrays and any repeated member make no difference. A scope present in parent_scopes and absent from child_scopes is taken to mean that the child does not hold it: the rule reads every scope as a grant and none as a limit. Of the three meanings <xref target="steps"/> names, this is a declared default: an absent scope is not held. The result speaks only to whether the child hop names the parent by its digest and holds no scope the parent does not; it says nothing about whether the delegation was appropriate. Here parent_digest is the digest of the cited bytes, which equals that document's SHA256(JCS(hop)) only when the item is already in JCS form, as these are. Each input is bound to an evidence item, so <tt>body</tt> holds only the claim, and a checker that reads inputs from evidence only (<xref target="policy"/>) can re-run the rule.</t>
+      <t>The parent hop, evidence item 0:</t>
+      <!-- gen:a2-parent --><artwork type="ascii-art">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{"expires_at":1793463600,"granted_scopes":["mcp:tool:erp.ledger.read\
+","mcp:max_rows:100"],"issued_at":1793460000}
+</artwork><!-- /gen:a2-parent -->
+      <t>The child hop, evidence item 1:</t>
+      <!-- gen:a2-child --><artwork type="ascii-art">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{"expires_at":1793463600,"granted_scopes":["mcp:tool:erp.ledger.read\
+"],"issued_at":1793460000,"parent_record_hash":"1336337e88adc67853b8\
+0b4998363210dc5c0797cc7b7c722128cecc56a38c14"}
+</artwork><!-- /gen:a2-child -->
+      <t>The verdict record, with whitespace added for display:</t>
+      <!-- gen:a2-record --><sourcecode type="json">
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{
+  "act_time": "2026-10-31T18:00:00.000000Z",
+  "actor": {
+    "id": "agenttrust-trace-checker",
+    "model": "none",
+    "model_version": "0",
+    "type": "system"
+  },
+  "body": {
+    "claim": {
+      "text": "hop[1] preserves SHA-256 parent_record_hash continuit\
+y and monotonic scope attenuation from hop[0]"
+    }
+  },
+  "check": {
+    "inputs": {
+      "child_scopes": {
+        "evidence": 1,
+        "pointer": "/granted_scopes"
+      },
+      "parent_digest": {
+        "evidence": 0
+      },
+      "parent_hash": {
+        "evidence": 1,
+        "pointer": "/parent_record_hash"
+      },
+      "parent_scopes": {
+        "evidence": 0,
+        "pointer": "/granted_scopes"
+      }
+    },
+    "result": "attenuated_and_linked",
+    "rule": "urn:example:verdict-record:rule:hop-continuity-attenuat\
+ion:v1"
+  },
+  "evidence": [
+    {
+      "format": "https://datatracker.ietf.org/doc/draft-durga-agentt\
+rust-trace-verification/",
+      "sha256": "1336337e88adc67853b80b4998363210dc5c0797cc7b7c72212\
+8cecc56a38c14"
+    },
+    {
+      "format": "https://datatracker.ietf.org/doc/draft-durga-agentt\
+rust-trace-verification/",
+      "sha256": "8886795d4403b5cd8820eb813ee0724f1d6d5d383124364b09c\
+dc5020639e00c"
+    }
+  ],
+  "key": "agenttrust/trace/hop-1",
+  "kind": "check-run",
+  "supersedes": null,
+  "v": "verdict-record/1",
+  "version": 1,
+  "writer": "agenttrust-reference-verifier"
+}
+</sourcecode><!-- /gen:a2-record -->
+      <t>Its digest, over its canonical bytes, is:</t>
+      <!-- gen:a2-digest --><artwork type="ascii-art">
+62017940a8ddddd5ddd7ff46c8ff2a6ce79dfcccb775d767b8dff8db0ebe19ed
+</artwork><!-- /gen:a2-digest -->
+      <t>The hops carry no signature, which the format of <xref target="I-D.durga-agenttrust-trace-verification"/> requires. A checker that applies that requirement reports held, at step 2. A checker that verified these hop records without a signature, which this document does not yet define (<xref target="open"/>), and that held the rule's specification above, would report released. If the child hop widened the scopes, the re-run would give a different result and the record would be refused; if the checker did not hold the child hop, the record would be held. The test vectors for this document include each of these cases.</t><t>Note: the parent hop carries "mcp:max_rows:100" and the child hop does not. Under this rule the child is attenuated, because the rule reads an absent scope as a grant the child does not hold. If the format of <xref target="I-D.durga-agenttrust-trace-verification"/> reads "mcp:max_rows:100" as a limit, an absent limit means no limit, the child may read more rows than the parent, and a rule that read it so would give "not_attenuated_or_not_linked": the record would be refused. Both readings are deterministic, so two checkers holding the same rule agree; what decides between them is the rule's specification, which is why it states how its inputs are compared (<xref target="steps"/>). Which reading that format intends is for that document to say. A rule that reads a scope as a limit is a different rule and has a different name (<xref target="terms"/>).</t>
+    </section>
+    </section>
+    <section anchor="open">
+      <name>Open Questions</name>
+      <t>This section is to be removed before publication.</t>
+      <ul>
+        <li>Where the work belongs. After the SCITT session at IETF 127, the authors of four agent-record drafts agreed to write one common document, whose common layer is the approval bound to the exact action, the execution receipt, an outcome record signed by the party that moved the money, and the verdict. This document is the source for its verdict section. The proposed AUDIT work names an Auditor whose determination a verdict record can state.</li>
+        <li>Whether a record should state what its issuer did not check, and why, as the decision receipt <xref target="PROOFBUNDLE-DR"/> and <xref target="I-D.gruszka-audit-decision-receipts"/> do.</li>
+        <li>Whether a record should state what evidence would change its result.</li>
+        <li>Whether a verdict record should also have a CBOR encoding, with JSON as the one every checker reads.</li><li>Whether a checker's policy should be able to require that evidence comes from a party other than the writer, using the relationship the report states (<xref target="state"/>), and so make such a record held rather than released.</li><li>Whether a record should state the cutoff it applied to the arrival of evidence, so that evidence arriving later is visibly outside the assessment rather than absent from it (<xref target="reassess"/>, <xref target="VATE"/>).</li><li>What it means for an item to verify when it carries no signature its format requires, as for the delegation hop records of <xref target="example-hops"/>, and for a plain media type such as application/json.</li><li>Whether a checker that holds a later version of a cited verdict record should treat a citation of an earlier version as superseded, and if so how, given that no step may rely on the absence of a later version (<xref target="reassess"/>).</li><li>Where rule names and their results are registered, so that a rule such as the one in <xref target="example-hops"/> can have a stable name outside an example; and whether a rule can name an obligation outside this document, such as a clause of a regulation or a standard, by a stable identifier, so that one record can be cited as evidence of the same obligation wherever it applies.</li><li>Whether a withdrawal should have a statement form that a checker can take as input at step 2, so that a withdrawal is held as a statement rather than left to the format of the withdrawn item (<xref target="reassess"/>).</li><li>Whether a format for the list of owed records belongs in this document or in the common SCITT document, so that two checkers read the list alike (<xref target="shows"/>). The requirements discussed for a second AUDIT BoF ask for such a statement of the scope over which a record set is claimed complete.</li>
+        <li>How an item's own upper time bound is compared when it is not written in the form of <xref target="encoding"/>, and what step 2 does with an item whose verification gives a bound when the checker has no upper time bound for the citing record.</li><li>Test vectors and a reference checker are published at https://github.com/diggertydog/verdict-record-test-vectors. A checker written from the text of -02 by another party, with its run and inputs public <xref target="MOLTRUST-RUN"/>, agreed with the reference checker on the state of 69 of 71 vectors; the differences it found are closed in this revision (<xref target="changes-02"/>). More checkers written from the text alone, and evidence items in other formats with their digests, are welcome.</li>
+      </ul>
+    </section>
+    <section anchor="changes-02">
+      <name>Changes Since -02</name>
+      <t>This section is to be removed before publication.</t>
+      <t>Each change below that changes the answer a checker gives is marked "changes an answer", with the test vectors whose expected answer changed. The vectors are those of https://github.com/diggertydog/verdict-record-test-vectors.</t>
+      <ul>
+        <li>A refusal before any step is named by the section whose rule is broken, the first of <xref target="encoding"/>, <xref target="members"/> and <xref target="claim"/>, and no step has a result; the forms of a time and of hex are rules of <xref target="encoding"/> (<xref target="encoding"/>). A <tt>body.claim.ref</tt> that does not appear in <tt>evidence</tt> breaks <xref target="claim"/> and is refused before any step. Changes an answer: c11 was refused at step 2 by the reference checker and is now refused before any step, named by <xref target="claim"/>; every vector refused before any step now states the section that names it.</li>
+        <li>A checker's policy has named members: <tt>judgement_kinds</tt>, <tt>formats</tt>, <tt>citation_depth</tt> and, optionally, <tt>inputs_from_evidence_only</tt>. A member this document does not define does not make the policy invalid; it is not applied and the report names it (<xref target="policy"/>). Changes an answer: the vectors' policies name the depth <tt>citation_depth</tt> (it was <tt>max_depth</tt>); g17, a policy stating the depth under both names, is no longer invalid and is released, with <tt>max_depth</tt> named as not used; a policy that states the depth only as <tt>max_depth</tt> lacks <tt>citation_depth</tt> and gives no verdict (new vector g31).</li>
+        <li>The check names the first step that FAILed, whether or not another step FAILed after it (<xref target="results"/>). The vectors now state the step the check names.</li>
+        <li>Step 2 names every entry it cannot rely on, and an item whose format the checker holds no rules for is not relied on. An empty <tt>evidence</tt> array passes step 2 (<xref target="steps"/>). These were readings both checkers already took; no answer changes.</li>
+        <li>Step 3: inputs are resolved whether or not the checker holds the rule, and an input that cannot be resolved FAILs the step even when the rule is not held; a FAIL outranks a NOT RUN within the step; the re-run result is compared with <tt>check.result</tt> as a JSON value, with equality defined; a rule specification MUST state how its inputs are compared, including what a value present in one input and absent from the other means, and MUST state its inputs and their types and give a result for every set of inputs of those types (<xref target="steps"/>). New vectors show each.</li>
+        <li><xref target="example-hops"/>: the rule's specification states how its inputs are compared, and a note shows that the child hop drops "mcp:max_rows:100" and is still attenuated under this rule, and why another reading of that scope would refuse the record. The example's scopes are unchanged.</li>
+        <li><xref target="members"/> and <xref target="claim"/>: <tt>body.claim</tt> MUST be present; the values in <tt>actor</tt> are strings; <tt>supersedes</tt> MUST be present for a version after 1; <tt>format</tt> and <tt>rule</tt> are non-empty strings; any string is read as a <tt>kind</tt>. Changes an answer for records no -02 vector held; new vectors show each.</li>
+        <li><xref target="encoding"/>: the escape form of each control character, and that a time names a real day and a second from 00 to 59. Both checkers already did this; new vectors pin it.</li>
+        <li>In <xref target="example"/>, the second evidence entry gave the digest of a placeholder, not of a receipt, so no reader could re-check it. It now cites the receipt of test vector P1 of <xref target="I-D.gruszka-signed-evaluation-receipts"/>, whose bytes are shown, and the digest of the record changes with it. Changes an answer: vector f01 now holds the new record; its expected state is unchanged.</li>
+        <li>The examples of <xref target="examples"/> and their digests are generated from the bytes shown.</li>
+        <li>Related work: added <xref target="I-D.kroehl-agentic-trust-aae"/>, a pointer to the OAuth working group charter <xref target="OAUTH-CHARTER"/>, and <xref target="I-D.lemonnier-scitt-decision-provenance"/>. <xref target="formats"/> gives this document's reading of the action binding extension of the Decision Provenance Standard <xref target="DPS-AB"/>, cited by commit. Updated the references to <xref target="I-D.gruszka-audit-decision-receipts"/>, <xref target="I-D.izmaylov-agent-permission-receipts"/> and <xref target="I-D.gravit-gevp"/> to their current revisions.</li><li><xref target="encoding"/> and <xref target="members"/>: a number written with a fraction or an exponent breaks <xref target="encoding"/>; a record whose <tt>v</tt> has another value breaks <xref target="members"/>; <tt>result</tt> is any JSON value, from a set the rule's specification fixes. The vectors already gave these answers (a06, g26); no answer changes.</li><li><tt>supersedes</tt> names a record with the same <tt>writer</tt>, <tt>kind</tt> and <tt>key</tt> and a <tt>version</tt> one lower; a checker that holds it reports its state beside the later record's, and otherwise reports "supersedes not held" (<xref target="state"/>). This adds to the report and changes no state.</li><li><xref target="carriage"/>: how a checker establishes the upper time bound, and the report says how; when the container does not show the record, the steps still run and are reported and the state is held, as the reference checker already did. Also stated: the empty JSON Pointer; step 3 names the rule's specification when the checker does not hold it; a format's name should identify a version; a format's own report is given beside the checker's, never inside it. No answer changes.</li><li><xref target="shows"/>: what held tells apart about lacking evidence, and what it leaves to the evidence.</li><li><xref target="formats"/>: six places where a decision receipt converted into a verdict record parts ways with it.</li><li>Added Implementation Status.</li><li><xref target="encoding"/>: the canonical form is that of <xref target="RFC8785"/>, restricted to integers and to ASCII member names, which makes the ordering of member names the same under both; <xref target="RFC8785"/> is now a normative reference. A member name outside ASCII breaks <xref target="encoding"/>. Changes an answer for records no earlier vector held: new vector a19.</li><li><xref target="terms"/>: a rule name, and a format name (<xref target="formats"/>), can carry the digest of its specification, and a checker holds a specification under such a name only if the digests match. A "Verdict" entry says what the word means here and how other documents use it. No answer changes.</li><li><xref target="steps"/>: a rule specification names what an absent value means, as one of three; states what its result speaks to; and can name a result by which the rule declines to decide, which is compared like any other result. No answer changes.</li><li><xref target="state"/>: the report names inputs read from evidence as well as those read from <tt>body</tt>, and states, for each evidence item whose verification names a key, how that key stands to the key that bound the record, from the checker's trust anchors alone. The state does not change.</li><li><xref target="shows"/>: what a result speaks to, and what a released record whose rule declined shows. <xref target="formats"/>: a Receipt from a Transparency Service and the log state behind it. Added a post-quantum paragraph to <xref target="security"/>, and <xref target="privacy"/>.</li><li>Related work: added <xref target="I-D.sirkkavaara-vaara-receipt"/>, <xref target="I-D.laxsharma-pact"/>, <xref target="I-D.oga-audit-witness-answer"/>, <xref target="I-D.stafordtituss-agentic-mandate-evidence"/>, <xref target="I-D.jones-scitt-dual-receipt"/>, <xref target="I-D.mih-agent-accountability-conformance"/>, <xref target="I-D.hamlett-selo-architecture"/>, <xref target="I-D.mckenna-webbotauth-collection-attestation"/>, <xref target="I-D.birkholz-vcon-ai-agent-extension"/> and <xref target="I-D.dkg-audits-json"/>, and rewrote the entries for <xref target="I-D.noa-scitt-ai-agent-receipt"/> and <xref target="I-D.kuehlewind-audit-architecture"/>. Updated the reference to <xref target="I-D.gruszka-audit-decision-receipts"/>.</li>
+        <li>Added an acknowledgement of the independent checker and its run <xref target="MOLTRUST-RUN"/>.</li>
+        <li><xref target="state"/> names the exception of <xref target="carriage"/>: where the container does not show the record to be the writer's, the state is held even when a step FAILs. The two sections said different things. No vector changes; the case was found by a second outside checker.</li>
+        <li>Sections 7 to 11 are rewritten in the same way. Related Work gives one entry for each document; the longer comparison moves to the test vectors repository. No requirement changes.</li><li>Relation to Receipt Formats: in the RFC9162_SHA256 receipt type the signature does not cover the stated tree size <xref target="RFC9942-EID9316"/>, so a rule reads the size of the log from a signed log state cited as evidence. No answer changes.</li><li>Sections 1 to 6 are rewritten so that people can read them: shorter sentences, one idea each, lists in place of long sentences, and a worked example (<xref target="overview"/>). No rule is meant to change. Each sentence that a test vector quotes as its deciding rule keeps its words. The rewrite was made from a list of the facts in the -03 r2 text.</li>
+        <li><xref target="shows"/>: a list of owed records, signed before the action and cited as evidence, lets a rule tell evidence that was expected and is missing apart from evidence that was never owed. No step changes.</li><li><xref target="shows"/>: a state does not say how far to trust the issuer. <xref target="reassess"/>: forward traceability and retraction propagation, which this document enables and does not define. <xref target="open"/>: where the work belongs is now the common SCITT document; added questions on obligations as rule names, a statement form for withdrawals, and telling expected evidence from evidence never owed.</li>
+      </ul>
+    </section>
+    <section anchor="changes-01">
+      <name>Changes Since -01</name>
+      <t>This section is to be removed before publication.</t>
+      <ul>
+        <li>A rule input can be bound to an evidence item, by index and JSON Pointer, so that a re-run reads the cited bytes rather than copies in <tt>body</tt>; a checker's policy can read inputs from evidence only (<xref target="members"/>, <xref target="steps"/>, <xref target="policy"/>).</li>
+        <li>Added <xref target="reassess"/>: reassessment as a new record, and how a withdrawn item reaches a check.</li>
+        <li>Rule names should identify a version.</li>
+        <li>Stated that a cited verdict record verifies only when released, how citation depth and nesting depth are counted, that malformed bytes are refused before any step runs, when a policy is invalid, and over which bytes the policy digest is taken.</li>
+        <li>Added a second example, with delegation hop records as evidence (<xref target="example-hops"/>). In -01 such a rule could read only values copied into <tt>body</tt>, and a record whose copies disagreed with its cited evidence was still released; under -02 that remains so unless the checker's policy reads inputs from evidence only.</li>
+        <li>Added related work and open questions.</li>
+      </ul>
+    </section>
+    <section anchor="changes">
+      <name>Changes Since -00</name>
+      <t>This section is to be removed before publication.</t>
+      <ul>
+        <li>Pointed to the audit architecture's Auditor in the introduction.</li>
+        <li>Stated that a verdict record provides no completeness property.</li>
+        <li>Stated which bytes an evidence digest covers for enveloped items.</li>
+        <li>Added Related Work and Open Questions.</li>
+      </ul>
+    </section>
+    <section anchor="acks" numbered="false">
+      <name>Acknowledgements</name>
+      <t>Lars Kersten Kroehl (MolTrust) wrote a checker of -02 from its text and the test vectors' description of their file format alone, committed its results on all 71 test vectors before reading the reference checker, and published the run with its inputs pinned <xref target="MOLTRUST-RUN"/>. It found the three differences that this revision closes in <xref target="encoding"/>, <xref target="claim"/> and <xref target="policy"/>. He also pointed out the case of <xref target="example-hops"/> that the note there shows, and the sentence on comparison in <xref target="steps"/> is his. The run did not cover signing, containers, the proposal cases or the one chain interop case.</t>
+      <t>Laurent Lemonnier (iSoluce) built the one chain interop case, which joins a decision record of the Decision Provenance Standard to verdict records of -02 checked by a checker of his own, and asked for the paragraph of <xref target="DPS-AB"/> that <xref target="formats"/> reads. With the author he agreed the names of the policy members, that a policy member this document does not define is not applied rather than invalid, and that step 2 names every entry it cannot rely on. His ambiguity log, kept while writing his checker from the text of -02, led to what this revision states on numbers, the value of <tt>v</tt>, the result of a rule, the empty JSON Pointer, the upper time bound, a rule specification the checker does not hold, the version in a format's name, the words of a format's own report, and <tt>supersedes</tt>.</t><t>Konrad Gruszka (b7n0de) mapped a decision receipt onto a verdict record, which gives the six places listed in <xref target="formats"/>, and found that the second evidence entry of <xref target="example"/> in -02 gave the digest of no object he could find; this revision replaces it.</t><t>Francesco Marinoni Moretto asked whether one held state hides evidence that was expected and is missing, evidence that was never owed, and evidence that is present but could not be read; <xref target="shows"/> answers.</t><t>Xinghua Zhao reviewed -02 and asked that what an absent value means be one of a closed set named in the rule, and what a rule that declines to decide gives; <xref target="steps"/> now says both. Raghuvar Karthik Durga and Laurent Lemonnier agreed with the author the canonical form of <xref target="encoding"/>.</t><t>Bassem showed that the tree size and leaf index of an RFC 9942 inclusion receipt sit outside its signature <xref target="RFC9942-EID9316"/>, which led to what this revision states on which bytes an evidence digest identifies and on reading the size of a log from a signed log state (<xref target="formats"/>). He also asked what in a container supplies the upper time bound, which <xref target="carriage"/> now states.</t><t>Nicholas Kornoelje asked that a rule's name be able to carry the digest of its specification, so that a checker holding another revision of the rule does not FAIL a record whose issuer stated its result correctly; <xref target="terms"/> now provides it. He also raised the questions in <xref target="open"/> on what a record did not check, what evidence would change its result, and how a checker finds later versions of a cited record.</t><t>Mikhail Sergeev wrote a further checker of -02 from its text and the vector data files alone and ran it on the 91 test vectors (https://github.com/WEXP-dev/verdict-record-checker). It raised the step at which c03 is refused, a name for each reason a step is NOT RUN, and how a pointer read applies <xref target="encoding"/> to the whole item. He also offered a worked record whose rule is the WEXP Core appraisal.</t><t>Justin Dobson reviewed -02 against a running Transparency Service: which of the Signed Statement, the Receipt and the Transparent Statement a record should cite, that a receipt's key comes from the checker's own trust anchors, and where the upper time bound comes from.</t><t>Joe Krausz asked what a reviewer sees when a receipt verifies but an input needed for the re-run is not held, the case the held state answers. Xavier Goshi showed that an execution receipt is signed before settlement and so cannot cover the amount that moved, so a check on the settled amount cites a record signed by the party that moved the money.</t>
+    </section>
+  </back>
+</rfc>

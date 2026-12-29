@@ -1,0 +1,211 @@
+{
+ "verdicts/current/v1.record.json": {
+  "container": "shows the record",
+  "policy_sha256": "d72c4830c41b483d28a699eea02b1695ec686f09c1d476c3c6ea7474d4c456f2",
+  "reasons": {},
+  "record_sha256": "dac28ad73a9e0efde5b394ac1d007a055a15b4fa1557eee197fe703b936dc070",
+  "result": {
+   "list_sequence": 4,
+   "relied": [
+    {
+     "digest": "907d140d3bcc5a6ec97c59a89da396ecf34ca471d5b4b72fac873bd05c09d02a",
+     "entries": 1,
+     "figure": "official-hud-lpt-2026-08-serious-delinquency-rate",
+     "iss": "https://financeratecalc.com",
+     "position": 1,
+     "receipt_before_next_revision": "no later revision listed",
+     "state": "current",
+     "sub": "https://financeratecalc.com/claims/official-hud-lpt-2026-08-serious-delinquency-rate.json"
+    }
+   ]
+  },
+  "sebbi_receipt": {
+   "detail": {
+    "iss": "https://sebbi.pro",
+    "kid": "15b4425a6de008466d7ea8286d9c3b6173756130a7c823dea1553388e1d3e97c",
+    "mmr_index": 5868,
+    "path_length": 0,
+    "peak": "0c157b57278b57b43adb4646e7b4a0fe6bc364d242af39ce5026c1d50cd25c44",
+    "sub": "verdicts-over-vectors/current"
+   },
+   "entry_id": "5a8d5bde5d316b58fa9122eac4e381e004a1b627572e9de07927aff038388e40",
+   "holds": true
+  },
+  "state": "released",
+  "steps": {
+   "1": "PASS",
+   "2": "PASS",
+   "3": "PASS"
+  },
+  "summary": "state released; step 1 PASS; step 2 PASS; step 3 PASS",
+  "trust_anchors_sha256": {
+   "digest_list_signers": "50f2a21404e125800dc195cb378eb741d363932aaacfe1235bc889904b92ca1d",
+   "fulcio_chain_pem": "1f3ea891f2ecfbbd233ec47618852c8df3e8c40763812f02ad74739c5bc7e7cb",
+   "rekor_public_key_pem": "aac16773b940bdecd08d4991032ad76351265b4ca0d42ac9fcf53d31be43f18b",
+   "sources": "abd6d454f2c310a708b6d5f2303f0b995be89976dd80a817867fa10582cf1d8c",
+   "statement_keys": "4d6401148b46d1f0c0c972a88fc21dda4aa33425d8a20f08dc6c2681ee6f6a02",
+   "transparency_services": "880a05d08c84f00861fab295da653a63c93021cfc2a9756b7e628869bd539708",
+   "writers": "a7a8d3c52694e2f16ac703d13a3b2ca8b6296728378e52a0bb4d247a6ed9c18b"
+  },
+  "upper_time_bound": "2026-11-26T15:07:37.836840Z",
+  "upper_time_bound_set_by": "the time this run held the bytes (-03 Section 3)"
+ },
+ "verdicts/late-correction/v1.record.json": {
+  "container": "shows the record",
+  "policy_sha256": "d72c4830c41b483d28a699eea02b1695ec686f09c1d476c3c6ea7474d4c456f2",
+  "reasons": {},
+  "record_sha256": "f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb",
+  "result": {
+   "list_sequence": 3,
+   "relied": [
+    {
+     "digest": "99fb5d14e94fac483e9e035051b98594d0627c41b92ac1ffd38e32887a4a647b",
+     "entries": 1,
+     "figure": "test-staged-correction",
+     "iss": "https://financeratecalc.com",
+     "position": 1,
+     "receipt_before_next_revision": "no later revision listed",
+     "state": "current",
+     "sub": "https://financeratecalc.com/spec/ietf/vectors/test-staged-correction.json"
+    }
+   ]
+  },
+  "sebbi_receipt": {
+   "detail": {
+    "iss": "https://sebbi.pro",
+    "kid": "15b4425a6de008466d7ea8286d9c3b6173756130a7c823dea1553388e1d3e97c",
+    "mmr_index": 5872,
+    "path_length": 0,
+    "peak": "4c4eee0f9b9e1bb4cd69a682079a2cbb772a3567a765d40bab1071765df91bb2",
+    "sub": "verdicts-over-vectors/late-correction"
+   },
+   "entry_id": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+   "holds": true
+  },
+  "state": "released",
+  "steps": {
+   "1": "PASS",
+   "2": "PASS",
+   "3": "PASS"
+  },
+  "summary": "state released; step 1 PASS; step 2 PASS; step 3 PASS",
+  "trust_anchors_sha256": {
+   "digest_list_signers": "50f2a21404e125800dc195cb378eb741d363932aaacfe1235bc889904b92ca1d",
+   "fulcio_chain_pem": "1f3ea891f2ecfbbd233ec47618852c8df3e8c40763812f02ad74739c5bc7e7cb",
+   "rekor_public_key_pem": "aac16773b940bdecd08d4991032ad76351265b4ca0d42ac9fcf53d31be43f18b",
+   "sources": "abd6d454f2c310a708b6d5f2303f0b995be89976dd80a817867fa10582cf1d8c",
+   "statement_keys": "4d6401148b46d1f0c0c972a88fc21dda4aa33425d8a20f08dc6c2681ee6f6a02",
+   "transparency_services": "880a05d08c84f00861fab295da653a63c93021cfc2a9756b7e628869bd539708",
+   "writers": "a7a8d3c52694e2f16ac703d13a3b2ca8b6296728378e52a0bb4d247a6ed9c18b"
+  },
+  "upper_time_bound": "2026-11-26T15:07:37.836840Z",
+  "upper_time_bound_set_by": "the time this run held the bytes (-03 Section 3)"
+ },
+ "verdicts/late-correction/v2.record.json": {
+  "container": "shows the record",
+  "policy_sha256": "d72c4830c41b483d28a699eea02b1695ec686f09c1d476c3c6ea7474d4c456f2",
+  "reasons": {},
+  "record_sha256": "aae8f527b50b093b16925f6fd944d027e839bbe0b227df8241247e65079c56ad",
+  "result": {
+   "list_sequence": 4,
+   "relied": [
+    {
+     "digest": "99fb5d14e94fac483e9e035051b98594d0627c41b92ac1ffd38e32887a4a647b",
+     "entries": 2,
+     "figure": "test-staged-correction",
+     "iss": "https://financeratecalc.com",
+     "position": 1,
+     "receipt_before_next_revision": "not shown",
+     "state": "superseded",
+     "sub": "https://financeratecalc.com/spec/ietf/vectors/test-staged-correction.json"
+    }
+   ]
+  },
+  "sebbi_receipt": {
+   "detail": {
+    "iss": "https://sebbi.pro",
+    "kid": "15b4425a6de008466d7ea8286d9c3b6173756130a7c823dea1553388e1d3e97c",
+    "mmr_index": 5873,
+    "path_length": 1,
+    "peak": "cd2717f9a5777fc31622a97d8216118069beb4bbc120917412b86bd54ad4af2d",
+    "sub": "verdicts-over-vectors/late-correction"
+   },
+   "entry_id": "090792fcfccc79c63da6844d5fe30c69674f4e474f20e66dfd4a19f9c184803d",
+   "holds": true
+  },
+  "state": "released",
+  "steps": {
+   "1": "PASS",
+   "2": "PASS",
+   "3": "PASS"
+  },
+  "summary": "state released; step 1 PASS; step 2 PASS; step 3 PASS",
+  "supersedes": {
+   "digest": "f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb",
+   "state": "released",
+   "summary": "state released; step 1 PASS; step 2 PASS; step 3 PASS"
+  },
+  "trust_anchors_sha256": {
+   "digest_list_signers": "50f2a21404e125800dc195cb378eb741d363932aaacfe1235bc889904b92ca1d",
+   "fulcio_chain_pem": "1f3ea891f2ecfbbd233ec47618852c8df3e8c40763812f02ad74739c5bc7e7cb",
+   "rekor_public_key_pem": "aac16773b940bdecd08d4991032ad76351265b4ca0d42ac9fcf53d31be43f18b",
+   "sources": "abd6d454f2c310a708b6d5f2303f0b995be89976dd80a817867fa10582cf1d8c",
+   "statement_keys": "4d6401148b46d1f0c0c972a88fc21dda4aa33425d8a20f08dc6c2681ee6f6a02",
+   "transparency_services": "880a05d08c84f00861fab295da653a63c93021cfc2a9756b7e628869bd539708",
+   "writers": "a7a8d3c52694e2f16ac703d13a3b2ca8b6296728378e52a0bb4d247a6ed9c18b"
+  },
+  "upper_time_bound": "2026-11-26T15:07:37.836840Z",
+  "upper_time_bound_set_by": "the time this run held the bytes (-03 Section 3)"
+ },
+ "verdicts/unrecognized/v1.record.json": {
+  "container": "shows the record",
+  "policy_sha256": "d72c4830c41b483d28a699eea02b1695ec686f09c1d476c3c6ea7474d4c456f2",
+  "reasons": {},
+  "record_sha256": "0b96377b1461032ee47b9612fc071b062ebef406acc54f29e060690239b35efa",
+  "result": {
+   "list_sequence": 4,
+   "relied": [
+    {
+     "digest": "5ee0c9a1b8f2d4e6a7c3b9d1e5f7a2c4b6d8e0f1a3c5e7b9d2f4a6c8e0b1d3f5",
+     "entries": 1,
+     "figure": "official-hud-lpt-2026-08-serious-delinquency-rate",
+     "iss": "https://financeratecalc.com",
+     "position": null,
+     "receipt_before_next_revision": "not applicable",
+     "state": "unrecognized",
+     "sub": "https://financeratecalc.com/claims/official-hud-lpt-2026-08-serious-delinquency-rate.json"
+    }
+   ]
+  },
+  "sebbi_receipt": {
+   "detail": {
+    "iss": "https://sebbi.pro",
+    "kid": "15b4425a6de008466d7ea8286d9c3b6173756130a7c823dea1553388e1d3e97c",
+    "mmr_index": 5869,
+    "path_length": 2,
+    "peak": "9f640dc6ba9a1bee4e061e6c78fed81374df22c789ba6a4e6c9e1fd5c7259980",
+    "sub": "verdicts-over-vectors/unrecognized"
+   },
+   "entry_id": "1646be1023320614c9d794dc52074e3a3b5c84d72e2bc6916c5094b5fe04e397",
+   "holds": true
+  },
+  "state": "released",
+  "steps": {
+   "1": "PASS",
+   "2": "PASS",
+   "3": "PASS"
+  },
+  "summary": "state released; step 1 PASS; step 2 PASS; step 3 PASS",
+  "trust_anchors_sha256": {
+   "digest_list_signers": "50f2a21404e125800dc195cb378eb741d363932aaacfe1235bc889904b92ca1d",
+   "fulcio_chain_pem": "1f3ea891f2ecfbbd233ec47618852c8df3e8c40763812f02ad74739c5bc7e7cb",
+   "rekor_public_key_pem": "aac16773b940bdecd08d4991032ad76351265b4ca0d42ac9fcf53d31be43f18b",
+   "sources": "abd6d454f2c310a708b6d5f2303f0b995be89976dd80a817867fa10582cf1d8c",
+   "statement_keys": "4d6401148b46d1f0c0c972a88fc21dda4aa33425d8a20f08dc6c2681ee6f6a02",
+   "transparency_services": "880a05d08c84f00861fab295da653a63c93021cfc2a9756b7e628869bd539708",
+   "writers": "a7a8d3c52694e2f16ac703d13a3b2ca8b6296728378e52a0bb4d247a6ed9c18b"
+  },
+  "upper_time_bound": "2026-11-26T15:07:37.836840Z",
+  "upper_time_bound_set_by": "the time this run held the bytes (-03 Section 3)"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "answers": {
+  "lr-01-fresh": {
+   "named": "PASS",
+   "state": "released",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   }
+  },
+  "lr-02-late": {
+   "named": "PASS",
+   "state": "released",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   }
+  },
+  "lr-03-unbound-declined": {
+   "named": "PASS",
+   "state": "released",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   }
+  },
+  "lr-04-unbound-claimed": {
+   "named": "FAIL at step 3",
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   }
+  },
+  "lr-05-wrong-request": {
+   "named": "PASS",
+   "state": "released",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   }
+  },
+  "lr-06-response-not-held": {
+   "named": "NOT RUN at step 2",
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   }
+  }
+ },
+ "fields": [
+  "state",
+  "named",
+  "steps"
+ ]
+}

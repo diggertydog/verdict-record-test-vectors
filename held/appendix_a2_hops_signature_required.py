@@ -11,7 +11,15 @@ SOURCE = {"url": "https://www.ietf.org/archive/id/draft-wright-verdict-record-02
 
 
 class HopsSignatureRequired:
-    NAME = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/"
+    NAME = "https://datatracker.ietf.org/doc/draft-durga-agenttrust-trace-verification/01/"
+
+    @staticmethod
+    def parses(b, ctx):
+        # -04 Section 4.3: an item that does not parse by its format's rules FAILs step 2; one that parses and does not verify leaves it NOT RUN. Parsing is: a JSON object.
+        try:
+            return isinstance(json.loads(b), dict)
+        except ValueError:
+            return False
 
     @staticmethod
     def check_item(b, ctx):

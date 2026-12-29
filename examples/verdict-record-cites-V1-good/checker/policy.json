@@ -1,0 +1,11 @@
+{
+ "judgement_kinds": [],
+ "formats": [
+  "https://datatracker.ietf.org/doc/html/draft-gruszka-audit-decision-receipts-16",
+  "https://in-toto.io/Statement/v1",
+  "text/plain",
+  "application/json",
+  "verdict-record/2"
+ ],
+ "citation_depth": 1
+}

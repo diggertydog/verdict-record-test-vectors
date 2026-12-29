@@ -1,0 +1,37 @@
+{
+ "name": "h31-late-receipt-stated-in-time",
+ "section": "draft-wright-verdict-record-06 Section 6",
+ "description": "The evidence of h30. The record states \"present in time\": the re-run differs, so step 3 FAILs.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTAtMzFUMTc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiZGVhZGxpbmUtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgb3V0Y29tZSByZWNlaXB0IHItNyBjYW1lIGJ5IGl0cyBkZWxpdmVyeSBkZWFkbGluZS4ifSwicmV0cmFjdHMiOnRydWV9LCJjaGVjayI6eyJpbnB1dHMiOnsiZGVhZGxpbmUiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvZGVsaXZlcl9ieSJ9LCJyZWNlaXZlZF9hdCI6eyJldmlkZW5jZSI6MSwicG9pbnRlciI6Ii9yZWNlaXZlZC9yLTcifX0sInJlc3VsdCI6InByZXNlbnQgaW4gdGltZSIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmRlbGl2ZXJlZC1pbi10aW1lOnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZmY5Y2IxYTYyODJhYWFmYjhmNjQwMzMzMTIwOGVlMWE2YjQyNmYyNjcyNTgwY2U0MWQwZGJiYjM4N2MzMjdkNSJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjM0NDI4M2MxYzNkNmM3ZGZjZDQ3MDhlZjJjNWQ2MjEzMzYxMjc4NWE3ZjUxNmEwZTA3NDUwN2Y4N2QwN2IwM2YifV0sImtleSI6IjdlYTliZDY0MjI1M2VlMjVlYWE4MWRkMzk5ZDJlZmM4Iiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6ImM2ZmQ2YzgyYjk1NDAwN2VhYTFiNjVhMTA2ZWU2MmRiOGNlMDljNDNiOTk2M2YxMzhjNzc2ODUyMTQ0ZTU3YmUiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "47c4a8551e3b79a65fdcc78a557c2896139f1006bee40c608ab74e814ba361d3",
+ "evidence_items": [
+  {
+   "b64": "eyJkZWxpdmVyX2J5IjoiMjAyNi0xMC0zMVQxMjowMDowMFoiLCJvd2VzIjoib3V0Y29tZSByZWNlaXB0IHItNyJ9"
+  },
+  {
+   "b64": "eyJjdXRvZmYiOiIyMDI2LTEwLTMxVDE2OjAwOjAwWiIsInJlY2VpdmVkIjp7InItNyI6IjIwMjYtMTAtMzFUMTQ6MzA6MDBaIn0sInJlY2VpdmVyIjoiaW5ib3guZXhhbXBsZSJ9"
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [],
+  "formats": [
+   "urn:example:verdict-record:format:opaque"
+  ],
+  "citation_depth": 0
+ },
+ "policy_sha256": "26035d8aa4adf8e3ad5547b41934ae28a7ebd311f6599fb945eb38ffd939831b",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "53342b27122d5aecf4a00d28bb55416724194da5cd7371c48a2a58253364a6ae"
+ },
+ "hold": [
+  "delivery_deadline.py"
+ ],
+ "decided_by": "refused: a step FAILs."
+}

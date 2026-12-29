@@ -1,0 +1,115 @@
+[
+ {
+  "case": "pass:current-v1",
+  "exit": 0,
+  "statement_sig": true,
+  "receipt_ok": true,
+  "errors": [],
+  "tree_size": 4,
+  "leaf_index": 0
+ },
+ {
+  "case": "pass:unrecognized-v1",
+  "exit": 0,
+  "statement_sig": true,
+  "receipt_ok": true,
+  "errors": [],
+  "tree_size": 4,
+  "leaf_index": 1
+ },
+ {
+  "case": "pass:late-correction-v1",
+  "exit": 0,
+  "statement_sig": true,
+  "receipt_ok": true,
+  "errors": [],
+  "tree_size": 4,
+  "leaf_index": 2
+ },
+ {
+  "case": "pass:late-correction-v2",
+  "exit": 0,
+  "statement_sig": true,
+  "receipt_ok": true,
+  "errors": [],
+  "tree_size": 4,
+  "leaf_index": 3
+ },
+ {
+  "case": "neg:payload byte flipped",
+  "exit": 1,
+  "statement_sig": false,
+  "receipt_ok": null,
+  "errors": null,
+  "tree_size": null,
+  "leaf_index": null
+ },
+ {
+  "case": "neg:wrong leaf entry",
+  "exit": 1,
+  "statement_sig": null,
+  "receipt_ok": false,
+  "errors": [
+   "receipt signature did not verify: signature verification FAILED (InvalidSignature)",
+   "protected header claims withheld (iat/iss/sub/protected_header_ext): receipt signature did not verify"
+  ],
+  "tree_size": 4,
+  "leaf_index": 0
+ },
+ {
+  "case": "neg:wrong log key",
+  "exit": 1,
+  "statement_sig": null,
+  "receipt_ok": false,
+  "errors": [
+   "receipt signature did not verify: alg is ES256 (-7) but the public key is not EC",
+   "protected header claims withheld (iat/iss/sub/protected_header_ext): receipt signature did not verify"
+  ],
+  "tree_size": 4,
+  "leaf_index": 0
+ },
+ {
+  "case": "sebbi:current/v1",
+  "exit": 1,
+  "statement_sig": true,
+  "receipt_ok": false,
+  "errors": [
+   "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+  ],
+  "tree_size": null,
+  "leaf_index": null
+ },
+ {
+  "case": "sebbi:unrecognized/v1",
+  "exit": 1,
+  "statement_sig": true,
+  "receipt_ok": false,
+  "errors": [
+   "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+  ],
+  "tree_size": null,
+  "leaf_index": null
+ },
+ {
+  "case": "sebbi:late-correction/v1",
+  "exit": 1,
+  "statement_sig": true,
+  "receipt_ok": false,
+  "errors": [
+   "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+  ],
+  "tree_size": null,
+  "leaf_index": null
+ },
+ {
+  "case": "sebbi:late-correction/v2",
+  "exit": 1,
+  "statement_sig": true,
+  "receipt_ok": false,
+  "errors": [
+   "unsupported verifiable data structure (protected label 395); expected RFC9162_SHA256 (vds=1) or CCF_LEDGER_SHA256 (vds=2)"
+  ],
+  "tree_size": null,
+  "leaf_index": null
+ }
+]

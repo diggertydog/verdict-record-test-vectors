@@ -1,0 +1,38 @@
+{
+  "name": "z015",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjRUMTg6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici00NTI2IiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoNTg0YSkuIn0sIm0iOjIyMTEzNiwidCI6NDk3MDgzfSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6InQiLCJ2YWx1ZSI6Im0ifSwibm90ZSI6ImY1YzQiLCJyZXN1bHQiOiJmYWlsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJiZjJiZjJhMTNhNjZiODVkMTcwZDU2ZDdiODYyZTMzYzgxYWI4MTQ3NDk5MTNjMjQwZDdmZGE0YTBhYWY4ZTBmIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjRlMzVmMmQ3NGM5OTBmYThiZmIzOWE5YjM0NDhkNmZiNDZhYzI0OGVhZWRkMTg5MjZjODMzNjE2Y2VjZjU4NyJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImMyZTBlYWNlOGNjZmQyZjY1MDcyNzc3ODY5OWUzN2JjMDRlYTJkZTRjZGMyZDNiY2NiMDFiYmM0N2I3NzRkZTAifV0sImtleSI6ImstMTMxZTEyIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3YzMxYzUzLmV4YW1wbGUifQ==",
+  "record_sha256": "f49aa9aafcb9f1aac23608c2fa6578cb70c95a7ffb155ede8354a860430ef1d7",
+  "evidence_items": [
+    {
+      "b64": "aXRlbSAzNjdiYTc3ZTVlNDM6IGFuIG9wYXF1ZSBpdGVt"
+    },
+    {
+      "b64": "aXRlbSBhNGVhZGNiOWVlYTc6IGFuIG9wYXF1ZSBpdGVt"
+    },
+    {
+      "b64": "aXRlbSAyNTc1ZTg5MjQ5MDU6IGFuIG9wYXF1ZSBpdGVt"
+    }
+  ],
+  "upper_time_bound": "2026-12-07T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "urn:example:verdict-record:format:never-verifies",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "0075df7944a726805371b62506d1107cd8ae28d6360d0af2c745485b6ab82d36"
+  }
+}

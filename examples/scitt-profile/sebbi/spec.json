@@ -1,0 +1,43 @@
+{
+  "module": "scitt",
+  "version": "1.1.1",
+  "service": "SCITT Transparency Service",
+  "api": "draft-ietf-scitt-scrapi-11",
+  "receipts": "draft-ietf-scitt-receipts-mmr-profile-00",
+  "issuer": "https://sebbi.pro",
+  "endpoints": {
+    "keys": "GET https://sebbi.pro/.well-known/scitt-keys (application/cbor, COSE Key Set)",
+    "key": "GET https://sebbi.pro/.well-known/scitt-keys/{base64url kid}",
+    "register": "POST https://sebbi.pro/entries (Content-Type application/cose, COSE_Sign1 Signed Statement)",
+    "resolve": "GET https://sebbi.pro/entries/{EntryID} (application/cose Receipt)",
+    "configuration": "GET https://sebbi.pro/.well-known/scitt-configuration (application/cbor, informative)",
+    "transparent_statement": "GET https://sebbi.pro/x/scitt/transparent?id={EntryID} (statement with receipt in header 394)",
+    "consistency": "GET https://sebbi.pro/x/scitt/consistency?from={tree size}",
+    "client": "https://sebbi.pro/scitt/client.py"
+  },
+  "registration_policy": [
+    "COSE_Sign1 (tagged 18 or untagged), at most 1 MB",
+    "alg EdDSA (-8), ES256/384/512 (-7/-35/-36) or PS256/384/512 (-37/-38/-39), matching the key, else Bad Signature Algorithm",
+    "attached payload (may be a hash), else Payload Missing",
+    "cnf COSE_Key in CWT claims (15 -> 8 -> 1) or x5chain (33), else Confirmation Missing",
+    "CWT claims iss (1) and sub (2) as text (with an x5chain and no CWT claims, iss is the leaf certificate's SHA-256 thumbprint), and a valid signature, else Rejected"
+  ],
+  "entry_id": "lower-case hex SHA-256 of the exact Signed Statement bytes; identical bytes give the same EntryID and Location",
+  "leaf": "SHA-256(0x00 || 'sebbi-scitt-entry/1|' || mmr index (8 bytes BE) || SHA-256(Signed Statement))",
+  "receipt": {
+    "protected": {
+      "1": "alg -8 (EdDSA)",
+      "4": "kid = RFC 9679 COSE Key Thumbprint",
+      "395": "vds 3 (provisional)",
+      "15": "CWT claims: iss https://sebbi.pro, sub = the statement's sub"
+    },
+    "unprotected": "396: {-1: [bstr .cbor [index, path]]}",
+    "payload": "detached: the MMR peak"
+  },
+  "errors": "application/concise-problem-details+cbor (RFC 9290), title -1, detail -2",
+  "rate_limits": {
+    "anonymous_per_minute": 30,
+    "with_sebbi_api_key_per_minute": 600
+  },
+  "anchoring": "every registration is also sealed into the sebbi.pro chain, which is timestamped into Bitcoin"
+}

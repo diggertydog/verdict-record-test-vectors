@@ -1,0 +1,3159 @@
+{
+ "cases": {
+  "a01-baseline-released": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "a01-baseline-released.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "17cd3171a1fd6f980eb757eb05ace17eef995fa0488511a4c7a2cbd0f20e3399",
+   "set": "vectors"
+  },
+  "a02-whitespace": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a02-whitespace.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "b5e1af7ce9176f07b4473b73e8468fd1604ffe29105019d08a136c2a3f75d6cd",
+   "set": "vectors"
+  },
+  "a03-member-order": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a03-member-order.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "4f3db71a7557f89225e34fb9912a8b026369029bc1af752c5aca66677f6bda05",
+   "set": "vectors"
+  },
+  "a04-duplicate-member": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a04-duplicate-member.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "225e977710bbff7437a18e5008902a0f79e38a39be509c94355fe64171e43485",
+   "set": "vectors"
+  },
+  "a05-byte-order-mark": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a05-byte-order-mark.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "b0d411ea93e0bc9e4d4e79d3fe84cbb1219a17dde24e9598d531f4bd5bd011b4",
+   "set": "vectors"
+  },
+  "a06-fraction": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a06-fraction.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "e5b6f25906cc0acce443dff4a8753f09e2cbc8327b2610d46a054709d259dbd0",
+   "set": "vectors"
+  },
+  "a07-integer-range": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a07-integer-range.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "f1a69f2112b33e829ea9703cd90602bd0be997eb6dfed7fe3fd5211cdd30dc6d",
+   "set": "vectors"
+  },
+  "a08-escaped-non-ascii": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a08-escaped-non-ascii.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "37ea493c24c02003a6e1002eb19ae31bf5c97020dbb153cc87cf021bda6d6f68",
+   "set": "vectors"
+  },
+  "a09-utf8-bytes": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "a09-utf8-bytes.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "db790eaf1a77eeebc3cd319d86305886bea523f27fd3ce884d2447872abfb2ee",
+   "set": "vectors"
+  },
+  "a10-lone-surrogate": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a10-lone-surrogate.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "317587b36e4aa078137c1e772d4717deb2dfb36b4a3a0bce56516ae43f4885dc",
+   "set": "vectors"
+  },
+  "a11-depth-32": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "a11-depth-32.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "afeaa108d6bbcaa6d1ab31dd8f6a8d7dc306da9cb03804569504485cf02ecb85",
+   "set": "vectors"
+  },
+  "a12-depth-33": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a12-depth-33.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "cdb917ac4f0af61801c6123818ba268fc9979fb5d8a7e83c8f5d8bf385ce2152",
+   "set": "vectors"
+  },
+  "a13-unknown-member": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a13-unknown-member.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "b7e836d938dc1f5b478b89e02fc4beb07fbad3763da54d38ebfb06c8d942bfeb",
+   "set": "vectors"
+  },
+  "a14-missing-writer": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a14-missing-writer.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "eb637d050f6d619fbde17b7099fca14818855fd4a5eb7e5dab90881227659b2c",
+   "set": "vectors"
+  },
+  "a15-control-short-escape": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "a15-control-short-escape.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "b519664e3195bd200e2860f6c2a89451a2b804c203d95ee8b7d5e19490750bc8",
+   "set": "vectors"
+  },
+  "a16-control-u-escape": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a16-control-u-escape.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "2c8441c92ea75d5ca48d4d59326dcd7ffa88e28f34a13afe8dfbef383718fc55",
+   "set": "vectors"
+  },
+  "a17-leap-second": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a17-leap-second.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "ae3488a6c85c5ddea32979b894281d856392fc2e2f824c721535b61e0d677f4c",
+   "set": "vectors"
+  },
+  "a18-breaks-2-1-and-2-2": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a18-breaks-2-1-and-2-2.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "ebb7fd54b3874bda1b308e472af3da2e0f550725d52b0565b83391d94946cd93",
+   "set": "vectors"
+  },
+  "a19-member-name-outside-ascii": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a19-member-name-outside-ascii.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "ae56d7b002e66e56ffb258ec961d54e906c70322fb27d27291704403d4008981",
+   "set": "vectors"
+  },
+  "a20-member-name-outside-bmp": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "a20-member-name-outside-bmp.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "f9f375a272d51a9b8bdd73e47c00b37e31d2b643ee00a121771d0036b5020763",
+   "set": "vectors"
+  },
+  "b01-check-missing": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "b01-check-missing.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "f8738f3f8193ec674ecfb47a6a74454cb7cf6a2c2e8ac4b03b2042325480f84d",
+   "set": "vectors"
+  },
+  "b02-check-no-result": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "b02-check-no-result.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "846490a8cfcb4e90141d61c1d99b19f91b3489e15fa580c27eb74515dd49073b",
+   "set": "vectors"
+  },
+  "b03-judgement-kind-not-listed": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "b03-judgement-kind-not-listed.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "aafe508e85ae978c21e1549d0cacacec8dcbc8e8bd9ebae1bd8ddab6e97526b1",
+   "set": "vectors"
+  },
+  "b04-judgement-kind-listed": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "b04-judgement-kind-listed.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "11f251d6e9da472b21bf2e5fbd6b4961810070808aaa5c26abe80ca2bcf3c6ef",
+   "set": "vectors"
+  },
+  "c01-evidence-missing": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "PASS"
+    }
+   },
+   "file": "c01-evidence-missing.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "ef83e0a7a9a9b8f7e6f6ede95826d51df87ab72589986a52a192fa3301b16834",
+   "set": "vectors"
+  },
+  "c02-entry-extra-member": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "PASS"
+    }
+   },
+   "file": "c02-entry-extra-member.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "d4a5ab56b70427ec06bbd977ea912ffaacc8d58f7612a6c7db9736751a8c4618",
+   "set": "vectors"
+  },
+  "c03-entry-uppercase-hex": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "c03-entry-uppercase-hex.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "2fc07187455a9bd55d18829d7657193f9ac79c0a5c8e973f64bc08ef840ddbad",
+   "set": "vectors"
+  },
+  "c04-item-not-held": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c04-item-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "45822cb2f1c25093fd78d5b53450846117a28a2e29742c9019fe27e12e34392c",
+   "set": "vectors"
+  },
+  "c05-format-not-in-policy": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c05-format-not-in-policy.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "68e2b40f6ebaaab78de1eba3bec9aa1961e6109064b8a5ade1f5e3d54ff7b7b6",
+   "set": "vectors"
+  },
+  "c06-item-does-not-verify": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c06-item-does-not-verify.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "0c631d30e9c6658a27bc1787ec9c8f7bb229e081bb7b6e0e4e4922fb4661bacf",
+   "set": "vectors"
+  },
+  "c07-cites-released-record": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "c07-cites-released-record.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "af8e15948575dc78b48b9f890ee0513ecf7d2c37b1fa28380dc4f5a1215fb513",
+   "set": "vectors"
+  },
+  "c08-beyond-depth": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c08-beyond-depth.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "4cae052328b0cb919f5f1432bbd5909b2e4f7fa15339aef162d5209b15a171e4",
+   "set": "vectors"
+  },
+  "c09-cited-bound-later": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c09-cited-bound-later.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "bfb9746a51dfdc9db8fce7255ae024f121f37154fa0d767ae80451c0785a6541",
+   "set": "vectors"
+  },
+  "c10-cites-refused-record": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "c10-cites-refused-record.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "59048521e06fb41e06aafab0ca01c85c1646b06a4acb7eca4c55df04f655535a",
+   "set": "vectors"
+  },
+  "c11-claim-ref-not-in-evidence": {
+   "answer": {
+    "named": "Section 2.3",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "c11-claim-ref-not-in-evidence.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.3",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "a6ff38f77c9280bbbe93cf0a443918bce3dd328bd9855448fa4d54d405c092cd",
+   "set": "vectors"
+  },
+  "c12-empty-evidence": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "c12-empty-evidence.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "98db608faa9613d6f64c139a045a60c450fd6454174beebceedc9b2c5149bb50",
+   "set": "vectors"
+  },
+  "c13-held-item-does-not-parse": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "PASS"
+    }
+   },
+   "file": "c13-held-item-does-not-parse.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "b384520dd11c311fcffd14d57c41b8449dcba8fe7bb37ee2ed3705ef23ac332c",
+   "set": "vectors"
+  },
+  "c14-cites-record-that-does-not-parse": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "PASS"
+    }
+   },
+   "file": "c14-cites-record-that-does-not-parse.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "4e1e14c8e4050496963db61af72d781b65a623b62be27e254c66d0bdc111d940",
+   "set": "vectors"
+  },
+  "c15-item-bound-offset-earlier": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "c15-item-bound-offset-earlier.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "d0e124fd231b0a003098ad6d83e20fdae82f6726f5697e5440b58fe7f565983c",
+   "set": "vectors"
+  },
+  "c16-item-bound-offset-later": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "c16-item-bound-offset-later.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "4ef233d290682b95b7a88d227177cb81559405449ddfc26e9a65c8209eaf608f",
+   "set": "vectors"
+  },
+  "c17-item-bound-equal-short-fraction": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "c17-item-bound-equal-short-fraction.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "4d35db7f180c219b570f68ae0f1460ad5122522100f922bfc437b0cb591dac75",
+   "set": "vectors"
+  },
+  "c18-item-bound-seven-digits-later": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "c18-item-bound-seven-digits-later.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "a2601048d82bfec977a90c215a5f2329abc950e5ba5982892b759f0b17a56b1f",
+   "set": "vectors"
+  },
+  "c19-item-bound-invalid-date": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "c19-item-bound-invalid-date.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "56d613729498ad42979fb02ecdc1c1069e3e077bfa91af57285a9ad5e47aa0dd",
+   "set": "vectors"
+  },
+  "c20-item-bound-not-a-time": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "c20-item-bound-not-a-time.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "7aa4d49481340d8e7b557d7a5639b47b89f5c540d4bece67e0b762131b4e3976",
+   "set": "vectors"
+  },
+  "c21-item-bound-leap-second": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "c21-item-bound-leap-second.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "01e2ff79f77bed52423a751f8d5146f26bd908eeb2906e5fd65f9b8280cea14f",
+   "set": "vectors"
+  },
+  "c22-item-bound-second-60-not-23-59": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "c22-item-bound-second-60-not-23-59.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "a85078a225308c20e7eb124351117cb60b4bbd495c3c9022166e3c1dfde55d67",
+   "set": "vectors"
+  },
+  "c23-entry-hex-wrong-length": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "PASS"
+    }
+   },
+   "file": "c23-entry-hex-wrong-length.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "d115a1c651102a38c6e3b93b62856792a90e96f6efdecb418170d15742643181",
+   "set": "vectors"
+  },
+  "control-rule-name-unknown": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/pria-v2/cases/control-rule-name-unknown.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "f302c316f8352ee5cb4763891bb7adcc61e1f3463907802bb76b99d45795cd3c",
+   "set": "pria-v2"
+  },
+  "control-stated-result-wrong": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/pria-v2/cases/control-stated-result-wrong.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "dd8a1946068622f22953aabe54b5c13c6ffdbc5f1570a723d0ed5f041ef4b516",
+   "set": "pria-v2"
+  },
+  "control-statement-not-held": {
+   "answer": {
+    "state": "held"
+   },
+   "file": "examples/pria-v2/cases/control-statement-not-held.json",
+   "plain": {
+    "expected": {
+     "state": "held"
+    }
+   },
+   "salt": "f15d4969625e32c0c756ed59de8580d1bf9e35828b3d83e391589b393ee049da",
+   "set": "pria-v2"
+  },
+  "correct-rule": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/pria-v2/cases/correct-rule.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "afc4fb5b46b93adbaf153b7b95b57b218c9447af29ffbd3f7d848761b43c2a22",
+   "set": "pria-v2"
+  },
+  "d01-result-mismatch": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "d01-result-mismatch.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "04e0580463568126590943b54db7531c045cd06017b8a3fae3e82441c61dd4ba",
+   "set": "vectors"
+  },
+  "d02-input-wrong-type": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "d02-input-wrong-type.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "a5f7a19b0eec47e6176fe70ee3c3b24bb6c8c154800cee6d56c8b3af549e21ab",
+   "set": "vectors"
+  },
+  "d03-rule-not-held": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "d03-rule-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "3058c006a0e4233866d3a2f618f38320cb0179b5c09f9966da3659816df90b09",
+   "set": "vectors"
+  },
+  "d04-not-run-then-fail": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "d04-not-run-then-fail.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "5ff51250344708b376169fc77c14c5595ec53677c43e1d238f0f4ab2b00e80fe",
+   "set": "vectors"
+  },
+  "d05-rule-false-low": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "d05-rule-false-low.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "e01354b7ff462c3a7b32986b041f99360d40faa3ba9f3f6d6d877c97348b9ce7",
+   "set": "vectors"
+  },
+  "e01-invalid-policy": {
+   "answer": {
+    "named": null,
+    "state": "no verdict"
+   },
+   "file": "e01-invalid-policy.json",
+   "plain": {
+    "expected": {
+     "named": null,
+     "state": "no verdict",
+     "steps": null
+    }
+   },
+   "salt": "9afb9cb92f14d96d8eada96e526f00702c7ba60c12019c51033ec06827de2b31",
+   "set": "vectors"
+  },
+  "f01-appendix-a": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "f01-appendix-a.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "64c72611d68a448df5e735488b49bb3693f84c58c866554189978a931b589ca3",
+   "set": "vectors"
+  },
+  "g01-bound-pointer-released": {
+   "answer": {
+    "body_inputs_read": [],
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g01-bound-pointer-released.json",
+   "plain": {
+    "expected": {
+     "body_inputs_read": [],
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "9e99ed6c8b9589351c024070b7006d869233f7348ff9ee0fc58412ea0baf47ac",
+   "set": "vectors"
+  },
+  "g02-bound-digest-released": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g02-bound-digest-released.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "04581785c1d9ec963a7a4d1056c95aa1146317a4ee0747db8ab3186e00c0426c",
+   "set": "vectors"
+  },
+  "g03-body-inputs-named": {
+   "answer": {
+    "body_inputs_read": [
+     "min",
+     "value"
+    ],
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g03-body-inputs-named.json",
+   "plain": {
+    "expected": {
+     "body_inputs_read": [
+      "min",
+      "value"
+     ],
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "0d833cc686bab4e26409e33d8150690e50626f60c4e42fef0dc05106a5e355da",
+   "set": "vectors"
+  },
+  "g04-evidence-only-body-input": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g04-evidence-only-body-input.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "32cb4fdf6e9f3ebba156673ce268426488b8e9646d3087d77917b0b11492e5f8",
+   "set": "vectors"
+  },
+  "g05-evidence-only-bound": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g05-evidence-only-bound.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "d98f32c24e3208522c176a05b437b61d91acc01eaf339d41c071bfcbf89db063",
+   "set": "vectors"
+  },
+  "g06-bound-item-not-held": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g06-bound-item-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "a84fb05154fedf9d84c1e2157f4710f40b45d4801bb43e8cd74716c2f8a15bf6",
+   "set": "vectors"
+  },
+  "g07-bound-item-not-relied-on": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g07-bound-item-not-relied-on.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "6da8217e3f09a0dcef20a0921b0121b40d1e08daeca441c86fc736a7599e019b",
+   "set": "vectors"
+  },
+  "g08-binding-extra-member": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g08-binding-extra-member.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "17360223000f114bb0a74b603004dd1382b62bfa5b0c0e3140cf121c2a5127c9",
+   "set": "vectors"
+  },
+  "g09-no-such-evidence-entry": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g09-no-such-evidence-entry.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "54d45da256712b7b9f42f0e8a654c6b881089fdc1a6fbd7ed7cc1e99d4b4a3c1",
+   "set": "vectors"
+  },
+  "g10-pointer-does-not-resolve": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g10-pointer-does-not-resolve.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "d8edf5c3004c52dadece43bea45167bf70aa8c8fd21db8d1334d5ccce92d41db",
+   "set": "vectors"
+  },
+  "g11-item-not-json": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g11-item-not-json.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "1964843ddc3181a79bdf95d329f38fa7fbf4dd0b2b1ca507da4d4e532fe85903",
+   "set": "vectors"
+  },
+  "g12-not-run-and-fail": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "g12-not-run-and-fail.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "52053384094a49aaa8f321b2dad633e61bc506793aa1490dc814fbe4df2e9a37",
+   "set": "vectors"
+  },
+  "g13-bound-input-wrong-type": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g13-bound-input-wrong-type.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "de99d3e4ae2c495a089dd72f3f8ed4d662d7e5bd4f87666374b7944db460fd47",
+   "set": "vectors"
+  },
+  "g14-policy-evidence-only-not-boolean": {
+   "answer": {
+    "named": null,
+    "state": "no verdict"
+   },
+   "file": "g14-policy-evidence-only-not-boolean.json",
+   "plain": {
+    "expected": {
+     "named": null,
+     "state": "no verdict",
+     "steps": null
+    }
+   },
+   "salt": "26603efa8d6a4d37c1560f90ca403c914bf81b006537a24005b116d1e1903bfd",
+   "set": "vectors"
+  },
+  "g15-policy-unknown-member": {
+   "answer": {
+    "named": "PASS",
+    "policy_members_not_used": [
+     "max_evidence_age_seconds"
+    ],
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g15-policy-unknown-member.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "policy_members_not_used": [
+      "max_evidence_age_seconds"
+     ],
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "d902fbc09514ebe117731f5d5d525174be7204c2f61f91154d2853841fff02cd",
+   "set": "vectors"
+  },
+  "g16-policy-citation-depth": {
+   "answer": {
+    "named": "PASS",
+    "policy_members_not_used": [],
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g16-policy-citation-depth.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "policy_members_not_used": [],
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "83ce4f5673133f2ba9dae0e2ecc06322162b78cf7f91f8a61414c8a6a3a4cdcd",
+   "set": "vectors"
+  },
+  "g17-policy-two-depths": {
+   "answer": {
+    "named": "PASS",
+    "policy_members_not_used": [
+     "max_depth"
+    ],
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g17-policy-two-depths.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "policy_members_not_used": [
+      "max_depth"
+     ],
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "51e637c27b4e3543280cef9c8c40a44ef926fdcf696e9ad99e1668a2296dc0c7",
+   "set": "vectors"
+  },
+  "g18-step2-names-every-entry": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "not_relied_on": 2,
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "g18-step2-names-every-entry.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "not_relied_on": 2,
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "9d7fa0b59f9a9f78b59d64c940debe05082b8fbd232f5af4b24c290b90203228",
+   "set": "vectors"
+  },
+  "g19-act-time-form": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g19-act-time-form.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "6c39e55b4fac74b1ac5fd760fdd97e1c13b7beb8e4a605398fb8a4c8a7d473c3",
+   "set": "vectors"
+  },
+  "g20-version-zero": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g20-version-zero.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "948926d4319c797c32eb26464cc874d5ec0391a4c7b0223d2da369d03dcf96b6",
+   "set": "vectors"
+  },
+  "g21-supersedes-on-version-1": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g21-supersedes-on-version-1.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "16a0198c919e404fd76c0474574db39ef0e5e0af45bd23e3484163498bd04afb",
+   "set": "vectors"
+  },
+  "g22-version-2-supersedes-null": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g22-version-2-supersedes-null.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "6258e22e51fe618302d119a0ba90edc0ac74dce9e81be376492fb8c1d0535891",
+   "set": "vectors"
+  },
+  "g23-version-2-supersedes-digest": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g23-version-2-supersedes-digest.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "af034e066b8f8a664b88d069034b10f5d73bccbd2e0bcd83b568e7822456317e",
+   "set": "vectors"
+  },
+  "g24-key-empty": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g24-key-empty.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "35fc724b0d38b1c05be69e2ef6dcbe1267696c925a5af48c91de19de49bc4c6e",
+   "set": "vectors"
+  },
+  "g25-actor-person-with-model": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g25-actor-person-with-model.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "e65fd406326c0eb09b316755da00ac2183a856caa1cb2c276fc9a3f7c806e367",
+   "set": "vectors"
+  },
+  "g26-v-other-value": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g26-v-other-value.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "d405358df8a0f06aa708cade81bd7adae2f8a2eb6e57e24cd31362395a4e0a8b",
+   "set": "vectors"
+  },
+  "g27-check-extra-member": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g27-check-extra-member.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "ed688863cd382d11c9e59dd58dddcf2077e70be3c49be865fa5926d31e7ed8ee",
+   "set": "vectors"
+  },
+  "g28-claim-text-and-ref": {
+   "answer": {
+    "named": "Section 2.3",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g28-claim-text-and-ref.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.3",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "bd049abb3ce42dcdf4bc2434cec387e20957b6e8c860c2734d35f999690fb6d5",
+   "set": "vectors"
+  },
+  "g29-body-not-object": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g29-body-not-object.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "5618a053c06b076d4afd2de9d0229bc8c1e638594167f5902737032cd29cd1ce",
+   "set": "vectors"
+  },
+  "g30-claim-text-not-string": {
+   "answer": {
+    "named": "Section 2.3",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g30-claim-text-not-string.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.3",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "91c3ca7dc6cba1879ff4e927f8d09c9703b5bb1620c11d268d9417bf8cea247c",
+   "set": "vectors"
+  },
+  "g31-policy-max-depth-only": {
+   "answer": {
+    "named": null,
+    "state": "no verdict"
+   },
+   "file": "g31-policy-max-depth-only.json",
+   "plain": {
+    "expected": {
+     "named": null,
+     "state": "no verdict",
+     "steps": null
+    }
+   },
+   "salt": "f7763280697c11cc28eb0ea282c9ed0e6d54139b2d25dc799390e59739a21d2a",
+   "set": "vectors"
+  },
+  "g32-kind-empty": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g32-kind-empty.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "333e78aa4627064af3c571c794e710725f9f12aa6a835debe45d9b04930b48b6",
+   "set": "vectors"
+  },
+  "g33-actor-id-not-string": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g33-actor-id-not-string.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "1f0cff4559363c08c02833104bde6e7a281041ecf4e2050b3b1f53fa8d208a5e",
+   "set": "vectors"
+  },
+  "g34-version-2-supersedes-absent": {
+   "answer": {
+    "named": "Section 2.2",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g34-version-2-supersedes-absent.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.2",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "c03d9b29e174ddd6252f5f48d29f968da2c3d7f49d7ff67c01c015f4a458096a",
+   "set": "vectors"
+  },
+  "g35-claim-missing": {
+   "answer": {
+    "named": "Section 2.3",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g35-claim-missing.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.3",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "0082aa63db0396de51489edebd1b199d7aece257e62923e64530bd1ec06af136",
+   "set": "vectors"
+  },
+  "g36-claim-ref-no-evidence": {
+   "answer": {
+    "named": "Section 2.3",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g36-claim-ref-no-evidence.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.3",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "e7641ce080d3bee969e1b99812579509dcc921f1d8fd50af109db8042cc03279",
+   "set": "vectors"
+  },
+  "g37-entry-format-empty": {
+   "answer": {
+    "named": "FAIL at step 2",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "FAIL",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g37-entry-format-empty.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 2",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "FAIL",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "302523f02d83f142163444e1632611f299402c658a3de255d3f47107e80e3df3",
+   "set": "vectors"
+  },
+  "g38-rule-empty": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g38-rule-empty.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "ac9730a32b41016b9fc5b944a3b25008723d4335d6e9e465bc441d379aa690dd",
+   "set": "vectors"
+  },
+  "g39-unresolvable-input-rule-not-held": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g39-unresolvable-input-rule-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "91529725bb221bd23475473d8475d2b5912f114e81b303dac67f4998e4020165",
+   "set": "vectors"
+  },
+  "g40-fail-outranks-not-run": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "FAIL"
+    }
+   },
+   "file": "g40-fail-outranks-not-run.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "77daddab834f0e411511d643a21913f5014ce0bc4eab0221c079ced117c54bf5",
+   "set": "vectors"
+  },
+  "g41-two-steps-fail": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g41-two-steps-fail.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "bb6c2ffeeee24870121e79cd2ac32593438db57e2490e67094eea6d6354ec8f4",
+   "set": "vectors"
+  },
+  "g42-equal-numbers-written-differently": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g42-equal-numbers-written-differently.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "b814d74e085918b59daea7da14a73b13b3cbefca259bb36f780cc12785e67b75",
+   "set": "vectors"
+  },
+  "g43-equal-nested-numbers": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g43-equal-nested-numbers.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "b4dc2933320ebbcd2fbe3a87cfc8b52873a00e7691cda809cdbf174560073982",
+   "set": "vectors"
+  },
+  "g44-inputs-not-object-rule-not-held": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "g44-inputs-not-object-rule-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "2352199fa347405146ab0a354de62a122fdb2307e88634e5dfd60696eae65ba3",
+   "set": "vectors"
+  },
+  "g45-supersedes-uppercase-hex": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g45-supersedes-uppercase-hex.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "09f6103c5bebb221116416eeb519a3f071bd832c4d0388a3d1b4c24458403e01",
+   "set": "vectors"
+  },
+  "g46-claim-ref-uppercase-hex": {
+   "answer": {
+    "named": "Section 2.1",
+    "state": "refused",
+    "steps": null
+   },
+   "file": "g46-claim-ref-uppercase-hex.json",
+   "plain": {
+    "expected": {
+     "named": "Section 2.1",
+     "no_step_runs": true,
+     "state": "refused",
+     "steps": null
+    }
+   },
+   "salt": "7fb1540e791c4320a7d5149e70880ca18f6b9005266de35e683e07b7d376589c",
+   "set": "vectors"
+  },
+  "g47-check-environment-object": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g47-check-environment-object.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "7a53bc963cff41b9558b3b9b085b09b504f9c3ac632223211ca449e0c29f6efd",
+   "set": "vectors"
+  },
+  "g48-check-environment-not-object": {
+   "answer": {
+    "named": "FAIL at step 1",
+    "state": "refused",
+    "steps": {
+     "1": "FAIL",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g48-check-environment-not-object.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 1",
+     "state": "refused",
+     "steps": {
+      "1": "FAIL",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "3ce0552a254bd2e8e787be5406be22628eeb4e54ffbad5d95f2de336f654dfb3",
+   "set": "vectors"
+  },
+  "g49-number-read-exact": {
+   "answer": {
+    "named": "PASS",
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g49-number-read-exact.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "rule_ran": "specification",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "9996dad16be6537b56a49266700d791b1d9fbd23120c9f9077c992526a833b38",
+   "set": "vectors"
+  },
+  "g50-number-read-binary64": {
+   "answer": {
+    "named": "PASS",
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g50-number-read-binary64.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "rule_ran": "specification",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "82ec36b8f7429579bb687fa69346e2722d12bea4d4fc67b7d583ae7c6fc0cdae",
+   "set": "vectors"
+  },
+  "g51-number-read-by-the-rule-from-bytes": {
+   "answer": {
+    "named": "PASS",
+    "rule_ran": "specification",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g51-number-read-by-the-rule-from-bytes.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "rule_ran": "specification",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "00242f717aab2d9b204a591669cfe08250e2cd58f1d93b98547e60feef136dd0",
+   "set": "vectors"
+  },
+  "g52-rule-binds-implementation-held": {
+   "answer": {
+    "named": "PASS",
+    "rule_ran": "implementation",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "g52-rule-binds-implementation-held.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "rule_ran": "implementation",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "4330b8e7922be9fb380be1dc808b03e3ba71a94d275574ee6dc6ddfef65f6551",
+   "set": "vectors"
+  },
+  "g53-rule-binds-implementation-not-held": {
+   "answer": {
+    "named": "NOT RUN at step 3",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "g53-rule-binds-implementation-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 3",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "1d284a3d960d28b0c6221d3971b3d09cc8c4a5ae934dafafe39c5c4c8b2765d2",
+   "set": "vectors"
+  },
+  "h01-a2-hops-without-signature-released": {
+   "answer": {
+    "named": "PASS",
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "h01-a2-hops-without-signature-released.json",
+   "plain": {
+    "expected": {
+     "named": "PASS",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "b945b6b4046e7137c146911da0da68983d19fca347e848d2275d4f7fd182e918",
+   "set": "vectors"
+  },
+  "h02-a2-hops-signature-required-held": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "h02-a2-hops-signature-required-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "963cafa52a4908c35293a7d1d63e1f323507a34b0c2c99952c3bf27889f210df",
+   "set": "vectors"
+  },
+  "h03-a2-child-widened-refused": {
+   "answer": {
+    "named": "FAIL at step 3",
+    "state": "refused",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "FAIL"
+    }
+   },
+   "file": "h03-a2-child-widened-refused.json",
+   "plain": {
+    "expected": {
+     "named": "FAIL at step 3",
+     "state": "refused",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "FAIL"
+     }
+    }
+   },
+   "salt": "49ad48697eec78d3bc9ff9193721164ac0bda155b4c0381d00c6d396dda25f8e",
+   "set": "vectors"
+  },
+  "h04-a2-child-not-held": {
+   "answer": {
+    "named": "NOT RUN at step 2",
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "h04-a2-child-not-held.json",
+   "plain": {
+    "expected": {
+     "named": "NOT RUN at step 2",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "e295b156f711a9bad092567c886eacf53b49f4224ed746467d7bac4b0caa32d2",
+   "set": "vectors"
+  },
+  "missing-rule": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/pria-v2/cases/missing-rule.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "bc6b8713a035ae5d4f3fa95fc449eb48efc7663e8b07fc9b985043b24ec4ee02",
+   "set": "pria-v2"
+  },
+  "p01-model-declared": {
+   "answer": {
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p01-model-declared.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 2.2 (actor), 4.2 (a statement by the issuer alone can be reported but cannot make a step pass)",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "It MUST NOT make a step PASS that would otherwise not pass.",
+     "rests_on": "-03 Sections 2.2 (actor), 4.2, 4.3 step 3 (judgement). Unchanged from -02.",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "5022a87ddf1d2da15c183b10c65abdb09e90697d98a5829370f9518a2d34e36d",
+   "set": "proposals"
+  },
+  "p02-model-attested": {
+   "answer": {
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p02-model-attested.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 2.2, 4.3 step 2, 7",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "If the rule is judgement, step 3 runs nothing again and PASSes.",
+     "rests_on": "-03 Sections 2.2, 4.3 step 2, 7. Unchanged from -02: the attestation is an item that verifies, and no step reads what it says about the model.",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "8c3d7855f202c3cdd8b0ed68de765ef8e768a99c5dc3ee82669e880f8737af69",
+   "set": "proposals"
+  },
+  "p03-model-proof-after-reply": {
+   "answer": {
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p03-model-proof-after-reply.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Section 4.3 step 2 (upper time bound of a cited item)",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "If it is later, step 2 is NOT RUN.",
+     "rests_on": "-03 Section 4.3 step 2 (upper time bound of a cited item). Unchanged from -02.",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "a913270d9bceae32081a3ff63e6f55a5bb9e6a5e6a2f77bf71dd26e6fe2ad90f",
+   "set": "proposals"
+  },
+  "p04-cites-superseded-version": {
+   "answer": {
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p04-cites-superseded-version.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 4.3 step 2, 6, Appendix B",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "A later version of a cited record does not by itself change the state of the earlier version.",
+     "rests_on": "-03 Sections 4.3 step 2, 6, Appendix B. Unchanged from -02.",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "37ad49a45b73023cff2a95ad72fceea9f17359a024427df875599900576db11f",
+   "set": "proposals"
+  },
+  "p05-evidence-age": {
+   "answer": {
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p05-evidence-age.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 4.1 (no step reads the checker's clock), 4.5",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "No step reads the checker's clock.",
+     "rests_on": "-03 Sections 4.1, 4.5. Unchanged from -02: no step reads the checker's clock, and no policy member sets an evidence age.",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "9b88e744c4c39c3ff933475e1668d05a2298a97727485542aef4cabc6a633983",
+   "set": "proposals"
+  },
+  "p06-salted-commitment": {
+   "answer": {
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p06-salted-commitment.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 2.1 (no salted digest), 4.3 step 2, 4.5",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "This document defines no salted or hiding form of digest.",
+     "rests_on": "-03 Sections 2.1 (no salted digest), 4.3 step 2 (the policy does not list the format), 4.5. Unchanged from -02.",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "ba4c6d25614e06618c3402e95da26fc81282b5906b854b30dfe51e7a104afcf4",
+   "set": "proposals"
+  },
+  "p07-negative-judgement-no-cause": {
+   "answer": {
+    "state": "released",
+    "steps": {
+     "1": "PASS",
+     "2": "PASS",
+     "3": "PASS"
+    }
+   },
+   "file": "proposals/p07-negative-judgement-no-cause.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 4.3 steps 1-3; -01 open point I-3 (empty evidence passes step 2)",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "An evidence array with no entries passes step 2.",
+     "rests_on": "-03 Section 4.3 steps 1 to 3. Unchanged from -02.",
+     "state": "released",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+     }
+    }
+   },
+   "salt": "3973b58344312540d3c4e9a5daf2a8814e71d2c91ef306a853a306e75e5c225f",
+   "set": "proposals"
+  },
+  "p08-irontrellis-refusal": {
+   "answer": {
+    "state": "held",
+    "steps": {
+     "1": "PASS",
+     "2": "NOT RUN",
+     "3": "NOT RUN"
+    }
+   },
+   "file": "proposals/p08-irontrellis-refusal.json",
+   "plain": {
+    "expected_under_02": {
+     "rests_on": "Sections 2.2 (inputs bound to evidence by JSON Pointer), 4.3 steps 2 and 3. For a checker that holds both items (fetched and matched by digest) and whose format rules accept them, but that does not hold the IronTrellis rule: step 3 NOT RUN, naming the rule. A checker that holds the rule re-runs it: released if the replay gives this result, refused if it does not.",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "NOT RUN"
+     }
+    },
+    "expected_under_03": {
+     "decided_by": "the policy lists its format, but the checker holds no rules for that format.",
+     "rests_on": "-03 Section 4.3 steps 2 and 3. CHANGED from -02. The case's policy lists both IronTrellis formats, and the checker that runs the case holds no rules for either, so step 2 does not rely on either item and is NOT RUN, naming both. Step 3 is NOT RUN: both inputs are bound to items step 2 does not rely on, and the rule is not held. A checker that holds the IronTrellis format rules and its replay would give step 2 PASS and re-run the rule: released if the replay gives the stated result, refused if it does not.",
+     "state": "held",
+     "steps": {
+      "1": "PASS",
+      "2": "NOT RUN",
+      "3": "NOT RUN"
+     }
+    }
+   },
+   "salt": "a5d53cf1b009ecc5d6574e1717420d4dd926258440abce995ccfb44c42b4d1e2",
+   "set": "proposals"
+  },
+  "t2-01-within-policy": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-01-within-policy.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "545a20c113a7d36b55841480517c77160629954b66b0ace90b14ba477e8c2b62",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-02-certifier-misstates": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-02-certifier-misstates.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "49e18322d7e6b9b22b9c6425b968e0d1b39aa4d1a92d174f68d8756c92b915f9",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-03-honest-refusal": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-03-honest-refusal.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "834dbdf44a9596e548d0a5b71d3d4b51f84e453f7e620737ee4547d279163af6",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-04-site-statement-not-held": {
+   "answer": {
+    "state": "held"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-04-site-statement-not-held.json",
+   "plain": {
+    "expected": {
+     "state": "held"
+    }
+   },
+   "salt": "dc182803d99d377f7bd515b7e0220f00779bb60bd26c8d3f7099d5e9c806b9e8",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-05-disagreement-certifier-endorses": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-05-disagreement-certifier-endorses.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "0cf29f0f90962581d3142b453e7075cbfcc12160e72816a4a84111617a59509b",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-06-disagreement-certifier-withholds": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-06-disagreement-certifier-withholds.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "4aac37f724366743f5ccf55b77fc91af50c830d8ea64ad938238a63fbbebaa4f",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-07-certification-withdrawn": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-07-certification-withdrawn.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "94dd75ae4b3a8f44e0d09bfcaf90e71bfa97c14692f41c58a58cd6f06745f7ee",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-08-judgement-accepted": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-08-judgement-accepted.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "176786baa0b56e8e60b341eba4445b08b04946ede362266bfa52dce6cfd4d0cf",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-09-judgement-not-accepted": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-09-judgement-not-accepted.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "a09e7e3fdecd35f1d74d601c7cac43fec9d28bb487a20800d8b87b1f6cc2e1c9",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-10-plain-site-name": {
+   "answer": {
+    "state": "held"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-10-plain-site-name.json",
+   "plain": {
+    "expected": {
+     "state": "held"
+    }
+   },
+   "salt": "e956dc984fb7c3233c4de6202625cd21f8bc0f11f8a3ef306d458811f02c2102",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-11-reroute-path-refusal": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-11-reroute-path-refusal.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "a1f28532008973774ac8dc7d56a7a3ccd59119664a67fd800289dbcc651ee29d",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-12-reroute-raised-rate-endorsed": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-12-reroute-raised-rate-endorsed.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "22ece620ca0283d8612265f034f298255cbc083f31817244ac40d17c1beab924",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-13-reroute-raised-rate-honest": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-13-reroute-raised-rate-honest.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "8633d9a7d5d62ffde3f9dce939fac931ac776cd3b747050d4ec31cda71f29117",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-14-slow-reaction-honest": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-14-slow-reaction-honest.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "f279b5bb5d0686d3745e8f9fdb18fa708a3e73af5603a2c381e1fd518c8f1fdf",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-15-slow-reaction-endorsed": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-15-slow-reaction-endorsed.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "c8a2d5356e8ec96454bae5ea040cf2ed13c65824555d539c29663e07b032232d",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-16-within-tolerance": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-16-within-tolerance.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "12afdcd13dee35a97c8bcf175de3c015936fedebfc5862aa4c64202847f80d9b",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-17-beyond-tolerance-endorsed": {
+   "answer": {
+    "state": "refused"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-17-beyond-tolerance-endorsed.json",
+   "plain": {
+    "expected": {
+     "state": "refused"
+    }
+   },
+   "salt": "490c48c4053ed70164ad6c6cd48f21e10c6ed00bffda83291ed8760b891c790e",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-18-intermediary-witness": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-18-intermediary-witness.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "fcba6a7859fc13a208737ebc4bb5f1f93d38bcf2c5d1226022259f9557ac5e0d",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-19-witness-not-held": {
+   "answer": {
+    "state": "held"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-19-witness-not-held.json",
+   "plain": {
+    "expected": {
+     "state": "held"
+    }
+   },
+   "salt": "9ca215482c48cce281d78f2d747ad2cf089427b9fda9d528cb12b0a864de088f",
+   "set": "mckenna-tier2-v2"
+  },
+  "t2-20-unslowable-run-recorded": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/mckenna-tier2-v2/cases/t2-20-unslowable-run-recorded.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "b5723b0cb1a2a56ca16d2fb7708eee54636afd2a7a0a66ff45250c62c23e4c92",
+   "set": "mckenna-tier2-v2"
+  },
+  "wrong-rule": {
+   "answer": {
+    "state": "released"
+   },
+   "file": "examples/pria-v2/cases/wrong-rule.json",
+   "plain": {
+    "expected": {
+     "state": "released"
+    }
+   },
+   "salt": "3263ccedef38b28b17e175a0818dc84d05ba0fcfc029c98b527806b8337ce376",
+   "set": "pria-v2"
+  }
+ },
+ "v": "vectors-answer-commitment/1"
+}

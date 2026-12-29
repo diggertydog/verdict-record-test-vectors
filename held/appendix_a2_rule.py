@@ -1,4 +1,4 @@
-"""Held by the checker: the example rule of draft-wright-verdict-record-02 Appendix A.2.
+"""Held by the checker: the example rule of draft-wright-verdict-record-06 Appendix A.2, first stated in -02.
 
 Source: draft-wright-verdict-record-02, Appendix A.2, lines 1075-1087 of the published text
 (https://www.ietf.org/archive/id/draft-wright-verdict-record-02.txt, md5 e02052750dc143f4aaea2d56abcfc5dc).
@@ -30,6 +30,8 @@ class HopContinuityAttenuation:
 
     @staticmethod
     def rerun(v, ctx):
+        # -06 Appendix A.2: "Strings are equal when they have the same sequence of code points." Until 23 Dec 2026 this
+        # line compared the two digests as bytes, so an uppercase digest was equal here and not in the draft.
         ok = v["parent_hash"] == v["parent_digest"] and all(s in v["parent_scopes"] for s in v["child_scopes"])
         return "attenuated_and_linked" if ok else "not_attenuated_or_not_linked"
 

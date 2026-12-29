@@ -1,0 +1,453 @@
+{
+  "base_commit": "bfc9ffef482536815467b2c73e29672f30704878",
+  "observations": {
+    "ws-num-01-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-01-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-01-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-01-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-02-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-02-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-02-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-02-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-03-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-03-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-03-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-03-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-04-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-04-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-04-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-04-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-05-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-05-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-05-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-05-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-06-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-06-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-06-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-06-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-07-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-07-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-07-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-07-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-08-binary64-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-08-binary64-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-08-exact-correct": {
+      "actual": {
+        "named": "PASS",
+        "rule_ran": "specification",
+        "state": "released",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "PASS"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    },
+    "ws-num-08-exact-incorrect": {
+      "actual": {
+        "named": "FAIL at step 3",
+        "rule_ran": "specification",
+        "state": "refused",
+        "steps": {
+          "1": "PASS",
+          "2": "PASS",
+          "3": "FAIL"
+        }
+      },
+      "match": true,
+      "report_problems": []
+    }
+  }
+}

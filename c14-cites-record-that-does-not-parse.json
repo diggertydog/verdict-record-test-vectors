@@ -1,0 +1,36 @@
+{
+  "name": "c14-cites-record-that-does-not-parse",
+  "section": "draft-wright-verdict-record-04 (working copy) Section 4.3",
+  "description": "The cited item is named as a verdict record and is refused by Section 2.1 (not JSON): it does not parse; step 2 FAILs; refused. A cited record refused at a step still parses and leaves step 2 NOT RUN (c10).",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gaXMgYXQgbGVhc3QgdGhlIHZhbHVlIG0uIn0sIm0iOjUsIm4iOjd9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibSIsInZhbHVlIjoibiJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiIwZTg2ZWRmOGQxOGNhNzM5NmFlMzJiN2U0OTYxMTc4ODFlMTI2MTllZGUyNGVhZmQ2NmMyNjE2NTc0OGYwNjlkIn1dLCJrZXkiOiJrLTAwMDQiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
+  "record_sha256": "55cdbb954ce829fe1895404f7affcf9b244cc45b9b799fb2f55870f8c96f02d5",
+  "evidence_items": [
+    {
+      "b64": "Ynl0ZXMgY2l0ZWQgYXMgYSB2ZXJkaWN0IHJlY29yZCB0aGF0IGFyZSBub3Qgb25l",
+      "upper_time_bound": "2026-11-01T11:00:00.000000Z"
+    }
+  ],
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "urn:example:verdict-record:format:never-verifies",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "952ea8db64b290b212052f54ab63609e24450248d6a1c4a54ef07111994466e4"
+  },
+  "decided_by": "does not parse either."
+}

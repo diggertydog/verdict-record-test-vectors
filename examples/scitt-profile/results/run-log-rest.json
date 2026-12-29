@@ -1,0 +1,63 @@
+[
+ {
+  "step": "register unrecognized/v1",
+  "status": 201,
+  "location": "http://127.0.0.1:18431/entries/0b96377b1461032ee47b9612fc071b062ebef406acc54f29e060690239b35efa",
+  "statement_sha256": "65118ef0dacc5ba212cf72ff6b1df6de6d1963699d8aa4573ca3984587a1984d",
+  "record_sha256": "0b96377b1461032ee47b9612fc071b062ebef406acc54f29e060690239b35efa"
+ },
+ {
+  "step": "register late-correction/v1",
+  "status": 201,
+  "location": "http://127.0.0.1:18431/entries/f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb",
+  "statement_sha256": "0a7e1bda48d86b5f4c653b43a0af84eb6a892c267e092a0651880444fd811968",
+  "record_sha256": "f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb"
+ },
+ {
+  "step": "register late-correction/v2",
+  "status": 201,
+  "location": "http://127.0.0.1:18431/entries/aae8f527b50b093b16925f6fd944d027e839bbe0b227df8241247e65079c56ad",
+  "statement_sha256": "abf6cd0f9ad0c5636c372f4d165693ea6559e17d97f7b92b2b48f53a100d7583",
+  "record_sha256": "aae8f527b50b093b16925f6fd944d027e839bbe0b227df8241247e65079c56ad"
+ },
+ {
+  "step": "resolve current/v1",
+  "status": 200,
+  "file": "receipt-fresh-current-v1.cose",
+  "bytes": 200,
+  "tree_size": 4,
+  "leaf_index": 0,
+  "path_len": 2,
+  "entry": "dac28ad73a9e0efde5b394ac1d007a055a15b4fa1557eee197fe703b936dc070"
+ },
+ {
+  "step": "resolve unrecognized/v1",
+  "status": 200,
+  "file": "receipt-fresh-unrecognized-v1.cose",
+  "bytes": 200,
+  "tree_size": 4,
+  "leaf_index": 1,
+  "path_len": 2,
+  "entry": "0b96377b1461032ee47b9612fc071b062ebef406acc54f29e060690239b35efa"
+ },
+ {
+  "step": "resolve late-correction/v1",
+  "status": 200,
+  "file": "receipt-fresh-late-correction-v1.cose",
+  "bytes": 200,
+  "tree_size": 4,
+  "leaf_index": 2,
+  "path_len": 2,
+  "entry": "f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb"
+ },
+ {
+  "step": "resolve late-correction/v2",
+  "status": 200,
+  "file": "receipt-fresh-late-correction-v2.cose",
+  "bytes": 200,
+  "tree_size": 4,
+  "leaf_index": 3,
+  "path_len": 2,
+  "entry": "aae8f527b50b093b16925f6fd944d027e839bbe0b227df8241247e65079c56ad"
+ }
+]

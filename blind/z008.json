@@ -1,0 +1,38 @@
+{
+  "name": "z008",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMTBUMTU6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoici1lM2MwIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6Im0gaXMgYXQgbGVhc3QgdCAoYWU2MCkuIn0sIm0iOjQ4NzAzLCJ0Ijo4MTkxNDd9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidCIsInZhbHVlIjoibSJ9LCJub3RlIjoiZjNiZCIsInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTpub3QtaGVsZC1lYmEwMTYifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkMGY4MGEyMjc2YzVkYWI3YWZhN2M0ZTQzYWVjOTZhZTQwZDJjMmQ3ODM0Y2I2MTgxZmZhNTZhYjY1Y2YxYmIxIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZTM2Y2Y1Mjk1ODU5YzhkNTA2MWY5YTdhYjE0NDRkZWIxYTgyMGU4OTQ0NDM3NzVjYjE1YzQ4Mzc0ZGFmNTg4OCJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0OnVubGlzdGVkLTgwNGVlYiIsInNoYTI1NiI6IjQ1OWMxYmQzZTY5YWFkZDk3YzQ1Y2VkMjk5NzQwNmFmYWY3MTE1OWU1YmUwODQ2OTM0ZDhlMjU1MjA1ZDRkMTYifV0sImtleSI6ImstYTliNmNmIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3ZjIzMTgzLmV4YW1wbGUifQ==",
+  "record_sha256": "3958e3b1bee378fa3bff7a6c21d036165ef5a49df203e781549762e671884d28",
+  "evidence_items": [
+    {
+      "b64": "aXRlbSBiNjRmMzE4MmFmMWQ6IGFuIG9wYXF1ZSBpdGVt"
+    },
+    {
+      "b64": "aXRlbSBiZDgxMmVkNzI5Y2E6IHVubGlzdGVk"
+    },
+    {
+      "b64": "aXRlbSAwMmE2Nzk2MjM5OWE6IGFuIG9wYXF1ZSBpdGVt"
+    }
+  ],
+  "upper_time_bound": "2026-12-07T12:00:00.000000Z",
+  "policy": {
+    "judgement_kinds": [
+      "model-decision"
+    ],
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "urn:example:verdict-record:format:never-verifies",
+      "verdict-record/2"
+    ],
+    "citation_depth": 2
+  },
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "7d1622bb0002b75b0e960c7e1c1b00e44e4c1150bd77024a2fe8abf6d66217be"
+  }
+}

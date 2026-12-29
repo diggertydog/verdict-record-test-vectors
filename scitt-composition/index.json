@@ -1,0 +1,44 @@
+{
+ "rule": "urn:sencor:verdict-record:rule:figure-reliance:1",
+ "subjects": {
+  "current": [
+   {
+    "entry_id": "5a8d5bde5d316b58fa9122eac4e381e004a1b627572e9de07927aff038388e40",
+    "list_sequence": 4,
+    "record_sha256": "dac28ad73a9e0efde5b394ac1d007a055a15b4fa1557eee197fe703b936dc070",
+    "registration_status": 201,
+    "version": 1,
+    "written_at": "2026-11-26T14:58:31.019750Z"
+   }
+  ],
+  "late-correction": [
+   {
+    "entry_id": "a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e",
+    "list_sequence": 3,
+    "record_sha256": "f700c10726b7dd48f4b3817e7d7963650185396192750be798c14226dcc5dfeb",
+    "registration_status": 201,
+    "version": 1,
+    "written_at": "2026-11-26T14:58:32.826508Z"
+   },
+   {
+    "entry_id": "090792fcfccc79c63da6844d5fe30c69674f4e474f20e66dfd4a19f9c184803d",
+    "list_sequence": 4,
+    "record_sha256": "aae8f527b50b093b16925f6fd944d027e839bbe0b227df8241247e65079c56ad",
+    "registration_status": 201,
+    "version": 2,
+    "written_at": "2026-11-26T15:00:28.231598Z"
+   }
+  ],
+  "unrecognized": [
+   {
+    "entry_id": "1646be1023320614c9d794dc52074e3a3b5c84d72e2bc6916c5094b5fe04e397",
+    "list_sequence": 4,
+    "record_sha256": "0b96377b1461032ee47b9612fc071b062ebef406acc54f29e060690239b35efa",
+    "registration_status": 201,
+    "version": 1,
+    "written_at": "2026-11-26T14:58:32.055117Z"
+   }
+  ]
+ },
+ "writer": "sencor.ai"
+}

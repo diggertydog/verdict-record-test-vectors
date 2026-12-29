@@ -1,0 +1,26 @@
+{
+  "decided_by": "A rule specification MUST state how the rule reads a number in an input.",
+  "description": "n=9007199254740992, m=9007199254740993; binary64; declared result fail",
+  "evidence_items": [
+    {
+      "b64": "eyJtIjo5MDA3MTk5MjU0NzQwOTkzLCJuIjo5MDA3MTk5MjU0NzQwOTkyfQ=="
+    }
+  ],
+  "name": "ws-num-02-binary64-incorrect",
+  "policy": {
+    "citation_depth": 2,
+    "formats": [
+      "urn:example:verdict-record:format:opaque",
+      "urn:example:verdict-record:format:never-verifies",
+      "verdict-record/1"
+    ],
+    "judgement_kinds": [
+      "model-decision"
+    ]
+  },
+  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIG4gb2YgdGhlIGNpdGVkIGl0ZW0gaXMgYXQgbGVhc3QgaXRzIHZhbHVlIG0uIn19LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiL20ifSwidmFsdWUiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvbiJ9fSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0LWJpbmFyeTY0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjUzNDBmNDU4MmFkMjM1M2Q4OWIxNjVmMjEzNmQ2MWE1MmRiMTExZjI5NDFhMTk0NjVkYTI4NGE2NDhiZTM2ZSJ9XSwia2V5Ijoiay0wMDA1Iiwia2luZCI6ImNoZWNrLXJ1biIsInYiOiJ2ZXJkaWN0LXJlY29yZC8xIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "cfe67a320c82867be5a5a674e8e553cd5678131348d28569407cd41850fa7619",
+  "section": "draft-wright-verdict-record-05 Section 4.3",
+  "upper_time_bound": "2026-11-01T12:00:00.000000Z"
+}

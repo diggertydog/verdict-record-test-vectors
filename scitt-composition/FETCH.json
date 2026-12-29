@@ -1,0 +1,17 @@
+{
+ "items": {
+  "2acaf7a071b9fcd868dbb2d268586196b9fc58b11bf7fa689a808711fa2ead7e": {
+   "bytes": 139688,
+   "urls": [
+    "https://raw.githubusercontent.com/financeratecalc/financeratecalc.github.io/02defa33ea9b8a9f6ba9078e7741459cd5c3304c/transparency/statement-digests.json"
+   ]
+  },
+  "62c1670ff2ee6a2a4e0fb7a7a2bcdcbdae9c7c3d5de81855cd4404f06673507e": {
+   "bytes": 139833,
+   "urls": [
+    "https://raw.githubusercontent.com/financeratecalc/financeratecalc.github.io/1a53f261db692c37d6a652336960ad879a208e72/transparency/statement-digests.json"
+   ]
+  }
+ },
+ "what": "Evidence items the records cite but this repository does not hold, each by SHA-256 with URLs of its exact bytes. Run python3 scitt-composition/check.py --fetch once to download and digest-check them."
+}

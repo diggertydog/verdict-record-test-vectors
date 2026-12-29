@@ -1,0 +1,38 @@
+{
+ "name": "t2-08-judgement-accepted",
+ "material": "built (no real conduct data exists)",
+ "new_in": "v0",
+ "description": "Was the capacity estimate reasonable? A judgement, under a policy that accepts judgements.",
+ "decided_by": "Judgements, such as whether a capacity estimate was reasonable, cannot be re-run, and the record shows what they rested on.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMjZUMTI6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2VydGlmaWVyLWEtYXBwcmFpc2VyIiwibW9kZWwiOiJleGFtcGxlLW1vZGVsIiwibW9kZWxfdmVyc2lvbiI6IjEiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSBjb2xsZWN0b3IncyBjYXBhY2l0eSBlc3RpbWF0ZSBmb3Igc2l0ZSBrc3I6MDZkMTg4M2M4ZTkxYjZkYzA4MTc2NjA0NDliMDI0ZWZhMWFjYjdmOCBvdmVyIDIwMjYtMTEtMjVUMDA6MDBaLzIwMjYtMTEtMjZUMDA6MDBaIGhhZCBhIHJlYXNvbmFibGUgYmFzaXMifX0sImNoZWNrIjp7ImlucHV0cyI6e30sInJlc3VsdCI6ImNhcGFjaXR5X2VzdGltYXRlX3JlYXNvbmFibGUiLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTptY2tlbm5hOmNvbmR1Y3Qtc3RhdGVtZW50OnYyIiwic2hhMjU2IjoiNzhkOWNhYzlmYzQ3Y2QzZDNlYjE5MzE5MjA3Nzk1YWQxNTkxM2Q1ODhiZjA5Y2IyY2I5YzAyM2U1ODQ4NTE0NSJ9XSwia2V5IjoiODMwZGMwZGEwZDQ1MGE3ZmU3ZjExY2FhOTQ5MDg5YjciLCJraW5kIjoibW9kZWwtZGVjaXNpb24iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiY2VydGlmaWVyLWEuZXhhbXBsZSJ9",
+ "evidence_items": [
+  {
+   "b64": "eyJjZWlsaW5nX3JwbSI6NTAsImludGVydmFsIjoiMjAyNi0xMS0yNVQwMDowMFovMjAyNi0xMS0yNlQwMDowMFoiLCJtYXhfY29uY3VycmVuY3kiOjQsIm92ZXJsb2FkX2V2ZW50cyI6W3siYmFja2VkX29mZiI6dHJ1ZSwicmVhY3Rpb25fcyI6Miwic2NvcGUiOiJzaXRlIiwic2lnbmFsIjoiNDI5In1dLCJwZWFrX3JwbSI6NDAsInJvYm90c19kaWdlc3QiOiI1NzkwZWY4ZTg4YTBmNDg4YzkyZjRiYzU0M2JhZGVhYTI3YmNmMTc5MTFlZGE0ODA3ZmJjNTE4Y2EyZDYxNzU5Iiwicm9ib3RzX2ZvbGxvd2VkIjp0cnVlLCJzYWx0IjoiNWVlMDVhMWNhMzE3MWFjMzJlZGU0MzIyZmVlZTAwYzkiLCJzaXRlX3JlZiI6ImtzcjowNmQxODgzYzhlOTFiNmRjMDgxNzY2MDQ0OWIwMjRlZmExYWNiN2Y4IiwidW5zbG93YWJsZV9yZXF1ZXN0cyI6MH0="
+  }
+ ],
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:mckenna:certifier-policy:v2",
+   "urn:example:mckenna:conduct-statement:v2",
+   "urn:example:mckenna:site-corroboration:v2",
+   "urn:example:mckenna:intermediary-witness:v2"
+  ],
+  "citation_depth": 1,
+  "inputs_from_evidence_only": true
+ },
+ "upper_time_bound": "2026-11-26T22:00:00.000000Z",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state"
+  ],
+  "sha256": "a2af325e3fb52b3b18adaa34e67dc105f8845c86e0ee2727fb5624789adf0785"
+ },
+ "hold": [
+  "../examples/mckenna-tier2-v2/held/mckenna_v2_formats.py",
+  "../examples/mckenna-tier2-v2/held/mckenna_v2_rule.py"
+ ]
+}

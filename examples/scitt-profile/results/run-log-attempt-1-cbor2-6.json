@@ -1,0 +1,75 @@
+[
+ {
+  "step": "inputs",
+  "record": {
+   "file": "record.json",
+   "bytes": 3150,
+   "sha256": "dac28ad73a9e0efde5b394ac1d007a055a15b4fa1557eee197fe703b936dc070"
+  },
+  "statement_A_published": {
+   "file": "statement-A.cose",
+   "bytes": 3422,
+   "sha256": "5a8d5bde5d316b58fa9122eac4e381e004a1b627572e9de07927aff038388e40"
+  },
+  "statement_B_with_kid": {
+   "file": "statement-B.cose",
+   "bytes": 3457,
+   "sha256": "d8ffa669370ce75e39a2d3f081504021c8d277f3de4271456d34993c3c4e6d40"
+  },
+  "kid_hex": "ef51fc5d132eb74ab271c485822a8060629e17bfa6f6534e861af1e0e53c5fd1",
+  "writer_pub_x": "6453880d43740a3d033677f99e6259ecf72a354ec7e8c8fdada75309fcb205ff",
+  "repo_commit": "ba9ea217610b3960fc5c7d1dfe692e581aeb43e2"
+ },
+ {
+  "step": "register B",
+  "status": 400,
+  "location": null,
+  "content_type": "application/concise-problem-details+cbor",
+  "ms": 35,
+  "body": {
+   "file": "register-B.body",
+   "bytes": 94,
+   "sha256": "03ec612b95941589e26e126021dbefa2f828d01704e137d25a253603acfb8983"
+  },
+  "problem": {
+   "-1": "Registration Failed",
+   "-2": "Failed to register statement: Bytes cannot be decoded as COSE message"
+  }
+ },
+ {
+  "step": "register A",
+  "status": 400,
+  "location": null,
+  "content_type": "application/concise-problem-details+cbor",
+  "ms": 4,
+  "body": {
+   "file": "register-A.body",
+   "bytes": 94,
+   "sha256": "03ec612b95941589e26e126021dbefa2f828d01704e137d25a253603acfb8983"
+  },
+  "problem": {
+   "-1": "Registration Failed",
+   "-2": "Failed to register statement: Bytes cannot be decoded as COSE message"
+  }
+ },
+ {
+  "step": "GET /.well-known/scitt-keys",
+  "status": 404,
+  "content_type": "application/json",
+  "body": {
+   "file": "get_.well-known_scitt-keys.body",
+   "bytes": 22,
+   "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d"
+  }
+ },
+ {
+  "step": "GET /.well-known/transparency-configuration",
+  "status": 200,
+  "content_type": "application/cbor",
+  "body": {
+   "file": "get_.well-known_transparency-configuration.body",
+   "bytes": 183,
+   "sha256": "65fc6def43776c8dcbc5aac030e06e74a4038126549bffe2896df530f8bdf014"
+  }
+ }
+]

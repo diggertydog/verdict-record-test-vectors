@@ -1,0 +1,331 @@
+{
+  "answers": {
+    "ws-num-01-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-01-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-01-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-01-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-02-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-02-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-02-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-02-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-03-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-03-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-03-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-03-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-04-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-04-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-04-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-04-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-05-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-05-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-05-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-05-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-06-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-06-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-06-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-06-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-07-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-07-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-07-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-07-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-08-binary64-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-08-binary64-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    },
+    "ws-num-08-exact-correct": {
+      "named": "PASS",
+      "rule_ran": "specification",
+      "state": "released",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS"
+      }
+    },
+    "ws-num-08-exact-incorrect": {
+      "named": "FAIL at step 3",
+      "rule_ran": "specification",
+      "state": "refused",
+      "steps": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "FAIL"
+      }
+    }
+  },
+  "base_commit": "bfc9ffef482536815467b2c73e29672f30704878",
+  "fields": [
+    "state",
+    "named",
+    "steps",
+    "rule_ran"
+  ]
+}

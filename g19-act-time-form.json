@@ -6,8 +6,8 @@
     "D08"
   ],
   "description": "act_time without six fraction digits: bytes that break Section 2.1 are refused before any step.",
-  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDBaIiwiYWN0b3IiOnsiaWQiOiJydW5uZXItMSIsIm1vZGVsIjoibm9uZSIsIm1vZGVsX3ZlcnNpb24iOiIwIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgbWVhc3VyZWQgdmFsdWUgaXMgYXQgbGVhc3QgdGhlIHRocmVzaG9sZC4ifSwibWVhc3VyZWQiOjcsInRocmVzaG9sZCI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJ0aHJlc2hvbGQiLCJ2YWx1ZSI6Im1lYXN1cmVkIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImYzY2UzN2JiNmEyM2QyMTI0MmRmYjNlNmMzMDNkOGE3MTdhOTFjMGFhY2EwZDFlYzViZTRiNmU1NmIwNjRhNTEifV0sImtleSI6ImstMDAwMiIsImtpbmQiOiJjaGVjay1ydW4iLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci5leGFtcGxlIn0=",
-  "record_sha256": "f2f393d2f3b1ef60bcd15dcae7cbc0c12b0d595ac08d72675f226dbf37a78881",
+  "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDBaIiwiYWN0b3IiOnsiaWQiOiJydW5uZXItMSIsIm1vZGVsIjoibm9uZSIsIm1vZGVsX3ZlcnNpb24iOiIwIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgbWVhc3VyZWQgdmFsdWUgaXMgYXQgbGVhc3QgdGhlIHRocmVzaG9sZC4ifSwibWVhc3VyZWQiOjcsInRocmVzaG9sZCI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJ0aHJlc2hvbGQiLCJ2YWx1ZSI6Im1lYXN1cmVkIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImYzY2UzN2JiNmEyM2QyMTI0MmRmYjNlNmMzMDNkOGE3MTdhOTFjMGFhY2EwZDFlYzViZTRiNmU1NmIwNjRhNTEifV0sImtleSI6ImstMDAwMiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+  "record_sha256": "619ff0923eb615c2bc74355ac8ab5ff9827291a881c053ff6a266e7431c966dc",
   "evidence_items": [
     {
       "b64": "eyJtIjo1LCJuIjo3LCJzIjoic2V2ZW4ifQ=="
@@ -21,16 +21,19 @@
     "formats": [
       "urn:example:verdict-record:format:opaque",
       "urn:example:verdict-record:format:never-verifies",
-      "verdict-record/1"
+      "verdict-record/2"
     ],
     "citation_depth": 2
   },
-  "policy_sha256": "6afea749c95add33e085c577d6e92876d03d817701b2c740926dad72b9e060f8",
-  "expected": {
-    "state": "refused",
-    "steps": null,
-    "no_step_runs": true,
-    "named": "Section 2.1"
+  "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+  "answer_commitment": {
+    "method": "vectors-answer-commitment/1",
+    "fields": [
+      "state",
+      "named",
+      "steps"
+    ],
+    "sha256": "21517909ceed666f9d2e2ce83f41478d88fb7c75abd729bd5fffb1bc3593cef7"
   },
   "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
 }

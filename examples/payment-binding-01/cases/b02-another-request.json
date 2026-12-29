@@ -1,0 +1,37 @@
+{
+ "name": "b02-another-request",
+ "section": "draft-wright-payment-verdict-intent-01 Sections 3.7 and 3.8",
+ "description": "The id and the realm are those of the challenge. The digest is that of a request with another amount: item 5 does not hold.",
+ "challenge": {
+  "id": "ch-0001",
+  "realm": "shop.example",
+  "request": "eyJhbW91bnQiOiIxMDAwIiwiY3VycmVuY3kiOiJFVVIiLCJkZWFkbGluZSI6IjIwMjYtMTEtMDJUMDA6MDA6MDAuMDAwMDAwWiIsInJlY2lwaWVudCI6InBheWVlLmV4YW1wbGUifQ"
+ },
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoicnVubmVyLTEiLCJtb2RlbCI6Im5vbmUiLCJtb2RlbF92ZXJzaW9uIjoiMCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIG1lYXN1cmVkIHZhbHVlIGlzIGF0IGxlYXN0IHRoZSB0aHJlc2hvbGQuIn0sIm1lYXN1cmVkIjo3LCJwYXltZW50X2NoYWxsZW5nZSI6eyJpZCI6ImNoLTAwMDEiLCJyZWFsbSI6InNob3AuZXhhbXBsZSIsInJlcXVlc3Rfc2hhMjU2IjoiMWZlZDcyOTU3MjRhZTZjYzg5NDQxMDA5N2Q0YmRlZTllMDI0OWQ0ZDJkZmRiZThhNjcyNDVjMDc1ZTMxZmJlYyJ9LCJ0aHJlc2hvbGQiOjV9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoidGhyZXNob2xkIiwidmFsdWUiOiJtZWFzdXJlZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJlM2JmM2EzZmNkNWI5NWU3OGNmMTMwM2Y5ZWUzMDFkOTcwMzIyNzFkZDIxOGYwMzhlMWEyYzgyNjViZDFkNTZkIn1dLCJrZXkiOiI4YTRmYWM1ZGEzMjg1OGYxMDliY2FhNDZkZDY1ZGViZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLmV4YW1wbGUifQ==",
+ "record_sha256": "65c9711b66ee4489e5bc3bb61dd0e82ff7fdeb6dba6c0972a908a482cb22fa62",
+ "evidence_items": [
+  {
+   "b64": "ZXZpZGVuY2UgaXRlbSBvbmU6IGFuIG9wYXF1ZSB0ZXN0IGl0ZW0="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "item_5_holds"
+  ],
+  "sha256": "40bba0612464c4831624afa7208eabefbe0756d108385448dd667bedd3f46147"
+ },
+ "decided_by": "A record with another digest is not a record for this challenge, so the method never settles on it (item 5 of Section 3.8)."
+}

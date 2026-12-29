@@ -1,11 +1,15 @@
 """Generates the proposal cases: open questions for IETF 127, each written as a case a checker can run.
 
-Each case states two things, by hand, and neither is computed by a checker:
-- expected_under_02: what draft-wright-verdict-record-02 gives today, with the section it rests on;
+Each case states three things, by hand, and none is computed by a checker:
+- expected_under_03: what draft-wright-verdict-record-03 gives, with the sections it rests on and, in decided_by,
+  one sentence of the -03 text that decides it (run.py --draft checks that the sentence is in the text);
+- expected_under_02: what draft-wright-verdict-record-02 gave, kept as written when the case was made (6 Nov 2026),
+  so that a reader can see what changed. run.py does not compare with it;
 - proposed: what the proposal named in the case would change, in prose. These are proposals, not draft text.
 
 Run from the repository root:  python3 proposals/gen.py
 """
+import os as _g_os, sys as _g_sys; _g_sys.path.insert(0, _g_os.path.normpath(_g_os.path.join(_g_os.path.dirname(_g_os.path.abspath(__file__)), ".."))); import tools.v1_guard  # noqa: E402,F401  refuses a write over a case carried to -06
 import base64, hashlib, json, os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +58,38 @@ def decision(**over):
     base.update(over)
     return rec(**base)
 
+
+# What -03 gives for each case (added 26 Nov 2026, verdicts-over-vectors). Each was written from the -03 text and only
+# then compared with the reference checker. p08 is the one case whose answer -03 changes: -03 Section 4.3 settles
+# open point O-4 (a format the policy lists but the checker holds no rules for is not relied on).
+_R3 = {"1": "PASS", "2": "PASS", "3": "PASS"}
+UNDER_03 = {
+    "p01-model-declared": {"state": "released", "steps": _R3,
+        "rests_on": "-03 Sections 2.2 (actor), 4.2, 4.3 step 3 (judgement). Unchanged from -02.",
+        "decided_by": "It MUST NOT make a step PASS that would otherwise not pass."},
+    "p02-model-attested": {"state": "released", "steps": _R3,
+        "rests_on": "-03 Sections 2.2, 4.3 step 2, 7. Unchanged from -02: the attestation is an item that verifies, and no step reads what it says about the model.",
+        "decided_by": "If the rule is judgement, step 3 runs nothing again and PASSes."},
+    "p03-model-proof-after-reply": {"state": "held", "steps": {"1": "PASS", "2": "NOT RUN", "3": "PASS"},
+        "rests_on": "-03 Section 4.3 step 2 (upper time bound of a cited item). Unchanged from -02.",
+        "decided_by": "If it is later, step 2 is NOT RUN."},
+    "p04-cites-superseded-version": {"state": "released", "steps": _R3,
+        "rests_on": "-03 Sections 4.3 step 2, 6, Appendix B. Unchanged from -02.",
+        "decided_by": "A later version of a cited record does not by itself change the state of the earlier version."},
+    "p05-evidence-age": {"state": "released", "steps": _R3,
+        "rests_on": "-03 Sections 4.1, 4.5. Unchanged from -02: no step reads the checker's clock, and no policy member sets an evidence age.",
+        "decided_by": "No step reads the checker's clock."},
+    "p06-salted-commitment": {"state": "held", "steps": {"1": "PASS", "2": "NOT RUN", "3": "PASS"},
+        "rests_on": "-03 Sections 2.1 (no salted digest), 4.3 step 2 (the policy does not list the format), 4.5. Unchanged from -02.",
+        "decided_by": "This document defines no salted or hiding form of digest."},
+    "p07-negative-judgement-no-cause": {"state": "released", "steps": _R3,
+        "rests_on": "-03 Section 4.3 steps 1 to 3. Unchanged from -02.",
+        "decided_by": "An evidence array with no entries passes step 2."},
+    "p08-irontrellis-refusal": {"state": "held", "steps": {"1": "PASS", "2": "NOT RUN", "3": "NOT RUN"},
+        "rests_on": "-03 Section 4.3 steps 2 and 3. CHANGED from -02. The case's policy lists both IronTrellis formats, and the checker that runs the case holds no rules for either, so step 2 does not rely on either item and is NOT RUN, naming both. Step 3 is NOT RUN: both inputs are bound to items step 2 does not rely on, and the rule is not held. A checker that holds the IronTrellis format rules and its replay would give step 2 PASS and re-run the rule: released if the replay gives the stated result, refused if it does not.",
+        "decided_by": "the policy lists its format, but the checker holds no rules for that format."},
+}
+
 cases = []
 def P(name, proposal, question, desc, record_bytes, expected_state, expected_steps, proposed,
       items=(ITEM1,), item_bounds=None, policy=POLICY, ub=UB, rests_on=""):
@@ -66,6 +102,7 @@ def P(name, proposal, question, desc, record_bytes, expected_state, expected_ste
         "name": name, "proposal": proposal, "open_question": question, "description": desc,
         "record_b64": B(record_bytes), "record_sha256": H(record_bytes),
         "evidence_items": its, "upper_time_bound": ub, "policy": policy, "policy_sha256": H(C(policy)),
+        "expected_under_03": UNDER_03[name],
         "expected_under_02": {"state": expected_state, "steps": expected_steps, "rests_on": rests_on},
         "proposed": proposed,
         "status": "PROPOSAL: not draft text. For discussion at IETF 127."})
@@ -184,6 +221,7 @@ cases.append({
     "evidence_fetch": [{"url": IT_RAW + "vectors.json", "sha256": SUITE_SHA, "bytes": 1388651},
                        {"url": IT_RAW + "histories/budget-v2.json", "sha256": HIST_SHA, "bytes": 39414}],
     "upper_time_bound": UB, "policy": IT_POLICY, "policy_sha256": H(C(IT_POLICY)),
+    "expected_under_03": UNDER_03["p08-irontrellis-refusal"],
     "expected_under_02": {
         "state": "held", "steps": {"1": "PASS", "2": "PASS", "3": "NOT RUN"},
         "rests_on": "Sections 2.2 (inputs bound to evidence by JSON Pointer), 4.3 steps 2 and 3. For a checker that holds both items (fetched and matched by digest) and whose format rules accept them, but that does not hold the IronTrellis rule: step 3 NOT RUN, naming the rule. A checker that holds the rule re-runs it: released if the replay gives this result, refused if it does not."},
