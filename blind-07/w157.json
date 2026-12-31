@@ -1,0 +1,40 @@
+{
+ "name": "w157",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MTM6MzYuNDg2MTY3WiIsImFjdG9yIjp7ImlkIjoiYS04ZTY4IiwibW9kZWwiOiJub25lLWU0NiIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBmYzgyYjI3YiJ9LCJuMSI6MTcsIm4yIjo4NSwiczEiOiJkN2RlNWQzOCJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6eyJldmlkZW5jZSI6MH19LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6c3RvcHMtYXQtaXRzLWxpbWl0OnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjg3ZTc1MjY0ZWFkMjFkYTkwOTMzNGNiNTM1YTQ0ZjYwMTMwODYyMjAyYWUxMmVmNzI5YzhmNGNhNzY5NTc4MyJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Ompzb24tb2JqZWN0OnYxIiwic2hhMjU2IjoiNjI0N2Q2MjRhNWVjZjlmOWJkYzdmNTMwMGZjY2E0N2ZiNmNlNzZkZDE3OTY0MWEyOTJmYTU2YmY0MDE3YjMwMSJ9XSwia2V5IjoiZjMwMDkzMDVkNTNkYTcyYjU1MTU5Y2Y1YmVhNzcyMDkiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJmLWZjOGIiLCJyZWFzb24iOiJyLWI1ODQifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTI4ZDYuZXhhbXBsZSJ9",
+ "record_sha256": "e48637f48cb291f92ea6b5fee0d7465e32dbbd4f576c4463628c02169389cf2e",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo3OCwibiI6ODQsInQiOiJkZjdjYWU0OCJ9"
+  },
+  {
+   "b64": "eyJvayI6IHRydWUsICJuIjogNTUsICJtIjogNDUsICJzIjogIjNiYTE2Mjg4In0="
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "362f8e2c31a2030c09b6f5846dd916a2118916b87eb6dd79c46ef876dd41ef7f"
+ }
+}

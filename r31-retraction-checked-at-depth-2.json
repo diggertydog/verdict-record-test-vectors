@@ -1,7 +1,7 @@
 {
   "name": "r31-retraction-checked-at-depth-2",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "C cites B, which cites A1. A1 is reached at depth 2, so A2 is checked as if at depth 2. A2 cites E1, at depth 3, beyond citation_depth 2. A2 is held. The checker does not rely on it, B is released: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "C cites B, which cites A1. A1 is reached at depth 2, so A2 is checked as if at depth 2. A2 cites E1, at depth 3, beyond citation_depth 2, and the report gives its state as held. The checker relies on it all the same, so B is held: step 2 is NOT RUN.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQyMzRmZjJiZDYwYWY5MWY4OWJmMzUzOTViZGZjZTMxNGI2NDk0YzllNzU3YTc5YTFiYWU1YjIzZmQzZTNiMzMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "d22af4ecc7d0151e4f19f61f9c472496334b24f7b0777568b7d182e880cb6528",
   "evidence_items": [
@@ -71,7 +71,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "3df55bcc2c7d2017f6d980f0561bc05e2ac00d4874b4c20f124705cf52533490"
+    "sha256": "23f00979525b0acb326068337f9ad261163e492db93a5d89cb41b700223225c1"
   },
   "hold": [
     "test_writer_key.py"
@@ -110,5 +110,6 @@
       ]
     }
   },
-  "decided_by": "The checker checks a retraction of a record that it reaches at citation depth d as if the retraction were at depth d."
+  "decided_by": "That depth decides only the state that the report gives.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

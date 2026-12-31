@@ -1,7 +1,7 @@
 {
   "name": "r11-walk-stops-at-other-writer",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "A version 2 by other.example with the same kind and key supersedes A1 and retracts. The walk takes no step, because the writers differ: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "A version 2 by other.example with the same kind and key supersedes A1 and retracts. The writers differ, so it retracts nothing of A1, and the report does not list it: released.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "991b5fb43d60e9254cbf1e4dbb9f1bc26523fcd9436e1c89138a735bf3d91262"
+    "sha256": "eccbf8becc6b140703849339250c82789c3cacb3eba9b3e574c6064373750bd1"
   },
   "hold": [
     "test_writer_key.py"

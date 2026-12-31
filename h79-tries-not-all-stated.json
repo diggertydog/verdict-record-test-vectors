@@ -1,0 +1,38 @@
+{
+ "name": "h79-tries-not-all-stated",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "Five tries, and one of them passed. The record states only the try that passed: step 3 FAILs.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7InRyaWVzIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiL3RyaWVzIn19LCJyZXN1bHQiOnsiZmFpbHVyZXMiOjAsInRyaWVzIjoxfSwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6dHJpZXMtYW5kLWZhaWx1cmVzOnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiOGVkODk2N2Q5NzI3ZDRhNWMwNmVhODI3ZTUwYWFhZTFhMzU0OWZiNTkxZTdiMDllM2EwNzgyMGEzZTk3NGI1NCJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "b7bd7dc88b3266523cf9be69aa5238e7969c4fa3457a99d48ad86ccc18678e01",
+ "evidence_items": [
+  {
+   "b64": "eyJ0cmllcyI6WyJmYWlsIiwiZmFpbCIsImZhaWwiLCJwYXNzIiwiZmFpbCJdfQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "f84d1ff8b7e03271fb5aa0e0dac769d7c0d1834a5e4a10f025f39f6f0a19864b"
+ },
+ "decided_by": "A result that rests on repeated tries gives the number of tries and the number of failures.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

@@ -1,7 +1,8 @@
-# Test vectors and a reference checker for draft-wright-verdict-record-06
+# Test vectors and a reference checker for draft-wright-verdict-record-07
 
 These vectors test the parsing rules (Sections 2.1-2.3), the check (Section 4) and the retraction rules (Section 7) of
-draft-wright-verdict-record-06. The reference checker, `vrcheck.py`, implements -06.
+draft-wright-verdict-record-07. The reference checker, `vrcheck.py`, implements -07. For a record of an
+earlier revision, a case can ask for the checker of that revision (`revisions/`, Section 4.5).
 
 **Fixed points.** The vectors that -03 rests on are at the tag `draft-wright-verdict-record-03` (commit a867a23). The
 -03 XML as posted is `drafts/draft-wright-verdict-record-03.xml`, and `python3 drafts/fetch_03.py` fetches it again and
@@ -30,20 +31,26 @@ until the checker has published its answers. Sencor then publishes the reveal: e
   that every case has one form. Sencor can publish their reveal at any time; it tells nobody anything new.
   The cases added for -06 are open too, because their generators state the answers: g86-g99, d06-d10, r01-r68, h05-h31,
   and the cases of `examples/agent-authority-01/` and `examples/effective-authority/`.
-  Their reveal is published in three files: `reveals/reveal-open.json`, `reveals/reveal-06-vectors.json` and
-  `reveals/reveal-06-examples.json`. Together they open every open-case commitment and no blind one: 298 of 370,
-  the other 72 being the blind cases. Check that with
-  `python3 tools/answer_seal.py check-reveal reveals/reveal-open.json reveals/reveal-06-*.json`. To compare our checker
-  with the answers, run
+  The reveal of these cases is published in three files: `reveals/reveal-open.json`, `reveals/reveal-06-vectors.json` and
+  `reveals/reveal-06-examples.json`. At commit 901bb14, together they open every open-case commitment and no blind one:
+  298 of 370, the other 72 being the blind cases of `blind/`.
+  The cases that -07 added or changed are open too, because their generators state the answers: h32-h98, j01-j65,
+  48 older cases with a new commitment, and the 139 cases of `examples/agent-authority-02/cases/`. **The reveal of these
+  318 cases is not in this repository yet.** So today the three files open 250 of the 1088 commitments. The others are these
+  318, the 72 of `blind/`, and the 448 new blind cases. Check that with
+  `python3 tools/answer_seal.py check-reveal reveals/reveal-open.json reveals/reveal-06-*.json`. It names each
+  commitment that the files do not open, and it exits 1 while there is one. To compare our checker with the published answers, run
   `python3 run_all.py --reveal reveals/reveal-open.json --reveal reveals/reveal-06-vectors.json`. That compares the
-  225 cases in the root folder. `proposals/run.py` and the checks of `examples/mckenna-tier2-v2/` and
+  177 cases in the root folder whose commitment these files open. It counts the other 179, and for them it checks
+  the report only. `proposals/run.py` and the checks of `examples/mckenna-tier2-v2/` and
   `examples/pria-v2/` take `reveals/reveal-open.json`. The checks of `examples/agent-authority-01/` and
   `examples/effective-authority/` take `reveals/reveal-06-examples.json`. The nine cases of
   `examples/payment-binding-01/` have their own file, `reveals/reveal-payment-binding.json`.
 - **Blind cases**: `blind/`, z001-z072. No blind case has the structure of an open case. Their answers were not
   published in plain before 26 December 2026. On that day Sencor published their reveal, `reveals/reveal-blind.json`,
   because an outside checker had published its answers first. So from that day these cases are open, and they cannot
-  serve a new blind run. With the three files above, it opens 370 of 370 commitments. See `blind/README.md`.
+  serve a new blind run. At commit 901bb14, it and the three files above open 370 of 370 commitments. See `blind/README.md`.
+  The new blind cases are in `blind-07/` (358) and in `examples/agent-authority-02/blind/` (90). Their answers are not public.
 - **Contributed open cases**: `contributions/ws-numeric-boundary-05/`, 32 numeric-boundary cases for Section 4.3 by
   Brandon Davis (WorldShepherd R&D), merged from PR #5 on 2 Dec 2026 with his generator, manifest and licence unchanged.
   They extend g49 and g50 and carry the case numbers g54-g85 in name order (`reference-run.json` lists each name with
@@ -63,7 +70,7 @@ until the checker has published its answers. Sencor then publishes the reveal: e
 
 **A blind run, step by step.**
 
-1. Run your checker on `blind/` and write your answers in the form `tools/answer_seal.py` states.
+1. Run your checker on `blind-07/` and write your answers in the form `tools/answer_seal.py` states.
 2. Publish your answers file, or its SHA-256, with a time that you do not control (for example, a commit to a public
    repository).
 3. Sencor then publishes the reveal of the blind cases.
@@ -120,12 +127,15 @@ Each vector is one JSON file at the top of this repository. Each is one JSON obj
 - `record_sha256`: the SHA-256 of those bytes, in hex.
 - `evidence_items`: the items the checker holds, each `{"b64": ..., "upper_time_bound"?: ...}`. An item's
   `upper_time_bound`, where present, is what the item's own verification gives (Section 4.3 step 2).
+  A value of null there means that the verification gives no bound. Two entries with the same bytes are one item.
 - `upper_time_bound`: the record's upper time bound, established outside the record.
 - `policy`: the checker's policy, with the member names of -03 Section 4.5: `{"judgement_kinds": [...], "formats":
   [...], "citation_depth": n}`, with `"inputs_from_evidence_only": true` where the policy reads inputs from evidence
   only. (The -02 vectors named the depth `max_depth`; under -03 that is a member the document does not define: g17,
   g31.) A member -03 does not define is not applied, and the report names it (g15).
 - `policy_sha256`: the SHA-256 of the policy in the canonical form of Section 2.1 (-02 lines 460-461).
+- `policy_b64` (from -07, in place of `policy`): the exact bytes of a policy that no JSON value can show, such as one with a
+  member name twice (h57, h58). `policy_sha256` is then the SHA-256 of those bytes.
 - `hold` (vectors from -02 on, optional): the modules under `held/` the checker must hold for this vector, beyond the
   test suite (`held/test_suite.py`).
 - `answer_commitment` (from 30 Nov 2026, in place of `expected`): the commitment to the members below. The plain
@@ -145,6 +155,8 @@ Each vector is one JSON file at the top of this repository. Each is one JSON obj
   body (-02 lines 438-439), and how many evidence entries step 2 must name as not relied on.
 - `depends_on_interpretation`: present where the expected result rests on a reading of the draft that the text does
   not settle. The label names the open point below.
+- `checked_as` (j49, j51): "withdrawal" says that this is the check of Section 3.9, item 4, of the payment draft. It applies no
+  retraction of another record.
 - `trust_anchors`, `container` and an item's `container` (r01-r66, from -06): the checker's trust anchors, the
   container presented with the record, and the container held with an item. See "Retraction cases".
 - `expected.retractions`, `expected.differs_without_retraction` (r01-r66): the retractions the report lists, and the
@@ -167,43 +179,33 @@ version the checker holds, whether or not a record cites it, and so is the recor
 `body.retracts` true is a retraction. The checker computes each retraction's state from the bytes it holds (-06
 Section 4.2), with the retraction's own `upper_time_bound`.
 
-**Containers.** The walk steps only to a version whose container shows that the key that bound it belongs to the
-writer (-06 Section 7.1). The cases use one test-only container, `held/test_writer_key.py` (`hold:
+**Containers.** A checker relies on a retraction when its container shows the writer that it names (-07 Section 7.1). The cases use one test-only container, `held/test_writer_key.py` (`hold:
 ["test_writer_key.py"]`): `{"kind": "test-writer-key", "record_sha256", "writer", "key_ref"}`. It shows the record
 when the digest and the writer match and `trust_anchors.writers[writer]` lists `key_ref`. It carries no signature, and
 its own text labels it a stopgap. The record being checked carries its container in the case's `container` member.
 
 **The two report members.**
-- `retractions`: one entry per retraction the report lists, `{"state", "relied_on", "upper_time_bound",
-  "walk_stopped_at", "walk_why", "in_cycle"}`, sorted by canonical form. `upper_time_bound` is the retraction's bound
-  where the checker relied on it, else null (-06 Section 4.4). `walk_stopped_at` is the version at which the walk
-  stopped, and `walk_why` says why: `version 1` (it reached version 1), `not held` (the version that supersedes names
-  is not held), `not adjacent` (that version differs in writer, kind or key, or its version is not one less),
-  `container` (its container does not show the writer's key) or `two versions` (the checker holds two different
-  records with that writer, kind, key and version).
+- `retractions`: one entry per retraction the report lists, `{"state", "relied_on", "upper_time_bound"}`, sorted by
+  canonical form. `upper_time_bound` is the retraction's bound where the checker relied on it, else null (-06 Section 4.4).
+  Until 31 December 2026 an entry also had `walk_stopped_at`, `walk_why` and `in_cycle`. -07 has no walk and no cycle.
 - `differs_without_retraction`: how many pairs of held versions are adjacent (the later names the earlier in
   `supersedes`, with the same writer, kind and key, and versions that differ by one) and have `check.result` values
   that differ as JSON values, where the later version does not have `retracts` true (-06 Section 7.4).
 Both members are absent where no step ran.
 
 **Readings the text does not settle, labelled.** Each is used by the cases named.
-- R-1 (r22). A retraction's state is its state under Section 3 as well as Section 4: a retraction held with no
-  container that shows it is held, and the checker does not rely on it.
+- R-1 (r22). A retraction's state is its state under Section 3 as well as Section 4: with no container that shows its
+  writer, the report gives its state as held, and the checker does not rely on it. The same holds for a cited record whose item has a
+  `container` (r14, j10). Where that container does not show the writer's key, the record is held and does not verify.
+  In a case with the member `container`, a cited record without one is held too. In any other case it is not tested.
 - R-2 (r11, r17, r28, r40, r51, r55, r60, r64). "A record this check reaches" is the checked record and each verdict
   record that step 2 checks by following citations from it, within citation_depth. Records reached only inside the
-  check of a retraction are not among them. The report lists a held retraction when its walk reaches such a record, or
-  when its walk stopped at a step whose target is such a record (the version its supersedes names, or a version of a
-  conflicting pair or below it). It also lists every retraction in a cycle with a listed one (-06 Section 7.1: "The
-  report names each of them").
-- R-3 (r16, r17, r18). Step 2 is NOT RUN for a citation of a conflicting pair, or of a lower version, when the walk
-  of a retraction that the checker relies on stopped at that pair. Two conflicting versions with no retraction change
-  nothing.
-- R-4. A retraction listed for records reached at more than one depth gives its state as checked at the least depth.
-  A retraction held with no upper time bound is not relied on. No case tests either.
-- R-5 (r26, r28). R depends on S when the check of R follows a citation of a record that the walk of S reaches, at
-  any depth and whatever the policy's citation_depth (-06 Section 7.1: "The citation can be at any depth"). So a
-  cycle is found from the citations alone, before any retraction is checked. The other reading binds dependence to
-  the citations a depth-limited check follows; under it r28 has no cycle and is held.
+  check of a retraction are not among them. The report lists a held retraction when it retracts such a record.
+- R-3 (r16, r17, r18). A retraction retracts each lower version, also where two of them have one number. Two versions with
+  one number and no retraction change nothing.
+- R-4. A retraction listed for records reached at more than one depth gives its state as checked at the least depth (h67).
+  With no usable upper time bound its state is held, and the checker relies on it all the same (h68, h69).
+- R-5 was about a dependence between two retractions. -07 has none.
 - R-6 (r31, r33). citation_depth counts citations of verdict records only. An opaque item cites nothing, so it is
   never beyond the depth (-06 Section 4.3: "The checker's policy sets how deep such citations are followed").
 - R-7 (every r case but r43). A case with no `container` member presents no container with the record being checked,
@@ -211,13 +213,9 @@ Both members are absent where no step ran.
   version's own container is in its item's `container` member.
 
 **How the reference checker implements Section 7** (`vrcheck.py`, commit after the cases). It finds the held
-versions, takes each retraction's walk, finds the dependences and the cycles, and decides each retraction in
-dependence order, checked as if at the depth where it is reached. Step 2 is NOT RUN for an item that a retraction it
-relies on retracts, or that is one of two versions before which such a walk stopped, or a lower version. The report carries the two
-members above. Nine single-rule breaks of this code (a walk that ignores the container, the writer or the version
-conflict; reliance on a retraction in a cycle or whatever its state; a check at depth 0; a retraction that makes a
-step FAIL; any later version as a retraction; no report of results that differ) are each caught by at least one
-case, and the unchanged code by none.
+versions, the retractions among them, and what each one retracts. It relies on each retraction whose container shows its
+writer. It reads no state for this. Step 2 is NOT RUN for an item that such a retraction retracts. The report carries the two
+members above.
 
 ## What the checker holds: `held/`
 
@@ -234,7 +232,9 @@ reference checker holds none of them in its code. Each is a module under `held/`
 - `container_detached_ed25519.py`: the stand-in container that interop case uses (Section 3). Labelled a stopgap in
   its own text.
 
-- `refund_order.py`: the test-only rule `as-approved-ordered:v1` below, for g86-g89 (added for -06).
+- `refund_order.py`: the test-only rule `as-approved-ordered:v1` below, for g86-g89 (added for -06) and h71-h74.
+- `rules_07.py`: the test-only rules added for -07 below, and the format `application/octet-stream`: every byte string is
+  an item of it.
 
 Every report lists what was held and from where (`held`), so a rule's author can see which reading of the rule ran.
 
@@ -271,7 +271,8 @@ step 3), never a default.
 - `check.inputs` is an object with exactly the members `value` and `min`. Under -01 each named a member of `body`;
   under -02 each is resolved as Section 2.2 says (a member of `body`, or an evidence binding). The -01 vectors use body
   members only, so their answers are unchanged.
-- Both inputs must be integers. Otherwise the rule's input is of the wrong type, which is a FAIL of step 3.
+- Both inputs must be integers. Otherwise the rule's input is of the wrong type, which is a FAIL of step 3. An integer
+  is written with no fraction and no exponent. So 7.0 is of the wrong type (h75).
 - The result is `"pass"` when value >= min, compared as integers, else `"fail"`.
 
 `urn:example:verdict-record:rule:equals` (added for -02): exactly the inputs `a` and `b`, any JSON values; `"equal"`
@@ -284,14 +285,20 @@ mathematical value, as above. Two rules were added for -04 to show the differenc
 
 `urn:example:verdict-record:rule:at-least-binary64`: exactly the inputs `value` and `min`, each a JSON number,
 otherwise a FAIL of step 3. It reads each as the nearest IEEE 754 binary64 value, rounding to even, as many JSON
-parsers do (RFC 8259 Section 6). The result is `"pass"` when value >= min so read, else `"fail"`. Under this
+parsers do (RFC 8259 Section 6). A number beyond the largest binary64 value reads as infinity, with its sign (h77). The
+result is `"pass"` when value >= min so read, else `"fail"`. Under this
 rule 9007199254740993 and 9007199254740992 are one value; under `at-least` they are not.
 
 `urn:example:verdict-record:rule:at-least-from-bytes`: exactly the input `item`, bound with no pointer, so the input
 is the item's digest (64 lowercase hex digits), otherwise a FAIL of step 3. The rule reads the held bytes with that
 digest itself and parses them as JSON. It reads the members `n` and `m` as the exact integers written. The result
 is `"pass"` when n >= m and `"fail"` when n < m. It is `"not-comparable"` when the bytes are not a JSON object with
-integer members n and m. The checker's own reading of numbers takes no part.
+integer members n and m. Where the item has one member name twice, the last one counts. The checker's own reading of
+numbers takes no part.
+
+`urn:example:verdict-record:rule:at-least-from-bytes:v2` (`held/rules_07.py`, added for -07, h76): as
+`at-least-from-bytes`, with one difference. It reads the item as strict JSON, as the table below says. So an item with one
+member name twice, at any depth, gives `"not-comparable"`. The difference changes a result, so the rule has a new name. The first rule keeps its name and its reading.
 
 A rule name that binds a released implementation (-04 Section 1.3, g52, g53):
 `urn:example:verdict-record:rule:at-least;impl=1.0.0;sha256=<digest>` is `at-least`, run by release 1.0.0, whose
@@ -307,10 +314,13 @@ the position of each input relative to the act, a payment:
 - `receipt`: at the commit of the payment.
 - `outcome`: after the effect of the payment.
 
-The rule reads the order only from the evidence. The receipt shows that the approval existed before the commit when
-its member `approval_sha256` is the approval's digest. Nothing else shows the order. The rule never reads a time that
+The rule reads the order only from the evidence. When the member `approval_sha256` of the receipt is the approval's
+digest, the approval existed before the receipt was written. That is all it shows. Nothing shows when the receipt was
+written, so it does not show that the approval came before the commit. The rule never reads a time that
 an item states. It reads `amount_minor` of the approval and of the outcome as exact integers, in the minor unit of the
-currency (cents for EUR). It compares `currency` by code points. The result is one of four:
+currency (cents for EUR). An amount written with a fraction or an exponent, such as 12000.0, is not a whole number here
+(h74). Where an item has one member name twice, the last one counts. It compares `currency` by code points. The result is
+the first of these four that applies (h73):
 - `"order not established"`: the receipt does not show the order.
 - `"not comparable"`: either item lacks a whole-number `amount_minor` or a `currency`.
 - `"as approved"`: the amounts and the currencies are equal.
@@ -327,6 +337,104 @@ the time at which a receipt says it was issued. The result is one of three:
 `urn:example:verdict-record:rule:merchant-case:v1` and `urn:example:verdict-record:rule:echo:v1`
 (`held/merchant_case.py`, -06): the five outcomes of the merchant case of -06 Section 5, read from one cited
 item, and a rule whose result is a string its input gives. Their docstrings state their inputs and results.
+
+### Test-only rules added for -07
+
+`held/rules_07.py` holds these rules. Each name below starts with `urn:example:verdict-record:rule:`. No rule here is a
+model for a real case. These statements hold for each of them:
+
+- `check.inputs` has exactly the inputs that the rule names. An absent input, another input, or an input of another type
+  is a FAIL of step 3.
+- An input that is "a digest" is bound with no pointer. So it is the digest of an item, 64 lowercase hex digits. The rule
+  reads the held bytes of that item itself.
+- The rule reads the bytes as strict JSON: RFC 8259 in UTF-8, no byte order mark, no member name twice, and no escape that
+  forms a lone surrogate (j23). The limit of 32 levels does not apply. Where the bytes are not a strict JSON object, the rule
+  reads an object with no member.
+- The rule reads any bytes that the checker holds, also bytes that no entry cites. Where the checker does not hold them, step 3
+  is NOT RUN. A digest that comes from `body` is the issuer's statement, and the report names that input.
+- An integer is written with no fraction and no exponent, and is read exactly.
+- A text is a string with one character or more.
+- At a limit of its software, a rule gives no result, and step 3 is NOT RUN. The limits here are an integer of more than
+  4,300 digits, and a nesting that the JSON reader of Python cannot read.
+
+| Rule | Inputs | Result | Cases |
+|---|---|---|---|
+| `stops-at-its-limit:v1` | `item`, a digest | none: the software stops on every input | h64 |
+| `tries-and-failures:v1` | `tries`, an array of one or more strings, each "pass" or "fail", one for each try | the object `{"tries", "failures"}` with both counts | h78, h79 |
+| `tested-is-in-use:v1` | `tested_model`, `tested_prompt`, `model_in_use`, `prompt_in_use`, each a digest | "holds" when the first equals the third and the second equals the fourth; else "out of date" | h80-h82 |
+| `distinct-sources:v1` | `doc_1` to `doc_5`, each a digest | "not comparable" when an item has no text in `source`; else the object `{"documents", "sources"}`: 5, and the number of different sources by code points | h84, h85 |
+| `fact-apart-from-law:v1` | `due_on` and `paid_on`, each a string of the form YYYY-MM-DD in ASCII digits | the object `{"fact", "law"}`: `fact` is "paid after the due date" when `paid_on` is greater by code points, else "paid by the due date"; `law` is "not tested" | h86 |
+| `statements-compared:v1` | `a` and `b`, each a digest | "not comparable" when the items share no member name; "contradict" when a shared member has values that are not equal as Section 4.3 says; else "compatible" | h87, h88 |
+| `criteria-before-start:v1` | `criteria` and `start`, each a digest | "criteria existed before the start was written" when the member `criteria_sha256` of the start equals `criteria`; else "order not established" | h89, h90 |
+| `status-as-stated:v1` | `item`, a digest | the text in the member `kyc_status`; "not stated" when there is none | h92 |
+| `act-within-limit:v1` | `amount_minor` and `limit_minor`, each an integer | "allowed" when the first is not greater than the second; else "refused: over the limit" | h93 |
+| `merkle-root-rfc9162:v1` | `leaves`, an array of strings, and `root`, a digest that `body` gives | "root matches" when `root` is the Merkle Tree Hash of RFC 9162 Section 2.1.1 over the UTF-8 bytes of the strings; else "root differs" | h94, h95 |
+| `decision-on-opened-input:v1` | `decision`, `opening` and `policy`, each a digest | see below | h96, h97 |
+| `terms-as-approved:v1` | `approval` and `act`, each a digest | see below | j56-j58 |
+| `shown-approved-done:v1` | `shown`, `approval` and `act`, each a digest | see below | j59-j61 |
+| `checks-ran:v1` | `list`, a digest | see below | j62-j64 |
+| `parses-as-json:v1` | `item`, a digest | "parses" when the bytes are strict JSON; else "does not parse" | h83 |
+| `act-within-fixed-limit;sha256=<digest>` | `amount_minor`, an integer | what the implementation with that digest gives. `held/impl/` has two. They differ in one constant, the limit | h91 |
+
+`decision-on-opened-input:v1` gives the first of these results that applies:
+
+1. "not comparable": the opening is not an object with exactly the members `name` (a text), `salt` (64 lowercase hex
+   digits) and `value` (an integer). Or the policy has no integer in `max`, or another `name` than the opening.
+2. "the opened value is not the one decided on": the member of that name in the decision's object `inputs` is not the
+   SHA-256 of the opening in the canonical form of Section 2.1.
+3. "the decision names another policy": the member `policy_sha256` of the decision is not `policy`.
+4. "the decision follows the policy": the decision's member `decision` is "declined" and the value is greater than `max`,
+   or it is "accepted" and the value is not.
+5. "the decision does not follow the policy": otherwise.
+
+Two rules compare the member `terms` of two items. It is an object with one member or more. Each value is a text, an integer or an
+array of texts. A term is changed when only one of the two objects has it, or when the two values are not equal as Section 4.3 says.
+A list of changed terms holds their names, sorted by code points. An array with no entry says that no term changed.
+
+`terms-as-approved:v1` gives the first of these results that applies:
+
+1. "order not established": the member `approval_sha256` of the act is not `approval`.
+2. "not comparable": one of the two items has no such `terms`.
+3. The object `{"changed"}`: the terms that changed from the approval to the act.
+
+`shown-approved-done:v1` gives the first of these results that applies:
+
+1. "order not established": the member `shown_sha256` of the approval is not `shown`, or `approval_sha256` of the act is not
+   `approval`.
+2. "not comparable": one of the three items has no such `terms`.
+3. The object `{"shown", "changed_by_person", "changed_in_act"}`. The first is the `terms` that the person was shown. The second is
+   the terms that changed from there to the approval. The third is the terms that changed from the approval to the act.
+
+`checks-ran:v1` reads the member `checks` of the item, an array of one entry or more. Each entry has exactly the members `id`, a
+text, and `outcome`: "no fault", "fault" or "not run". An id that the list gives twice with one outcome counts once. The result is
+"not comparable" for a list of another form, or when one id has two outcomes. Else it is the object `{"checks", "ran", "faults"}`:
+the number of ids, of those that ran, and of those that found a fault.
+
+The position of each input relative to the act:
+
+- `terms-as-approved` and `shown-approved-done`: what was shown and the approval are from before the last point at which the act
+  could still be stopped. The act is from its commit.
+- `tested-is-in-use`: the tested model and prompt are from before the act. The model and prompt in use are from the act.
+- `act-within-limit`, `act-within-fixed-limit` and `decision-on-opened-input`: the limit or policy is from before the last
+  point at which the act could still be stopped. The amount and the decision are from the act. The opening is from after it.
+- `criteria-before-start`: both items are from before the search.
+- `fact-apart-from-law`: `due_on` is from before the payment, and `paid_on` from after its effect.
+- Every other rule: each item is from after the effect of the act.
+
+What a result does not say:
+
+- No rule says that an item is true.
+- `tries-and-failures` does not say that every try was stated.
+- `terms-as-approved` and `shown-approved-done` do not say that an approved amount is right. They read no member but `terms` and
+  the digest that shows the order. That digest shows that the approval existed before the act was written, as for
+  `as-approved-ordered:v1`. A charge that the item of the act leaves out does not show.
+- `shown-approved-done` does not say that the person read what was shown.
+- `checks-ran` does not say that the list holds each check that was needed.
+- `distinct-sources` does not say that two sources are independent. It compares names.
+- `criteria-before-start` does not say when the search started. It says only that the criteria existed before the statement
+  of the start was written.
+- `decision-on-opened-input` says nothing about the inputs that stay closed.
+- `fact-apart-from-law` does not say if the late payment was a breach.
 
 What the test-only rules leave out (23 Dec 2026). -06 Section 4.3 asks more of a rule specification than most of these
 state. Do not copy one of them as a model specification.
@@ -355,34 +463,46 @@ state. Do not copy one of them as a model specification.
 
     python3 run_all.py                  # every vector; exit 0 when every report meets D39 and D40 (no answer
                                         # is compared: the answers are commitments, see above)
-    python3 run_all.py --reveal <reveal file> --draft <draft xml>   # with a reveal, compare each answer as before; with
-                                                # the draft, also every decided_by sentence is in the draft, and every
-                                                # pointer the draft makes into this repository resolves
+    python3 run_all.py --reveal <reveal file> --draft <draft xml>   # with a reveal, compare each answer that it opens; with
+                                                # a draft, also look for each decided_by sentence in it, and for every
+                                                # file that the draft names here. 16 cases name the payment draft or the
+                                                # authority draft: with the verdict record draft alone they show as NOT
+                                                # IN DRAFT, and it exits 1. Give all three drafts, as in the next line
     python3 run_all.py --draft <vr xml> --draft <payment xml> --draft <authority xml>   # one --draft per draft: each
                                                 # decided_by sentence is looked for in the draft its "section" names,
                                                 # with or without a reveal
-    python3 gen06b.py                   # the retraction cases r01-r66 (seal them after: tools/answer_seal.py seal)
-    python3 tools/answer_seal.py answers <answers file>     # the reference checker's answers, in the published form
+    python3 gen06b.py                   # the retraction cases r01-r66 as they were before -06. It stops with exit 3 and
+                                                # writes nothing while the case files are there (tools/v1_guard.py)
+    python3 tools/answer_seal.py answers <answers file>     # the reference checker's answers, in the published form; it
+                                                # exits 1 while p08 is not run, because its items are fetched
     python3 tools/answer_seal.py verify <answers file> <reveal file>   # every answer against its commitment
     python3 check_pointers.py                   # every file a README or a script here names exists (run_all runs it)
-    python3 vrcheck.py g01-*.json       # one vector's report
-    python3 gen.py; python3 gen02.py; python3 gen03.py    # regenerate (gen03 adds -03 vectors and expected.named)
-    python3 gen04.py; python3 gen05.py                    # the -04 vectors; gen05 also corrects c03
+    python3 vrcheck.py g01-*.json       # one vector's report; exit 0 released, 3 held, 4 refused, 5 no verdict
+    python3 tools/one_fact.py           # each rule with one fact changed, and each case with one thing taken away
+    python3 tools/exit_codes.py         # the exit code and the headline, for one case of each state and for bad input
+    python3 gen.py; python3 gen02.py; python3 gen03.py    # regenerate, at commit ef6be3d only: see below (gen03 adds
+                                                # -03 vectors and expected.named)
+    python3 gen04.py; python3 gen05.py                    # the same: the -04 vectors; gen05 also corrects c03
     python3 proposals/run.py            # the proposal cases (proposals/README.md)
-    python3 blind-checker.py . .        # the -01 blind checker, a01-f01 only
+    python3 blind-checker.py . .        # the -01 blind checker, a01-f01 only. It writes blind-checker-results.json again,
+                                                # with no verdict on each case, because the policies now have later names
     python3 tools/every_field.py        # change every field of a signed record in turn: no altered record is released
     python3 tools/every_field.py --break-signature   # the same with a broken signature check: it must exit 1
 
 With the -03 XML as posted (`drafts/draft-wright-verdict-record-03.xml`), check the vectors of -03 at their tag; see
 `drafts/README.md`. On main, that file reports as NOT IN DRAFT each sentence that -04 adds.
 
-The generators rebuild the vectors from nothing: with no vector file present, `gen.py`, `gen02.py`, `gen03.py`,
-`gen04.py` and `gen05.py`, run in that order, write all 111 vectors byte for byte as they were at ef6be3d (checked
-30 Nov 2026). Run over existing vector files, `gen03.py` stops on a19, which `gen04.py` adds later. (Until 30 Nov 2026
+At commit ef6be3d, the generators rebuild the vectors from nothing: with no vector file present, `gen.py`, `gen02.py`,
+`gen03.py`, `gen04.py` and `gen05.py`, run in that order, write all 111 vectors byte for byte as they are there (checked
+30 Nov 2026, and again on 31 Dec 2026). In this version, each of them stops with exit 3 before it writes over a case that
+was carried to -06 (`tools/v1_guard.py`), and `gen03.py` stops in an empty folder too, at g26. At ef6be3d, run over
+existing vector files, `gen03.py` stops on a19, which `gen04.py` adds later. (Until 30 Nov 2026
 this paragraph said the generators do not rebuild the tree from nothing. They do, from an empty set.) The committed
 vector files are the record; each generator states what it wrote.
 
-The one chain interop case (below):
+The one chain interop case (below), at the tag `draft-wright-verdict-record-05`. The records of that case have `v`
+"verdict-record/1". So the checker of -06 and of -07 refuses all 48 before any step (Section 2.2), and `run.py` then writes that
+over `results.json`. Both Python commands run code of the first repository (`held/dps_007f8c9.py`).
 
     git clone https://github.com/decision-provenance-standard/standard dps && git -C dps checkout 007f8c99ec910564bac1c508b76c8ce8391fa11e
     git clone https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer one-chain-repo
@@ -433,6 +553,95 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   Laurent Lemonnier's `verdict.py` in `dps-scitt-decision-layer` (`interop/verdict-record`), was written from the -02
   text alone. No code of it was read in writing this checker.
 
+## Changes for draft-wright-verdict-record-07
+
+-07 states the order of the tests where more than one can apply. So one input has one result.
+
+- **One source for the ordered tests** (`step-tests.json`). It holds each ordered test of Section 4.3, the other sentences
+  that give one answer where -06 allowed two, and the cases of each. `python3 tools/step_tests.py check --draft <xml>`
+  exits 1 when a sentence is not in the draft word for word, or has no case and no reason.
+  `python3 tools/step_tests.py break` changes the checker on purpose, one test at a time, and names the cases that see it.
+- **Nobody but its writer can stop a retraction** (Section 7.1, 31 December 2026). In -06, a checker relied on a retraction only
+  when that retraction was itself released. So the writer of a record that the retraction cites could stop it, with a retraction of its
+  own. Somebody could also stop it by leaving out its evidence or a version between. -07 looks at the container of the retraction, and
+  at nothing else. Eight cases that existed before -07 go from released to held: r19, r20, r26, r28, r29, r31, r51
+  and r67. Each has the member `changed_in_07`. For the report on retractions, -07 has fewer members, so more commitments are new. The old
+  commitments and their reveal stay in the history of this repository. `gen07g.py` holds each changed answer and the new cases j46-j52.
+  `tools/compare_revisions.py` names each case that this changes.
+- **131 new cases**, h32-h98 (there is no h51) and j01-j65. `gen07.py` writes h32-h70, `gen07b.py` writes h71-h98,
+  `gen07c.py` writes j01-j24, `gen07d.py` writes j25-j35, `gen07e.py` writes j36-j38, `gen07f.py` writes j39-j45, `gen07g.py` writes j46-j52,
+  and `gen07h.py` writes j53-j65.
+- **What the first blind run found** (j01-j24). Two programs were written from an earlier build of the text of -07 (see
+  `blind-07/README.md`). They and `vrcheck.py` were then compared on random records. Where a reader had to choose, -07 now has
+  one more sentence and a case. `vrcheck.py` did not follow the text at three places. The first is the container of
+  a cited record (j10). The second was about two versions with one number (j19). The third is the section
+  that refuses a record that is not an object (j22). It follows the text now.
+- **What the second blind run found** (j25-j35). Two more programs were written from the next build. On w001-w178 they gave the
+  same answers as each other. Each differed from the sealed answer at w138, because the packet did not say what a
+  bound of null means. This README and that of `blind-07/` say it now. Both readers also named sentences that allowed another
+  answer. -07 has more sentences for them.
+- **What the same readers found in the authority draft.** They differed at two of 48 cases (x007 and x048 of that build).
+  The text did not say if a checker tests the attribute of a token that names its signer certificate. It does now. The held
+  module and a reader also differed on four forms that no blind case had (`ca10` to `ca14`). The text now decides each one.
+- **A corrected answer: r14.** Its answer of 26 December 2026 was "released". The text of -06 gives "held". A cited record
+  verifies only when its own state is released. A record is held where its container does not show it to be the
+  writer's. The answer was wrong, and `revisions/vrcheck_06.py` has the same fault. The case keeps its name and its
+  record. Its member `corrected` states the old answer. The old commitment and its reveal stay in the history of this
+  repository.
+- **The case that Toshikatsu Oga found** (h32). An item is held, the policy does not list its format, and its bytes do not
+  parse. The reader of Toshikatsu Oga showed that -05 gave two results for one item. Revision -06 kept both sentences. The
+  text of -07 gives one result: step 2 is NOT RUN.
+- **Three corrections to the refund cases.** No case had equal amounts with no citation, and h71 has them. No case gave
+  "not comparable", and h72 does. The third point is what a digest in a receipt shows. The rule `as-approved-ordered:v1`
+  above now says it.
+- **Records made under -06** (h70). `revisions/vrcheck_06.py` is the checker of -06, byte for byte. `python3
+  tools/compare_revisions.py` runs both checkers on every case that was here before -07, and names each case with another
+  result. The order of the tests in Section 4.3 of -07 gives the first of two exceptions. A cited record that does not verify, and whose
+  bound names no instant, made the record refused under -06. Under -07 the record is held (h39).
+  Section 4.2 of -07 names the second one (j36, j38).
+- **A forged retraction no longer stops a real one** (j36-j38). Section 7.1 of -07 has one new sentence for this. In j37 both
+  retractions are real, and the result is the one of -06.
+- **The exit code of `vrcheck.py` tells the state.** 0 is released, 3 is held, 4 is refused and 5 is no verdict. For several
+  files, the code is the highest one, so 0 means that each record is released. 1 means that the program stopped before it
+  had a state, and 2 means that it was started in a wrong way. Before, the program ended with 0 for each state.
+  `python3 tools/exit_codes.py` tests this.
+- **The headline shows what a check leaves open.** An example is `released, 1 item not checked`. That number counts the
+  entries of the record's `not_checked`. Where a case has no container, the headline also says `container not checked`. The state
+  does not change.
+- **Evidence against the result shows** (j39-j43). Each of the five records has one old item that speaks against its result.
+  None ends as `released` alone. The report lists in `not_used` each cited item that the result does not use, with
+  the reason from `not_checked`. It lists in `not_cited` each item that the checker holds and that no record cites. The
+  headline gives both numbers. In j43 the rule is `judgement`, and the record does not say what the issuer used. The checker
+  cannot name the item there, and the headline says `by judgement`.
+- **A rule that did not run uses no item** (j44). There the report names no item as not used.
+- **A claim that names the old item does not hide it** (j45).
+- **An item with no time** (j53-j55). An item with a time after the record makes step 2 NOT RUN. The same item with no time passes.
+  The state does not change in -07. The report now lists in `no_time_bound` each cited item that step 2 relies on and that has no
+  upper time bound.
+- **A booking that changed after its approval** (j56-j58). `as-approved-ordered:v1` reads the amount and the currency, so it does not
+  see a changed cancellation rule. `statements-compared:v1` reads shared members only, so it does not see an added charge.
+  `terms-as-approved:v1` reads every term of both.
+- **An act that an agent prepared with a wrong amount** (j59-j61). The result of `shown-approved-done:v1` names what the person was
+  shown and what the person changed.
+- **6 of 227 checks ran** (j62-j64). The result gives the number of checks, the number that ran and the number of faults.
+- **One item twice in `evidence`** (j65). Each entry is examined, and the state is the one of a single entry.
+- **One fact at a time** (`tools/one_fact.py`, `one-fact-pairs.json`). For each rule here, the file names two runs that differ in one
+  fact and give two results, or it says why there are none. The tool also takes facts away, and looks for weaker evidence
+  that gives a better result. The file lists each place where that happens, with the reason.
+- **Four cases have a new commitment**: h14, h15, h17 and h20. Their answer includes the revision that the checker used,
+  and that is now -07. The state and the steps of the four did not change.
+- **Some cases name a new sentence.** Where -07 changed the words of a rule, `decided_by` and `section` name the new words.
+  The commitment covers the answer only, and no answer changed.
+- **Containers.** The new cases use the test-only container of `held/test_writer_key.py`, or none. So no new case tests a
+  signature of a container.
+- **Blind cases.** `blind-07/` has two sets, y001-y180 and w001-w178. `examples/agent-authority-02/blind/` has x001-x090 for the
+  two authority rules. The answers of the sets y and w were sealed before a reader saw a case. The set x was built again for each change of its
+  text, and its README says what each reader did. The readers are AI models that Sencor started. Each one
+  wrote its checker from the texts and the packet alone. They are not an outside implementation.
+- **Two companion drafts.** `examples/agent-authority-02/` has 139 cases for draft-wright-agent-authority-record-02. The acts
+  in the relying party's list have numbers, so a list that leaves out one act shows a gap (bc19, bc20). No case
+  tests the acts of a payment method, because no payment method for that intent is known to us.
+
 ## Changes for draft-wright-verdict-record-06
 
 -06 is posted: https://datatracker.ietf.org/doc/draft-wright-verdict-record/06/. It names the vectors at commit a69e411.
@@ -444,7 +653,8 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   states the position of each input relative to the act. The rule reads the order only from the evidence. In the
   example of Section 1.1, nothing cites the approval, so nothing shows that it came before the execution receipt.
   A record that states "as approved" on that evidence is refused at step 3 (g86). The approval states an earlier time
-  in every case, and the rule does not read it. g87-g89 show the other three results. The amounts are whole numbers
+  in every case, and the rule does not read it. g87-g89 show three of the four results. Until -07 this README said that
+  they show the other three, and no case gave "not comparable". h72 now does. The amounts are whole numbers
   in cents, as Section 2.1 requires. The answers are sealed as for every Sencor case.
 - **Four decided_by sentences follow the -06 words** (`gen06.py`). -06 splits long sentences into one idea each.
   c11, g31, g36 and h01 now name the -06 sentence that decides them. Their records and answers do not change.
@@ -520,7 +730,7 @@ case's positive inputs with each dimension's answer replaced: the held rule give
   released (d06, d08). A record that states "held" where the rule gives question-open is refused at step 3 (d07). A
   record whose rule result is the string "held" is released (d10). Cited evidence that the checker does not hold
   makes it held (d09).
-- **Dependence covers a stop before two versions** (-06 Section 7.1, r67). A retraction affects
+- **Dependence covers a stop before two versions** (-06 Section 7.1, r67; -07 has no dependence). A retraction affects
   the versions its walk reaches and, where the walk stops before two versions, both of them and each lower version.
   One that cites a version it affects depends on itself. The reference checker follows this. Under the earlier rule
   it relied on such a retraction although the retraction's own citation was one that it held (r67). No earlier case

@@ -1,0 +1,21 @@
+{
+ "name": "w079",
+ "record_b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0In19LCJjaGVjayI6eyJyZXN1bHQiOiJvayIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOltdLCJrZXkiOiJhIiwia2luZCI6ImsiLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidzEifQ==",
+ "record_sha256": "fa4771de50c287a04f71489b59b8cbf0c57499d11843470175b1dfb5275fe8a8",
+ "evidence_items": [],
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+ "policy_b64": "eyJqdWRnZW1lbnRfa2luZHMiOiBbImsiXSwgImZvcm1hdHMiOiBbInZlcmRpY3QtcmVjb3JkLzIiLCAidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsICJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiXSwgImNpdGF0aW9uX2RlcHRoIjogM2UwfQ==",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "fe43fb9070378a6416e8481416016f4f41a09764eb0d513330622de8f880f877"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "w083",
+ "record_b64": "eyJhY3RvciI6eyJpZCI6IngiLCJtb2RlbCI6Im0iLCJ0eXBlIjoicGVyc29uIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6InQifX0sImNoZWNrIjp7InJlc3VsdCI6Im9rIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W10sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3MSJ9",
+ "record_sha256": "6a1c4113b2b72d75add68695746450b522792a0efd514dceb508c81fe87075cc",
+ "evidence_items": [],
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "k"
+  ],
+  "formats": [
+   "verdict-record/2",
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:json-object:v1"
+  ],
+  "citation_depth": 3
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "34b4716cfe775a61de961e0f7398584e1cf976cfa69cac4e9d202ddeadf54044"
+ }
+}

@@ -1,7 +1,7 @@
 {
   "name": "r19-retraction-held-not-relied-on",
-  "section": "draft-wright-verdict-record-06 Section 7.3",
-  "description": "A2 cites an item that the checker does not hold, so A2 is held. The checker does not rely on it: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.3",
+  "description": "A2 cites an item that the checker does not hold, so the report gives its state as held. The checker relies on it all the same: step 2 is NOT RUN. In -06 the record was released, so somebody who left out that item could stop the retraction.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "4404518b8bc42a64f78f40fa2749fb3a98586f7a6962804eb2c8921e83f1ca9b"
+    "sha256": "f6511317c109fb4aec0028eb5b8681a9fefa840cb300430ccf1167b536ed9c85"
   },
   "hold": [
     "test_writer_key.py"
@@ -90,5 +90,6 @@
       ]
     }
   },
-  "decided_by": "A checker relies on a retraction only when its state for the retraction is released."
+  "decided_by": "Nothing else decides this: not its evidence, its time bound, a version between, or another retraction.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

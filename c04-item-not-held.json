@@ -27,5 +27,5 @@
     ],
     "sha256": "ab8369daecd7d5624824b82fd01af62da7df05598ed78a46dcc1ab6cbd3d28e2"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The checker does not hold the item: NOT RUN."
 }

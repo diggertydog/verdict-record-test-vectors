@@ -36,5 +36,5 @@
     ],
     "sha256": "eadb7f402e573db77c6b019a76f0644b30e80e719aeb4650271ee7c416e50d87"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The input comes from body, and the policy reads evidence only: NOT RUN."
 }

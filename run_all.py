@@ -7,7 +7,8 @@ Usage: python3 run_all.py [--reveal <reveal json> ...] [--draft <draft xml> ...]
        From 30 Nov 2026 the cases publish each expected answer only as a commitment (README, "Answers as
        commitments"). Without --reveal this runs every vector and checks every report's duties, and compares no
        answer; tools/answer_seal.py writes the answers and checks them against the commitments. With --reveal (the
-       file Sencor publishes after a run), the plain answers in it are compared as before. A case that still
+       file Sencor publishes after a run), each plain answer in it is compared when it opens the case's commitment, and
+       the other cases are counted. A case that still
        carries a plain answer makes the run exit 1.
        exit 0 when every vector agrees and every report meets D39 and D40. From -03 on, each vector also states the
        step or section the check names (expected.named, -03 Sections 2.1 and 4.1) and, where a policy carries members
@@ -86,11 +87,18 @@ def report_problems(v, got):
     except (ValueError, AttributeError):
         nc = None
     # A record checked by the rules of -05 has no such member that the report could repeat.
-    if got.get("revision_used") == "draft-wright-verdict-record-06" and vrcheck.not_checked_ok(nc) and got.get("not_checked") != nc:
+    if got.get("revision_used") == vrcheck.DRAFT and vrcheck.not_checked_ok(nc) and got.get("not_checked") != nc:
         out.append("4.4: the record's not_checked is not repeated")
     # -06 Section 4.4: "The report names the revision of this document whose rules the checker used"
-    if got.get("revision_used") not in ("draft-wright-verdict-record-05", "draft-wright-verdict-record-06"):
+    if got.get("revision_used") not in ("draft-wright-verdict-record-05", vrcheck.DRAFT):
         out.append("4.4: the revision used is not named")
+    # -07 Section 4.4: "Where the record has no act_time, the report says so."
+    try:
+        r = json.loads(base64.b64decode(v["record_b64"]))
+    except ValueError:
+        r = None
+    if got.get("revision_used") == vrcheck.DRAFT and got.get("steps") is not None and got.get("act_time") != (r.get("act_time") or "the record states none"):
+        out.append("4.4: act_time, or its absence, is not stated")
     return out
 
 
@@ -105,16 +113,47 @@ def got_named(got):
     return "%s at step %s" % (got["steps"][n], n)
 
 
+def section_numbers(t):
+    """The number of each section with an anchor, counted from the XML: 1, 2, 2.1 and so on; A, A.1 in the back."""
+    out, count, depth, back = {}, [0], 0, False
+    for m in re.finditer(r"<(/?)(section|back|middle)\b([^>]*)>", t):
+        if m.group(2) != "section":
+            if not m.group(1):
+                back, count, depth = m.group(2) == "back", [0], 0
+            continue
+        if m.group(1):
+            depth -= 1
+            continue
+        depth += 1
+        count = (count + [0])[:depth] if len(count) < depth else count[:depth]
+        count[depth - 1] += 1
+        a = re.search(r'anchor="([^"]+)"', m.group(3))
+        if a:
+            n = [str(x) for x in count]
+            if back:
+                n[0] = chr(64 + count[0])
+            out[a.group(1)] = (("Appendix " if back else "Section "), ".".join(n))
+    return out
+
+
 def draft_text(path):
-    t = open(path, encoding="utf-8").read()
-    t = re.sub(r"<[^>]+>", " ", t)
-    t = html.unescape(t)
-    t = re.sub(r"\s+", " ", t)
-    return re.sub(r" ([,.;:)])", r"\1", t).replace("( ", "(")
+    """The words of the draft, twice: without the text of its cross-references, and with the section that each names."""
+    raw = open(path, encoding="utf-8").read()
+    num = section_numbers(raw)
+
+    def name(m):
+        kind, n = num.get(m.group(1), ("", ""))
+        return n if 'format="counter"' in m.group(0) else kind + n
+    out = []
+    for t in (raw, re.sub(r'<xref target="([^"]+)"[^>]*/>', name, raw)):
+        t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+        t = re.sub(r"\s+", " ", t)
+        out.append(re.sub(r" ([,.;:)])", r"\1", t).replace("( ", "("))
+    return "\n".join(out)
 
 
 def main():
-    paths = sorted(glob.glob(os.path.join(HERE, "[a-hr][0-9][0-9]-*.json")))
+    paths = sorted(glob.glob(os.path.join(HERE, "[a-hjr][0-9][0-9]-*.json")))
     draft_paths = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--draft"]
     drafts = {}
     for dp in draft_paths:
@@ -130,7 +169,7 @@ def main():
     plain = answer_seal.plain_answers()
     for rel in plain:
         print("PLAIN ANSWER", rel, "(seal it: tools/answer_seal.py seal <reveal outside this repository>)")
-    agree = decided = undecided = compared = 0
+    agree = decided = undecided = compared = closed = 0
     for p in paths:
         v = json.load(open(p, encoding="utf-8"))
         got = vrcheck.run_vector(v)
@@ -142,7 +181,11 @@ def main():
             else:
                 undecided += 1
                 print("NOT IN DRAFT", os.path.basename(p), name, repr(v["decided_by"]))
-        if reveal is None:
+        ac, r = v.get("answer_commitment"), None if reveal is None else reveal.get(v["name"])
+        # An answer is compared only when the reveal opens this case's commitment. A reveal of an earlier answer does not.
+        opens = r is not None and (ac is None or answer_seal.commitment(v["name"], ac["fields"], r["answer"], r["salt"]) == ac["sha256"])
+        if not opens:
+            closed += reveal is not None
             probs = report_problems(v, got)
             if draft is not None and v.get("decided_by") and not (name in drafts and v["decided_by"] in drafts[name]):
                 probs.append("decided_by not in its draft")
@@ -165,7 +208,7 @@ def main():
             same = same and got.get("policy_members_not_used") == e["policy_members_not_used"]
         if "rule_ran" in e:                                   # -04 Section 1.3: which of the two it ran
             same = same and (got.get("rule_ran") or {}).get("ran") == e["rule_ran"]
-        for k in ("retractions", "differs_without_retraction"):  # -06 Sections 7.3 and 7.4
+        for k in ("retractions", "differs_without_retraction", "headline", "no_time_bound"):  # -06 Sections 7.3, 7.4; -07 4.4
             if k in e:
                 same = same and got.get(k) == e[k]
         if draft is not None and v.get("decided_by") and not (name in drafts and v["decided_by"] in drafts[name]):
@@ -178,7 +221,8 @@ def main():
         print("vectors run %d, reports meeting their duties %d; answers compared 0 (they are commitments: "
               "tools/answer_seal.py answers, then verify against the reveal)" % (len(paths), agree))
     else:
-        print("vectors run %d, agreeing %d (answers compared from the reveal: %d)" % (len(paths), agree, compared))
+        print("vectors run %d, agreeing %d (answers compared from the reveal: %d; commitments that it does not open: %d, "
+              "where only the report duties were checked)" % (len(paths), agree, compared, closed))
     if draft is not None:
         print("decided_by sentences found in their drafts %d, not found %d (drafts: %s)"
               % (decided, undecided, ", ".join(sorted(drafts))))

@@ -1,6 +1,6 @@
 {
   "name": "r13-retraction-does-not-retract-itself",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
   "description": "C cites A2, the retraction itself. A2 does not retract itself: released.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjgzZmJmZTNhYjg0OWQ5MjIyYmE2Zjk4ZjYyYWE2ODQyYjViYjRlMWIzNGU3NmIyNDdlMmU5MWI1YTgxN2Q1MDgifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "245ab63b369ecec60c401428e734d74f52921d96865ef27d8d129424d969c981",
@@ -90,5 +90,5 @@
       ]
     }
   },
-  "decided_by": "It does not retract itself."
+  "decided_by": "A retraction does not retract itself."
 }

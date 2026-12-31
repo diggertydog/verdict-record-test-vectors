@@ -1,0 +1,25 @@
+{
+ "name": "j31-citation-depth-with-a-fraction",
+ "section": "draft-wright-verdict-record-07 Section 4.5",
+ "description": "The policy writes its citation_depth as 2.0: no verdict.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNGM5NGQ0NmJhYWZhN2JmNjE0YTFjNzMxOTU2NGEzZmNmNDA2YjBiYmZjZjcxZDQ4NjVmM2EyODEyZmI2M2NkYyJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "161e24984a402a6a72bea427a99ddf54140398494cfa7e4c45f9c80707171ebe",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy_b64": "eyJjaXRhdGlvbl9kZXB0aCI6Mi4wLCJmb3JtYXRzIjpbInVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6bmV2ZXItdmVyaWZpZXMiLCJ2ZXJkaWN0LXJlY29yZC8yIl0sImp1ZGdlbWVudF9raW5kcyI6WyJtb2RlbC1kZWNpc2lvbiJdfQ==",
+ "policy_sha256": "b7dabf21046093617c85a89212130de774992e06a782cbccebd5d212c76272aa",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "226a6997af1bd5720811d1d258ef246652989811b1441ddbd4a32dccaaba938f"
+ },
+ "decided_by": "A number written with a fraction or an exponent is not an integer."
+}

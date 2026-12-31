@@ -1,0 +1,40 @@
+{
+ "name": "h39-cited-record-held-and-bad-bound",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The cited record is held, because its own item does not verify. The bound of the cited record names no instant: step 2 is NOT RUN.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiZmY1ODhlYzkwNzFkMmI3NmQ2ODY4ZWJiOTNjNDBlMjBmYjFlMmQ5MGM5MTRlN2NiNTY3ODRhMzU1ZTE4ZTkwNiJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "87d608c24abb2ef62d40b8f98f960ac2621b5ab323171cf2f40a48062446edc3",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6bmV2ZXItdmVyaWZpZXMiLCJzaGEyNTYiOiI0Yzk0ZDQ2YmFhZmE3YmY2MTRhMWM3MzE5NTY0YTNmY2Y0MDZiMGJiZmNmNzFkNDg2NWYzYTI4MTJmYjYzY2RjIn1dLCJrZXkiOiJrLTA3MDIiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJ3aG8gc2V0IHRoZSBzbWFsbGVyIG51bWJlciIsInJlYXNvbiI6IlRoZSBydWxlIGNvbXBhcmVzIHR3byBudW1iZXJzLiJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJhc3Nlc3Nvci5leGFtcGxlIn0=",
+   "upper_time_bound": "not-a-time"
+  },
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps",
+   "not_relied_on"
+  ],
+  "sha256": "9dbdb86e8de1906e2ed7d409210ac9d060167abdf214f21c401a6daee8c1ab06"
+ },
+ "decided_by": "The item does not verify: NOT RUN."
+}

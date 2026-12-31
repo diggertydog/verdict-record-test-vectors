@@ -1,0 +1,35 @@
+{
+ "name": "j26-person-with-a-model",
+ "section": "draft-wright-verdict-record-07 Section 2.2",
+ "description": "The actor is a person, and the actor object has the member model: refused before any step.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoibm9uZSIsInR5cGUiOiJwZXJzb24ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIGlzIG5vdCBiZWxvdyB0aGUgbWluaW11bS4ifSwibWluIjo1LCJ2YWx1ZSI6N30sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjRjOTRkNDZiYWFmYTdiZjYxNGExYzczMTk1NjRhM2ZjZjQwNmIwYmJmY2Y3MWQ0ODY1ZjNhMjgxMmZiNjNjZGMifV0sImtleSI6ImstMDcwMCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "6bc0abf564668ebe403d3103971fdbb44c8d7e71820b450b2a5a6678320ec18e",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "74cb7f3298868d6461bde7de01be2cb58700de9c6c93bb5719c49cb4b5a5e9e6"
+ },
+ "decided_by": "So an actor of type \"person\" that has model breaks this section."
+}

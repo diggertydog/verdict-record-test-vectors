@@ -33,5 +33,5 @@
     "sha256": "7a2e079f3a83312a2f4f8c101023f645efd5d85261f1909ab29d63433ddb17eb"
   },
   "credit": "Brandon Ray Davis, WS-IETF-VR-002",
-  "decided_by": "If an item's bound names no instant, the item does not parse, and step 2 FAILs, naming the item."
+  "decided_by": "Its time bound names no instant: FAIL."
 }

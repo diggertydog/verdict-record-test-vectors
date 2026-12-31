@@ -1,0 +1,87 @@
+{
+ "name": "w045",
+ "record_b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0NCJ9LCJkIjoiNDNiNDQ1MDg0OTI2YjEwY2QxYmQ5YzkyZjI5ODE4YzEyM2JiYjc4ZTA1YzMyZWQ0ZjEzOGY4MDBkMDdiMDBlMSIsInJldHJhY3RzIjp0cnVlfSwiY2hlY2siOnsicmVzdWx0Ijoib2siLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiMjIxMmFiM2E2MDY3ODE3YjVmMzc4YzRjNjc3ZjdkOGNjYzQ3ZGU0YWM3MGJjMjU0NmM3N2JlNmYwOGEyNGIxMyJ9LHsiZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjIzZGI5NTE3MzAxOTM3YmYyN2UyNWRkM2MyMDk0N2QyZWJkOTIzMmZhZDhiMzgwMjNjYjU3NzhhYTFjN2Y5YWUifV0sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6IjIzZGI5NTE3MzAxOTM3YmYyN2UyNWRkM2MyMDk0N2QyZWJkOTIzMmZhZDhiMzgwMjNjYjU3NzhhYTFjN2Y5YWUiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6IncyIn0=",
+ "record_sha256": "014ad366c2d70c03fc8dc991acc94b85c3aa7167bcf6608889af17821d4569fe",
+ "evidence_items": [
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MSJ9LCJkIjoiMTQwYmVkYmY5YzNmNmQ1NmE5ODQ2ZDJiYTcwODg3OTg2ODNmNGRhMGMyNDgyMzEzMzZlNmEwNTY3OWU0ZmRmZSJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6ImQifSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0LWZyb20tYnl0ZXM6djIifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiIyM2RiOTUxNzMwMTkzN2JmMjdlMjVkZDNjMjA5NDdkMmViZDkyMzJmYWQ4YjM4MDIzY2I1Nzc4YWExYzdmOWFlIn1dLCJrZXkiOiJiIiwia2luZCI6ImsiLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOm51bGwsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoidzIifQ==",
+   "upper_time_bound": "2026-12-21T12:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "f8581290473d81ea27bbfaee19f6b6f2ec28daff85a827205f44ab8d7ba46fc2",
+    "writer": "w2",
+    "key_ref": "Kw2"
+   }
+  },
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MyJ9LCJkIjoiNDNiNDQ1MDg0OTI2YjEwY2QxYmQ5YzkyZjI5ODE4YzEyM2JiYjc4ZTA1YzMyZWQ0ZjEzOGY4MDBkMDdiMDBlMSJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6eyJwb2ludGVyIjoiL2QifX0sInJlc3VsdCI6Im5vdC1jb21wYXJhYmxlIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QtZnJvbS1ieXRlczp2MiJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImY4NTgxMjkwNDczZDgxZWEyN2JiZmFlZTE5ZjZiNmYyZWMyOGRhZmY4NWE4MjcyMDVmNDRhYjhkN2JhNDZmYzIifV0sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3MSJ9",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "63ca940ddcca583cd715cc0c9e53acb9629fe4643edc50ff37734883c89c3567",
+    "writer": "w1",
+    "key_ref": "Kw1"
+   }
+  },
+  {
+   "b64": "eyJtIjozLCJuIjowLCJvayI6dHJ1ZX0=",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z"
+  },
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MCJ9LCJkIjoiNDNiNDQ1MDg0OTI2YjEwY2QxYmQ5YzkyZjI5ODE4YzEyM2JiYjc4ZTA1YzMyZWQ0ZjEzOGY4MDBkMDdiMDBlMSJ9LCJjaGVjayI6eyJyZXN1bHQiOiJvayIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpqc29uLW9iamVjdDp2MSIsInNoYTI1NiI6IjQzYjQ0NTA4NDkyNmIxMGNkMWJkOWM5MmYyOTgxOGMxMjNiYmI3OGUwNWMzMmVkNGYxMzhmODAwZDA3YjAwZTEifV0sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3MiJ9",
+   "upper_time_bound": "x",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "23db9517301937bf27e25dd3c20947d2ebd9232fad8b38023cb5778aa1c7f9ae",
+    "writer": "w2",
+    "key_ref": "Kw2"
+   }
+  },
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0NCJ9LCJkIjoiNDNiNDQ1MDg0OTI2YjEwY2QxYmQ5YzkyZjI5ODE4YzEyM2JiYjc4ZTA1YzMyZWQ0ZjEzOGY4MDBkMDdiMDBlMSIsInJldHJhY3RzIjp0cnVlfSwiY2hlY2siOnsicmVzdWx0Ijoib2siLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiMjIxMmFiM2E2MDY3ODE3YjVmMzc4YzRjNjc3ZjdkOGNjYzQ3ZGU0YWM3MGJjMjU0NmM3N2JlNmYwOGEyNGIxMyJ9LHsiZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjIzZGI5NTE3MzAxOTM3YmYyN2UyNWRkM2MyMDk0N2QyZWJkOTIzMmZhZDhiMzgwMjNjYjU3NzhhYTFjN2Y5YWUifV0sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6IjIzZGI5NTE3MzAxOTM3YmYyN2UyNWRkM2MyMDk0N2QyZWJkOTIzMmZhZDhiMzgwMjNjYjU3NzhhYTFjN2Y5YWUiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6IncyIn0=",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "014ad366c2d70c03fc8dc991acc94b85c3aa7167bcf6608889af17821d4569fe",
+    "writer": "w2",
+    "key_ref": "Kw2"
+   }
+  }
+ ],
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "k"
+  ],
+  "formats": [
+   "verdict-record/2",
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:json-object:v1"
+  ],
+  "citation_depth": 2,
+  "inputs_from_evidence_only": true
+ },
+ "trust_anchors": {
+  "writers": {
+   "w1": [
+    "Kw1"
+   ],
+   "w2": [
+    "Kw2"
+   ]
+  }
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py",
+  "test_writer_key.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "cb6e88608662d5c12931f36dc4141e8d6a6ee0fcb360e083648ccb46f6fe0820"
+ }
+}

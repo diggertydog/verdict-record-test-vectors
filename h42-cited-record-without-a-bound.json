@@ -1,0 +1,39 @@
+{
+ "name": "h42-cited-record-without-a-bound",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The cited record passes its three steps, and it comes with no upper time bound: step 2 is NOT RUN.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiODI3MWFmNjI2OTlhZGYwNzE3Y2Y2YzQ2YmE4ZmUyNGRmZmE4NGZlNTA3M2Y4MzEwMjg2YjEzZTVjMGMxNGU2NiJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "4f887df948be5fd1e30a19e3d3ee9183a45d349c0af1f99b6016a481fd8c2e74",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNGM5NGQ0NmJhYWZhN2JmNjE0YTFjNzMxOTU2NGEzZmNmNDA2YjBiYmZjZjcxZDQ4NjVmM2EyODEyZmI2M2NkYyJ9XSwia2V5Ijoiay0wNzAxIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9"
+  },
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps",
+   "not_relied_on"
+  ],
+  "sha256": "e44ab64bac4f3d44d55093dc73309906ef1d654fc94fd279a9b8d3ffb842076c"
+ },
+ "decided_by": "Its bound is missing for a cited record, or is later than the bound of the record: NOT RUN."
+}

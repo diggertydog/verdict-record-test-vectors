@@ -1,0 +1,38 @@
+{
+ "name": "h94-tree-of-rfc-9162",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "Three leaves. The root is the one of RFC 9162. The record states \"root matches\": released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImxlYXZlcyI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9sZWF2ZXMifSwicm9vdCI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9yb290In19LCJyZXN1bHQiOiJyb290IG1hdGNoZXMiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTptZXJrbGUtcm9vdC1yZmM5MTYyOnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiOWVlYmYzMzcyNTkxNWVmNGRlNTg2NWI3MDk0ZmU5NDlhYzU5OGI3ODc0YTA1MGJhMWJkNzJlOGQwMTljZDgwYyJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "6b469a9bb6c4b85e74b02cfb25f385fea52e8316e84f790c159576f688de8ed5",
+ "evidence_items": [
+  {
+   "b64": "eyJsZWF2ZXMiOlsiYSIsImIiLCJjIl0sInJvb3QiOiIzNjY0MmU3M2MyNTQwYWIxMjFlM2E2YmY5NTQ1YjBhMjQ5ODJjZDgzMGViMTNkM2NkMTlkZTNjZTZjMDIxZWMxIn0="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "b7df6d9eb341104a3bc7ea1794d350c61bd402eb02258f3f3e99624e27660fb4"
+ },
+ "decided_by": "A rule that computes the hash of a tree names the construction of the tree.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

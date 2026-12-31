@@ -1,0 +1,42 @@
+{
+ "name": "y105",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6Mzc6MzEuOTQxMDUwWiIsImFjdG9yIjp7ImlkIjoiYS00ZTM3IiwibW9kZWwiOiJub25lLTVjOSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA2NjViZmNmOSJ9LCJuMSI6OTAsIm4yIjo1NCwiczEiOiI5MWY5ZmUzMyJ9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibjEiLCJ2YWx1ZSI6ImdvbmUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiLCJzaGEyNTYiOiIyMzY3YmU5NDY3ZmVkNTA1ZTM5ZjA3NTZkNDUxN2ZmODk0YTgwYTcwMTA1MzQyNGNkMGU4MjU5ZDgzNzBkNDQ3In0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiLCJzaGEyNTYiOiJjZjEyYzZhOTNiNDMwMjNiZThhMDI5YTdiNDk1NDI0MTI0ZWRhZmM2NzJmYjAxNDlhNzgwN2Q4YjZiNDExNmQ3In1dLCJrZXkiOiI2N2JhZDRmYWQ1YjU0OWEzZTFjNmZjZjhlN2UwZjU0NyIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub19hY2Nlc3MiLCJmaWVsZCI6ImYtMjg1NCIsInJlYXNvbiI6InItNzQ1NCJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXItMzQ5Mi5leGFtcGxlIn0=",
+ "record_sha256": "70dc7b5028f565bf2f3511ad77ac5df573be2b6b629b0492e13b325dbed0ef70",
+ "evidence_items": [
+  {
+   "b64": "WyJvayJdICAgICAgIA==",
+   "upper_time_bound": "2026-12-30T23:59:59.5+12:00"
+  },
+  {
+   "b64": "ewogIm9rIjogdHJ1ZSwKICJuIjogOTAsCiAibSI6IDAsCiAicyI6ICI5ZjcyZjkzMyIKfQ=="
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ed26c403c8b6a1ac1ee315483606ac102b05fd1292e46bb934af0e2af6342e35",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "5aaede853b76e9beee3f7926f8d1d8849e6722b629698d6a8dae2c22f645f0fc"
+ }
+}

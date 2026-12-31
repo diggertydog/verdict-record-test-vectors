@@ -13,8 +13,8 @@ Method vectors-answer-commitment/1 (the text a checker needs to reproduce a comm
        policy_members_not_used  the policy members the report names as not used, a list, or null.
        rule_ran                 what the report names as having run (-04 Section 1.3), a string, or null.
        retractions              (-06 Section 7.3, r01-r66) the retractions the report lists, each an object
-                                {state, relied_on, upper_time_bound, walk_stopped_at, walk_why, in_cycle}, sorted
-                                by their canonical form; null where no step ran (README, "Retraction cases").
+                                {state, relied_on, upper_time_bound}, sorted by their canonical form (from -07;
+                                in -06 also walk_stopped_at, walk_why and in_cycle); null where no step ran (README, "Retraction cases").
        differs_without_retraction  (-06 Section 7.4) how many pairs of adjacent held versions have results that
                                 differ where the later one does not retract, an integer; null where no step ran.
        revision_used            (-06 Section 4.4) the revision whose rules the checker used, as a document name.
@@ -63,16 +63,19 @@ METHOD = "vectors-answer-commitment/1"
 # Each set of cases: the files, the member that held the plain answer, the members moved to the reveal with it, and
 # how the fields are chosen from the plain answer.
 SETS = [
-    ("vectors", "[a-hr][0-9][0-9]-*.json", "expected", ()),
+    ("vectors", "[a-hjr][0-9][0-9]-*.json", "expected", ()),
     ("proposals", "proposals/p[0-9][0-9]-*.json", "expected_under_03", ("expected_under_02",)),
     ("mckenna-tier2-v2", "examples/mckenna-tier2-v2/cases/*.json", "expected", ()),
     ("pria-v2", "examples/pria-v2/cases/*.json", "expected", ()),
     ("effective-authority", "examples/effective-authority/cases/*.json", "expected", ()),
     ("blind", "blind/z[0-9][0-9][0-9].json", "expected", ("plan",)),
+    ("blind-07", "blind-07/[wy][0-9][0-9][0-9].json", "expected", ()),
     ("agent-authority-01", "examples/agent-authority-01/cases/*.json", "expected", ()),
+    ("agent-authority-02 blind", "examples/agent-authority-02/blind/x[0-9][0-9][0-9].json", "expected", ()),
+    ("agent-authority-02", "examples/agent-authority-02/cases/*.json", "expected", ()),
 ]
 OPTIONAL = ("body_inputs_read", "not_relied_on", "policy_members_not_used", "rule_ran", "retractions",
-            "differs_without_retraction", "revision_used")
+            "differs_without_retraction", "revision_used", "headline", "no_time_bound")
 
 
 def canonical(x):
@@ -123,7 +126,8 @@ def answer_of(rep, fields):
             "policy_members_not_used": rep.get("policy_members_not_used"),
             "rule_ran": (rep.get("rule_ran") or {}).get("ran"),
             "retractions": rep.get("retractions"), "differs_without_retraction": rep.get("differs_without_retraction"),
-            "revision_used": rep.get("revision_used")}
+            "revision_used": rep.get("revision_used"), "headline": rep.get("headline"),
+            "no_time_bound": rep.get("no_time_bound")}
     return {k: full[k] for k in fields}
 
 

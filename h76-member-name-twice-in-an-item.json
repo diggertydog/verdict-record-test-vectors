@@ -1,0 +1,38 @@
+{
+ "name": "h76-member-name-twice-in-an-item",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The item has the member n twice. The rule at-least-from-bytes:v2 reads the bytes itself, and its specification gives \"not-comparable\" for such an item: released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Iml0ZW0iOnsiZXZpZGVuY2UiOjB9fSwicmVzdWx0Ijoibm90LWNvbXBhcmFibGUiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdC1mcm9tLWJ5dGVzOnYyIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNDM5NTA5MDIwY2NmYmIyN2FjOTkyYjQ0MzQ3MDYwOGZkNWFkN2IwZDJlODAyODVjNDAzNWQ3MDQzMWExNjgzMSJ9XSwia2V5Ijoiay0wN2NkMWViNGM2Iiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "15c9d44c90c2804912c8d4d8e5c0832e137fbec4efc91e875f5e1d37f5eb9dc7",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjoxLCJuIjo3fQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "278acb7417ccc738a44091ef8f73b4e3f275d61117e2d17c5d9568ffb8accad2"
+ },
+ "decided_by": "A rule that reads the bytes of an item states how it reads a member name that occurs twice.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

@@ -43,6 +43,9 @@ ELSEWHERE = {
     ("examples/agent-authority-01/README.md", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
     ("examples/agent-authority-01/build.py", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
     ("examples/agent-authority-01/check.py", "draft-wright-agent-authority-record-01.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-02/README.md", "draft-wright-agent-authority-record-02.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-02/build.py", "draft-wright-agent-authority-record-02.txt"): (ARG, "the caller gives the path of the draft's text"),
+    ("examples/agent-authority-02/check.py", "draft-wright-agent-authority-record-02.txt"): (ARG, "the caller gives the path of the draft's text"),
     ("examples/agent-authority-01/held/agent_authority_01.py", "examples/agent-authority/held/agent_authority.py"): (ELS, "the -00 module, on branch agent-authority-final, named with it"),
     ("examples/payment-binding-01/check.py", "draft.txt"): (ARG, "the caller gives the path of the draft's text"),
     ("README.md", "verdict.py"): (ELS, "Laurent Lemonnier's checker, in dps-scitt-decision-layer, named with it"),
@@ -75,6 +78,7 @@ ELSEWHERE = {
     ("tools/appendix_gen.py", "DRAFT.xml"): (ARG, "the draft the caller builds or checks"),
     ("tools/appendix_gen.py", "DRAFT.txt"): (ARG, "the rendered draft the caller checks"),
     ("tools/appendix_gen.py", "../cites/gruszka-eval-receipt-v1-test-vectors.json"): (ELS, "the vector file of draft-gruszka-signed-evaluation-receipts-04, fetched from the URL the docstring gives and checked by size and SHA-256"),
+    ("examples/agent-authority-02/blind/README.md", "authority.txt"): (ELS, "the text file of draft-wright-agent-authority-record-02, which the IETF serves"),
     ("drafts/README.md", "../vrtv-03/run_all.py"): (OUT, "the worktree the line before creates"),
     ("gen05.py", "1.0.0.py"): (OUT, "a line break inside held/impl/at_least-1.0.0.py, which exists"),
 }
@@ -208,8 +212,8 @@ def draft_problems(xml_path, root=HERE, at="HEAD"):
     for tag in sorted(set(re.findall(r"\btag (draft-wright-verdict-record-\d\d)\b", text))):
         rows.append(("tag", tag, _ref_ok("refs/tags/" + tag, root), "a tag of this repository"))
     tree = set(_git("ls-tree", "-r", "--name-only", at, root=root).stdout.split())
-    vnames = {os.path.basename(f).split("-")[0]: f for f in tree if re.match(r"(proposals/)?[a-hp]\d\d-", f)}
-    for v in sorted(set(re.findall(r"\b([a-h]\d\d|p\d\d)\b", text))):
+    vnames = {os.path.basename(f).split("-")[0]: f for f in tree if re.match(r"(proposals/)?[a-hjp]\d\d-", f)}
+    for v in sorted(set(re.findall(r"\b([a-hj]\d\d|p\d\d)\b", text))):
         rows.append(("vector", v, v in vnames, vnames.get(v, "no vector file of that name at %s" % at)))
     # A path inside a URL of another repository or host is that repository's, not a pointer into this one
     #: such URLs are taken out of the text before the path scan; URLs into this repository stay.

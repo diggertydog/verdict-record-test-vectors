@@ -1,7 +1,7 @@
 {
   "name": "r10-walk-reaches-two-versions-back",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "A3 retracts and supersedes A2, which supersedes A1. The walk of A3 reaches A2 and A1, so A3 retracts A1: held.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "A3 retracts and supersedes A2, which supersedes A1. A1 has a lower version, so A3 retracts A1: held.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -61,7 +61,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "85d9e77ce58634efcdde75ec1f8fe2a4c99fb6b124b587d0b23eceee2ddc6aa3"
+    "sha256": "fb3d09cc6bb1407b1e81616688126a10cc27ca663d40963a59f2a32342450b49"
   },
   "hold": [
     "test_writer_key.py"
@@ -100,5 +100,5 @@
       ]
     }
   },
-  "decided_by": "A retraction retracts each earlier version that its walk reaches."
+  "decided_by": "A retraction retracts each version that the checker holds with the same writer, kind and key, and a lower version."
 }

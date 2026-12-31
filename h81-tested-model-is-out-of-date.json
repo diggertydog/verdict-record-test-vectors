@@ -1,0 +1,41 @@
+{
+ "name": "h81-tested-model-is-out-of-date",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The model in use is a later build: released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1vZGVsX2luX3VzZSI6eyJldmlkZW5jZSI6MSwicG9pbnRlciI6Ii9tb2RlbCJ9LCJwcm9tcHRfaW5fdXNlIjp7ImV2aWRlbmNlIjoxLCJwb2ludGVyIjoiL3Byb21wdCJ9LCJ0ZXN0ZWRfbW9kZWwiOnsiZXZpZGVuY2UiOjAsInBvaW50ZXIiOiIvbW9kZWwifSwidGVzdGVkX3Byb21wdCI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9wcm9tcHQifX0sInJlc3VsdCI6Im91dCBvZiBkYXRlIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6dGVzdGVkLWlzLWluLXVzZTp2MSJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImVmOWEwNmIxNWUxMjRjNjNiY2E1NDczNTczN2M2MTZkMWUxZmZiNjFhMjU1ZGI1ZGZiNjM2M2E1OTU1MTg5YjMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiIyNDAzOTMxZjFiMjcyNDE3YzdmOTBmMjM3Y2Y0NWRlOWU0OTQ2YmZmNjkwYjUyNWI2ZDlhYWJlNWMxMzlkY2M5In1dLCJrZXkiOiJrLTA3MDAiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJ3aG8gc2V0IHRoZSBzbWFsbGVyIG51bWJlciIsInJlYXNvbiI6IlRoZSBydWxlIGNvbXBhcmVzIHR3byBudW1iZXJzLiJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJhc3Nlc3Nvci5leGFtcGxlIn0=",
+ "record_sha256": "9bc3a0835a100bb7baf29d2aaa332d386f3d08e8b0244d7725bf6556edb9c003",
+ "evidence_items": [
+  {
+   "b64": "eyJtb2RlbCI6IjQyZmQ1YTgyYzg2MzM0NDA2YWNlYzk2ODk2NjQ5YzU5ZTNjYWYyYTAwMzZiMDBlZjI4MDkxOGQ3MmZhOWQ3NWIiLCJwcm9tcHQiOiI3ZTViOGFkNTY0MjJlNThiY2E4YzgyNzJhNjJhYjMyYmIyNzIxZmM3MmQwYTEzZTc2NWExNzVjMDI4NDMyMDY5In0="
+  },
+  {
+   "b64": "eyJtb2RlbCI6IjU1MDdiNmJiZGI5OTg5ZmNjMWNlMzE1ZDgzYjVmNmNjZDk1ODMwZDhkZGQwMjY3NmNlODFmNzIxNjE2NmM2Y2YiLCJwcm9tcHQiOiI3ZTViOGFkNTY0MjJlNThiY2E4YzgyNzJhNjJhYjMyYmIyNzIxZmM3MmQwYTEzZTc2NWExNzVjMDI4NDMyMDY5Iiwic2VlbiI6ImluIHVzZSJ9"
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "a5868b21bf918fc92256497f90d73a8b10fba2b8ac81c11fa9e6e046bc41c52e"
+ },
+ "decided_by": "A rule can compare the digest of the model or prompt that was tested with the digest of the one in use.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

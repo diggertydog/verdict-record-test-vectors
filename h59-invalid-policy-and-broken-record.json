@@ -1,0 +1,24 @@
+{
+ "name": "h59-invalid-policy-and-broken-record",
+ "section": "draft-wright-verdict-record-07 Section 4.5",
+ "description": "The policy has no member formats, and the bytes of the record are not JSON: no verdict.",
+ "record_b64": "eyJ2Ijo=",
+ "record_sha256": "847789175f1d670772512c1ce32cff5fa290bf6a02ba56577665e56c5144431a",
+ "evidence_items": [],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [],
+  "citation_depth": 0
+ },
+ "policy_sha256": "c79dc57c96b633a2c96844e20272c5132b97e9a16662844e9a6691e3ae797a4f",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "186fde0ac506dc0cded57a4d78f4c54b62f5a6eea409e9ee1e120d15ca4b2f20"
+ },
+ "decided_by": "The checker tests the policy first."
+}

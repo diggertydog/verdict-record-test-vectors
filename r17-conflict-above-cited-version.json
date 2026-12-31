@@ -1,7 +1,7 @@
 {
   "name": "r17-conflict-above-cited-version",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "A3 retracts A2. The checker holds two versions 2. The walk of A3 steps to neither. C cites A1, a version below them: step 2 is NOT RUN, naming both: held.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "A3 retracts. The checker holds two versions 2. C cites A1, a version below them. A3 retracts all three: held.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -71,7 +71,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "80f865717fa9cec8bc0880f850142ebd6a790aace0191fef9115863cac3b5210"
+    "sha256": "fa41e7156f5eb42fbecb7d1aed042b32a9805d634b94e974276a02a632cebf80"
   },
   "hold": [
     "test_writer_key.py"
@@ -110,5 +110,5 @@
       ]
     }
   },
-  "decided_by": "The same holds for each such citation of a lower version with that writer, kind and key."
+  "decided_by": "A retraction retracts each version that the checker holds with the same writer, kind and key, and a lower version."
 }

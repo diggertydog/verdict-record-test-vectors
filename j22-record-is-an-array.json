@@ -1,0 +1,31 @@
+{
+ "name": "j22-record-is-an-array",
+ "section": "draft-wright-verdict-record-07 Section 2.1",
+ "description": "The bytes are a JSON array, and not an object: refused before any step.",
+ "record_b64": "W10=",
+ "record_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "evidence_items": [],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "c96b1a898fcfdfa6a6cf05f22e839b338639c8d088f28e772913971002495c3e"
+ },
+ "decided_by": "A verdict record is a JSON object in canonical form."
+}

@@ -1,7 +1,7 @@
 {
   "name": "r55-signal-walk-does-not-reach",
-  "section": "draft-wright-payment-verdict-intent-01 Section 3.9",
-  "description": "S2 has retracts true but another key. Its walk does not reach S1, so it is no withdrawal signal: released.",
+  "section": "draft-wright-payment-verdict-intent-02 Section 3.9",
+  "description": "S2 has retracts true but another key. It does not retract S1, so it is no withdrawal signal: released.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjUzNDQzNWRhMzMzZDM3OTk5M2Q5NzgxODkxOTU5OTkwYWRjMGIzYTk0NGZlODYzYzEyNzk0MDA2N2MxMDkzN2YifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJiNjUyZDM1MTBlMWVlMWZkMDFmNzI1MmJhNGM1OWYzMiIsImtpbmQiOiJwYXltZW50LXJlY29yZCIsIm5vdF9jaGVja2VkIjpbXSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJwYXllci5leGFtcGxlIn0=",
   "record_sha256": "f30db9bf87996fd19cedd8aa1164700aab591ef89dd547169828a8a8ae2f5d99",
   "evidence_items": [
@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "355a9fb3ac5a1c6d078fb13748005761a2d81a9ceb97b6cc92ca0422d67048c4"
+    "sha256": "65ce8ad2af178c609a03cd2fc1815d7f042364a1c680e8cfe710b2674dae6ed3"
   },
   "hold": [
     "test_writer_key.py"
@@ -90,5 +90,5 @@
       ]
     }
   },
-  "decided_by": "Its walk reaches the settling record"
+  "decided_by": "It retracts the settling record"
 }

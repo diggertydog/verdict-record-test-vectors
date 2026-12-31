@@ -1,7 +1,7 @@
 {
   "name": "r51-version-on-walk-withheld",
-  "section": "draft-wright-verdict-record-06 Section 7.3",
-  "description": "A3 retracts A2, which supersedes A1. A2 is not presented. The walk of A3 cannot step, so C's citation of A1 PASSes: released. The report lists no retraction, because nothing shows that A3 reaches A1.",
+  "section": "draft-wright-verdict-record-07 Section 7.3",
+  "description": "A3 retracts, and it supersedes A2, which supersedes A1. A2 is not presented. A3 retracts A1 all the same: step 2 is NOT RUN. In -06 the record was released, so somebody who left out A2 could stop the retraction.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "28878fca8f2c76c98e3304593495dc6a15a1b300d474c2d798fc526f20a3d2f6"
+    "sha256": "0e2ff6d7b40af6082a3f092a9e28ae170d4c833034bf2cfef8d20d389644e8fb"
   },
   "hold": [
     "test_writer_key.py"
@@ -90,5 +90,6 @@
       ]
     }
   },
-  "decided_by": "It can also withhold bytes that the checker needs to rely on one."
+  "decided_by": "Nothing else decides this: not its evidence, its time bound, a version between, or another retraction.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

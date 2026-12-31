@@ -1,0 +1,84 @@
+{
+ "name": "w178",
+ "record_b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MyJ9LCJkIjoiMTQwYmVkYmY5YzNmNmQ1NmE5ODQ2ZDJiYTcwODg3OTg2ODNmNGRhMGMyNDgyMzEzMzZlNmEwNTY3OWU0ZmRmZSIsInJldHJhY3RzIjp0cnVlfSwiY2hlY2siOnsicmVzdWx0Ijoib2siLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiMWRmMTJjYmQyYzAxYTE1N2VmMDFlZGY0YTBkNThhOWExZTA4NzI5MmY1MzU5ZGVlOWE4MjEyYjMwN2RhYjZiOCJ9XSwia2V5IjoiYSIsImtpbmQiOiJrIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjoiMWRmMTJjYmQyYzAxYTE1N2VmMDFlZGY0YTBkNThhOWExZTA4NzI5MmY1MzU5ZGVlOWE4MjEyYjMwN2RhYjZiOCIsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6Miwid3JpdGVyIjoidzEifQ==",
+ "record_sha256": "d8e9e1e819ec28f09cf28faef5ab50047b000fde6cbddd94fe6ef74e9672944f",
+ "evidence_items": [
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MSJ9LCJkIjoiZGFmMDExODQ5OWExYTIyMzZmODRiMTFmOTgxZmExOTMzODAwMTk1MjY0MTA0Y2NlYWM2YjdlNWU3YzBhZDZjMiIsInJldHJhY3RzIjp0cnVlfSwiY2hlY2siOnsicmVzdWx0Ijoib2siLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiLCJzaGEyNTYiOiJkYWYwMTE4NDk5YTFhMjIzNmY4NGIxMWY5ODFmYTE5MzM4MDAxOTUyNjQxMDRjY2VhYzZiN2U1ZTdjMGFkNmMyIn1dLCJrZXkiOiJiIiwia2luZCI6ImsiLCJub3RfY2hlY2tlZCI6W10sInN1cGVyc2VkZXMiOiI0OGRkZDQ0ZjYyOTYwZDI4MTQ2M2I0MWQzZDY3YmY0Yzg5YzBkNzhkM2IyNDZjYmQ2YzliZGNiMGM5ODBhZWQyIiwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoyLCJ3cml0ZXIiOiJ3MSJ9",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "d94d3ec9a374a147cee30965ce4822b1263ef6359b4f17eeba55f4c7e2d8de32",
+    "writer": "w1",
+    "key_ref": "Kw1"
+   }
+  },
+  {
+   "b64": "eyJtIjoyLCJuIjo0LCJvayI6dHJ1ZX0=",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z"
+  },
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MiJ9LCJkIjoiZGFmMDExODQ5OWExYTIyMzZmODRiMTFmOTgxZmExOTMzODAwMTk1MjY0MTA0Y2NlYWM2YjdlNWU3YzBhZDZjMiJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6eyJldmlkZW5jZSI6IjQ4ZGRkNDRmNjI5NjBkMjgxNDYzYjQxZDNkNjdiZjRjODljMGQ3OGQzYjI0NmNiZDZjOWJkY2IwYzk4MGFlZDIifX0sInJlc3VsdCI6ImZhaWwiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdC1mcm9tLWJ5dGVzOnYyIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiNDhkZGQ0NGY2Mjk2MGQyODE0NjNiNDFkM2Q2N2JmNGM4OWMwZDc4ZDNiMjQ2Y2JkNmM5YmRjYjBjOTgwYWVkMiJ9LHsiZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQ5NGQzZWM5YTM3NGExNDdjZWUzMDk2NWNlNDgyMmIxMjYzZWY2MzU5YjRmMTdlZWJhNTVmNGM3ZTJkOGRlMzIifV0sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3MSJ9",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "1df12cbd2c01a157ef01edf4a0d58a9a1e087292f5359dee9a8212b307dab6b8",
+    "writer": "w1",
+    "key_ref": "Kw1"
+   }
+  },
+  {
+   "b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0MCJ9LCJkIjoiZGFmMDExODQ5OWExYTIyMzZmODRiMTFmOTgxZmExOTMzODAwMTk1MjY0MTA0Y2NlYWM2YjdlNWU3YzBhZDZjMiJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6eyJldmlkZW5jZSI6ImRhZjAxMTg0OTlhMWEyMjM2Zjg0YjExZjk4MWZhMTkzMzgwMDE5NTI2NDEwNGNjZWFjNmI3ZTVlN2MwYWQ2YzIifX0sInJlc3VsdCI6Im5vdC1jb21wYXJhYmxlIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QtZnJvbS1ieXRlczp2MiJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Ompzb24tb2JqZWN0OnYxIiwic2hhMjU2IjoiZGFmMDExODQ5OWExYTIyMzZmODRiMTFmOTgxZmExOTMzODAwMTk1MjY0MTA0Y2NlYWM2YjdlNWU3YzBhZDZjMiJ9XSwia2V5IjoiYiIsImtpbmQiOiJrIiwibm90X2NoZWNrZWQiOltdLCJzdXBlcnNlZGVzIjpudWxsLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6IncxIn0=",
+   "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "48ddd44f62960d281463b41d3d67bf4c89c0d78d3b246cbd6c9bdcb0c980aed2",
+    "writer": "w1",
+    "key_ref": "Kw1"
+   }
+  }
+ ],
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "k"
+  ],
+  "formats": [
+   "verdict-record/2",
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:json-object:v1"
+  ],
+  "citation_depth": 1,
+  "inputs_from_evidence_only": true
+ },
+ "container": {
+  "kind": "test-writer-key",
+  "record_sha256": "d8e9e1e819ec28f09cf28faef5ab50047b000fde6cbddd94fe6ef74e9672944f",
+  "writer": "w1",
+  "key_ref": "Kw1"
+ },
+ "trust_anchors": {
+  "writers": {
+   "w1": [
+    "Kw1"
+   ],
+   "w2": [
+    "Kw2"
+   ]
+  }
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py",
+  "test_writer_key.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "e550a4b9111a8eb4388617732c71a4d36bcc7f66c430186fc1b5eb85db07170a"
+ }
+}

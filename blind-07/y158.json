@@ -1,0 +1,42 @@
+{
+ "name": "y158",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MDk6MTYuODI0MjU3WiIsImFjdG9yIjp7ImlkIjoiYS1mNDRhIiwibW9kZWwiOiJub25lLTc5OCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA2NGIyYWVlYSJ9LCJuMSI6NzcsIm4yIjoxLCJzMSI6IjVmNDU2ODEwIn0sImNoZWNrIjp7ImlucHV0cyI6eyJpdGVtIjp7ImV2aWRlbmNlIjoxfX0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdC1mcm9tLWJ5dGVzOnYyIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiNjQzZWZkMTJjMTZjMTE4YzhjYzc2Nzc3OTBmMjYzMDZiN2ViYzQ3MjU3NGFjNjg3M2I0ZDk5ZmNhNWU3OTM3YiJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Ompzb24tb2JqZWN0OnYxIiwic2hhMjU2IjoiZmUwMjgxYzA2Y2M3ZWFmOWUyYzE0ZThmNzg4ZDFjYjM2ODVlMDYwOTNkMWVkOWQxOGViYjBlNTNlMTg1Y2ZiMyJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Ompzb24tb2JqZWN0OnYxIiwic2hhMjU2IjoiZWFhMzFmMzc4MGQzYjRlZTYwZmQzMTJlY2JkYzFjNjNiNjNiM2M5ZTcxYTE0YjE0NDBhYTdkNzliZTZjZmE1NiJ9XSwia2V5IjoiYjViOTg3MWQ1YWVkZTc3OWJiZWJiMzQxODY1Y2MwM2YiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci0yMjE4LmV4YW1wbGUifQ==",
+ "record_sha256": "624bfe5251d409606de4b17d4411b11eef0dfe20f80ebafd5e8f294f2c1a9ef3",
+ "evidence_items": [
+  {
+   "b64": "aW5uZXIgZWQ1MzNmODM=",
+   "upper_time_bound": "2026-12-30T11:59:59.99999999999Z"
+  },
+  {
+   "b64": "WyJvayJdICAgICA="
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 1
+ },
+ "policy_sha256": "9e921b9da9a24e119aad1fcf8f840219d5a4fcf471bfa5abe805a0e2eef96b70",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "0bf8424f9777788dd4ad6f8e34bb15decc4decf76689a0bd3fdd261a5dc5b749"
+ }
+}

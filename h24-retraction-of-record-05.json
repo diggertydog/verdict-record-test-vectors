@@ -1,7 +1,7 @@
 {
   "name": "h24-retraction-of-record-05",
-  "section": "draft-wright-verdict-record-06 Sections 4.2 and 7.1",
-  "description": "A1 is written to -05. The checker also implements -05, and holds A2, a retraction of -06 whose supersedes names A1. No walk reaches A1, so A2 does not retract it: released by the rules of -05.",
+  "section": "draft-wright-verdict-record-07 Sections 4.2 and 7.1",
+  "description": "A1 is written to -05. The checker also implements -05, and holds A2, a retraction of -07 whose supersedes names A1. A1 is a record of an earlier revision, so A2 does not retract it: released by the rules of -05.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6NX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifV0sImtleSI6ImstYSIsImtpbmQiOiJjaGVjay1ydW4iLCJ2IjoidmVyZGljdC1yZWNvcmQvMSIsInZlcnNpb24iOjEsIndyaXRlciI6IndyaXRlci5leGFtcGxlIn0=",
   "record_sha256": "501f6a265a7f9be865565aed1fc155e11cdb6e4a250fe78995019c74726910f9",
   "evidence_items": [
@@ -74,7 +74,7 @@
     "writer": "writer.example",
     "key_ref": "key-w"
   },
-  "decided_by": "so no walk reaches it and no retraction retracts it.",
+  "decided_by": "so no retraction retracts it.",
   "revisions_held": [
     "verdict-record/1"
   ],

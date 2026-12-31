@@ -1,0 +1,580 @@
+{
+ "about": "For each rule of this repository: two runs that differ in one fact and give two results, or why there are none. tools/one_fact.py reads this file and tests it. It holds no answer of a case.",
+ "rules": [
+  {
+   "rule": "urn:example:effective-authority:rule:chain-in-force-at-action:v1",
+   "good": [
+    "effective"
+   ],
+   "pair": {
+    "case": "examples/effective-authority/cases/ea01-revoked-before-action.json",
+    "change": "input parent_digest: \"1336337e88adc67853b80b4998363210dc5c0797cc7b7c722128cecc56a, then \"0336337e88adc67853b80b4998363210dc5c0797cc7b7c722128cecc56a"
+   }
+  },
+  {
+   "rule": "urn:example:lemonnier:rule:reference-names-its-digest-rule:v1",
+   "good": [
+    "match"
+   ],
+   "pair": {
+    "case": "examples/pria-v2/cases/control-stated-result-wrong.json",
+    "change": "input digest_rule: \"to-be-signed\", then \"to-be-signedx\""
+   }
+  },
+  {
+   "rule": "urn:example:mckenna:rule:conduct-within-certifier-policy:v2",
+   "good": [
+    {
+     "outcome": "within_policy"
+    }
+   ],
+   "pair": {
+    "case": "examples/mckenna-tier2-v2/cases/t2-01-within-policy.json",
+    "change": "input ceiling: 50, then 0"
+   },
+   "weaker_and_better": [
+    {
+     "taken_away": "input overload_events/N taken away",
+     "why": "The rule judges each overload event that the input lists. It cannot see an event that the input leaves out."
+    },
+    {
+     "taken_away": "input overload_events/N/reaction_s taken away",
+     "why": "KNOWN LIMIT. An event with no reaction_s counts as a reaction of 0 s. The README of the example states this reading, because the source does not say what an absent member means."
+    },
+    {
+     "taken_away": "input overload_events/N/rerouted taken away",
+     "why": "KNOWN LIMIT. An event with no rerouted counts as one that was not rerouted. The source does not say what an absent member means."
+    }
+   ]
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:act-within-limit:v1",
+   "good": [
+    "allowed"
+   ],
+   "pair": {
+    "case": "h93-a-refused-act-on-record.json",
+    "change": "input amount_minor: 99900000, then 0"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:as-approved-ordered:v1",
+   "good": [
+    "as approved"
+   ],
+   "pair": {
+    "case": "g88-order-shown-not-as-approved.json",
+    "change": "the item of receipt, approval_sha256: \"b154b454ddcae63455465d2c1cee2d06b8e29d2d91c928700905d2d2032, then \"0154b454ddcae63455465d2c1cee2d06b8e29d2d91c928700905d2d2032"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:at-least",
+   "good": [
+    "pass"
+   ],
+   "pair": {
+    "case": "a01-baseline-released.json",
+    "change": "input min: 5, then 501"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:at-least-binary64",
+   "good": [
+    "pass"
+   ],
+   "pair": {
+    "case": "g50-number-read-binary64.json",
+    "change": "input min: 9007199254740993, then 9007199254740994"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:at-least-from-bytes",
+   "good": [
+    "pass"
+   ],
+   "pair": {
+    "case": "g51-number-read-by-the-rule-from-bytes.json",
+    "change": "the item of item, m: 9007199254740993, then 9007199254740992"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:at-least-from-bytes:v2",
+   "good": [
+    "pass"
+   ],
+   "pair": {
+    "case": "blind-07/w056.json",
+    "change": "the item of item, m: 3, then 301"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:at-least;",
+   "good": [
+    "pass"
+   ],
+   "pair": {
+    "case": "g52-rule-binds-implementation-held.json",
+    "change": "input min: 5, then 501"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:criteria-before-start:v1",
+   "good": [
+    "criteria existed before the start was written"
+   ],
+   "pair": {
+    "case": "h89-criteria-fixed-first.json",
+    "change": "input criteria: \"e8c9474985dd780bfb0a291b255b710c8c5e6fc5544ceae0e320f6a866d, then \"08c9474985dd780bfb0a291b255b710c8c5e6fc5544ceae0e320f6a866d"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:decision-on-opened-input:v1",
+   "good": [
+    "the decision follows the policy"
+   ],
+   "pair": {
+    "case": "h96-bank-decision-with-one-input-opened.json",
+    "change": "the item of decision, decision: \"declined\", then \"declinedx\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:delivered-in-time:v1",
+   "good": [
+    "delivered in time"
+   ],
+   "pair": {
+    "case": "h29-receipt-missing.json",
+    "change": "input deadline: \"2026-10-31T12:00:00Z\", then \"2026-10-31T12:00:00Zx\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:distinct-sources:v1",
+   "pair": {
+    "case": "h84-five-documents-two-sources.json",
+    "change": "the item of doc_1, source: \"wire.example\", then \"wire.examplex\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:echo:v1",
+   "pair": {
+    "case": "d10-rule-result-string-held-released.json",
+    "change": "input value: \"held\", then \"heldx\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:equals",
+   "good": [
+    "equal"
+   ],
+   "pair": {
+    "case": "g02-bound-digest-released.json",
+    "change": "input a: \"c04b1811ffad89de0c177a11f1a61aa33d8985f7319d2d5ea332a95c45c, then \"004b1811ffad89de0c177a11f1a61aa33d8985f7319d2d5ea332a95c45c"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:fact-apart-from-law:v1",
+   "good": [
+    {
+     "fact": "paid by the due date"
+    }
+   ],
+   "pair": {
+    "case": "h86-a-fact-and-no-question-of-law.json",
+    "change": "input due_on: \"2026-10-01\", then \"2026-10-01x\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:hop-continuity-attenuation:v1",
+   "good": [
+    "attenuated_and_linked"
+   ],
+   "pair": {
+    "case": "h01-a2-hops-without-signature-released.json",
+    "change": "input child_scopes/0: \"mcp:tool:erp.ledger.read\", then \"mcp:tool:erp.ledger.readx\""
+   },
+   "weaker_and_better": [
+    {
+     "taken_away": "input child_scopes/N taken away",
+     "why": "The scope that was too wide is gone from the list. The rule reads the signed hop, so only its signer can take it out."
+    }
+   ]
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:merchant-case:v1",
+   "good": [
+    "complies"
+   ],
+   "pair": {
+    "case": "d06-rule-result-question-open-released.json",
+    "change": "input case/cited/0: \"receipt\", then \"receiptx\""
+   },
+   "weaker_and_better": [
+    {
+     "taken_away": "input case/owed/N taken away",
+     "why": "The case lists what is owed. With one entry gone, the rule cannot see that a duty is missing. The rule reads the list as complete."
+    }
+   ]
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:merkle-root-rfc9162:v1",
+   "good": [
+    "root matches"
+   ],
+   "pair": {
+    "case": "h94-tree-of-rfc-9162.json",
+    "change": "input leaves/0: \"a\", then \"ax\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:parses-as-json:v1",
+   "good": [
+    "parses"
+   ],
+   "pair": {
+    "case": "h83-broken-package-cited-as-bytes.json",
+    "change": "input item: \"a79e0b36bd82c3871b556ad50d0a20ed7ae36ad19dd7a4ea77c1f4fa863, then \"079e0b36bd82c3871b556ad50d0a20ed7ae36ad19dd7a4ea77c1f4fa863"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:response-closes-attempt:v1",
+   "good": [
+    "current_attempt"
+   ],
+   "pair": {
+    "case": "contributions/lemonnier-late-response-05/vectors/lr-01-fresh.json",
+    "change": "input attempts/1/id: \"T2\", then \"T2x\""
+   },
+   "weaker_and_better": [
+    {
+     "taken_away": "input attempts/N taken away",
+     "why": "With one attempt gone from the list, only the current one matches. The README of the contribution says that the result does not show that the list is complete."
+    },
+    {
+     "taken_away": "input response/attempt taken away",
+     "why": "A response that names no attempt can match the current one by its request digest alone. The rule states this: it compares the name only where the response has one."
+    }
+   ]
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:statements-compared:v1",
+   "good": [
+    "compatible"
+   ],
+   "pair": {
+    "case": "h87-statements-that-agree.json",
+    "change": "the item of a, person: \"p-1\", then \"p-1x\""
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:status-as-stated:v1",
+   "pair": {
+    "case": "h92-status-that-the-item-does-not-state.json",
+    "change": "input item: \"c37a868a4beb7f55fadc3b35dbe6b68e327e58cd2c8ec4baf48c6ef7c41, then \"037a868a4beb7f55fadc3b35dbe6b68e327e58cd2c8ec4baf48c6ef7c41"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:tested-is-in-use:v1",
+   "good": [
+    "holds"
+   ],
+   "pair": {
+    "case": "h80-tested-model-is-in-use.json",
+    "change": "input model_in_use: \"42fd5a82c86334406acec96896649c59e3caf2a0036b00ef280918d72fa, then \"02fd5a82c86334406acec96896649c59e3caf2a0036b00ef280918d72fa"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:tries-and-failures:v1",
+   "pair": {
+    "case": "h78-tries-and-failures.json",
+    "change": "input tries/0: \"fail\", then \"pass\""
+   },
+   "fewer_is_better": "failures",
+   "weaker_and_better": [
+    {
+     "taken_away": "input tries/N taken away",
+     "why": "A failed try that nobody states is not counted. The README says that the result does not show that every try was stated."
+    }
+   ]
+  },
+  {
+   "rule": "the authority rule (agent-authority-record)",
+   "good": [
+    "within_authority"
+   ],
+   "pair": {
+    "cases": [
+     "examples/agent-authority-02/cases/bc19-total-one-act-left-out.json",
+     "examples/agent-authority-02/cases/bc21-total-all-acts-listed.json"
+    ],
+    "change": "one earlier act is left out of the relying party's list"
+   }
+  },
+  {
+   "rule": "the acts-statement rule (agent-authority-record)",
+   "lacking": "Each revision has one case for it, and its items are signed."
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:act-within-fixed-limit;",
+   "good": [
+    "allowed"
+   ],
+   "pair": {
+    "direct": {
+     "module": "held/rules_07.py",
+     "one": {
+      "amount_minor": 100000000
+     },
+     "other": {
+      "amount_minor": 100000001
+     }
+    },
+    "change": "the amount goes from the limit to one more"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:stops-at-its-limit:v1",
+   "lacking": "The rule gives no result on any input. It stands for software that reaches a limit."
+  },
+  {
+   "rule": "judgement",
+   "lacking": "No rule can run again. The state does not depend on what the evidence says."
+  },
+  {
+   "rule": "a rule that no checker holds",
+   "lacking": "The names stand for a rule whose specification is not held. There is nothing to run."
+  },
+  {
+   "rule": "https://github.com/zerohourzulu/irontrellis/tree/a2c487f6cd3afee2e35c7f7f1b64c9d966bf8387/conformance#authorization",
+   "lacking": "The reference checker holds no module for it."
+  },
+  {
+   "rule": "ni:///sha-256;SMOSspjiCkpq3Zf_yxKxJMshT77uESpnATzA49u3PvE",
+   "lacking": "The rule of examples/verdict-record-cites-V1-good. This tool does not run it. The run.py of that folder changes one fact at a time."
+  },
+  {
+   "rule": "urn:sencor:verdict-record:rule:figure-reliance:1",
+   "lacking": "Its records in scitt-composition need evidence that a run fetches."
+  },
+  {
+   "rule": "urn:sencor:rule:landing-gate:1",
+   "lacking": "No public case names it."
+  },
+  {
+   "rule": "executed-as-approved:v1 (held/dps_007f8c9.py)",
+   "lacking": "It needs a checkout of the Decision Provenance Standard, which this repository does not hold."
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:checks-ran:v1",
+   "pair": {
+    "case": "j62-six-of-227-checks-ran.json",
+    "change": "the item of list, checks/0 taken away"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:shown-approved-done:v1",
+   "good": [
+    {
+     "changed_by_person": [],
+     "changed_in_act": []
+    }
+   ],
+   "pair": {
+    "case": "j59-a-wrong-amount-shown-and-approved.json",
+    "change": "the item of act, terms/amount_minor taken away"
+   }
+  },
+  {
+   "rule": "urn:example:verdict-record:rule:terms-as-approved:v1",
+   "good": [
+    {
+     "changed": []
+    }
+   ],
+   "pair": {
+    "case": "j56-a-charge-added-after-the-approval.json",
+    "change": "the item of act, terms/charges taken away"
+   },
+   "weaker_and_better": [
+    {
+     "taken_away": "the item of act, terms/charges taken away",
+     "why": "The record of the act that leaves out its own charge shows no charge. A term that an item leaves out cannot be compared. The README says that the rule reads no member but the terms and the digest that shows the order."
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "item",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "upper_time_bound",
+   "from": "held",
+   "to": "released",
+   "why": "KNOWN LIMIT. An item with a bound that is too late, or that names no instant, is not relied on. The same item with no bound is relied on. Section 4.3 states both. The report member no_time_bound names an item that has no bound."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "upper_time_bound",
+   "from": "refused",
+   "to": "released",
+   "why": "KNOWN LIMIT. An item with a bound that is too late, or that names no instant, is not relied on. The same item with no bound is relied on. Section 4.3 states both. The report member no_time_bound names an item that has no bound."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "upper_time_bound",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "another item",
+   "part": "item",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "an item that a retraction cites",
+   "part": "item",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "item",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "upper_time_bound",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "container",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "a retraction",
+   "part": "item",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "a retraction",
+   "part": "container",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "a retraction",
+   "part": "upper_time_bound",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "an item that a retraction cites",
+   "part": "item",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "an item that a retraction cites",
+   "part": "upper_time_bound",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "container",
+   "from": "held",
+   "to": "released",
+   "why": "Without a container, the case states that nobody tested the key of the cited record. The headline of a case with no container says so for the record itself. A checker that follows Section 3 tests the container of a cited record."
+  },
+  {
+   "taken_away_from": "a retraction",
+   "part": "item",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "a retraction",
+   "part": "upper_time_bound",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "item",
+   "from": "refused",
+   "to": "released",
+   "why": "KNOWN LIMIT. An item with a bound that is too late, or that names no instant, is not relied on. The same item with no bound is relied on. Section 4.3 states both. The report member no_time_bound names an item that has no bound."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "item",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "upper_time_bound",
+   "from": "held",
+   "to": "released",
+   "why": "The container of a retraction shows its writer. Without the retraction or its container, the checker does not rely on it. The checker cannot know of a retraction that it does not hold (Section 7.3)."
+  },
+  {
+   "taken_away_from": "an item that the record cites",
+   "part": "container",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "a version between a retraction and the version that it retracts",
+   "part": "container",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "an item that a retraction cites",
+   "part": "container",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  },
+  {
+   "taken_away_from": "an item that a retraction cites",
+   "part": "upper_time_bound",
+   "from": "refused",
+   "to": "held",
+   "why": "With the item or its bound, a test FAILs. Without it, the same test has nothing to read, so the step is NOT RUN. The record is held, and it is not released."
+  }
+ ],
+ "records_about": "Each entry is a move of a state that the tool finds when it takes one thing away from a case: an item that is held, its container or its bound.",
+ "lists_left_short": {
+  "out of form": "KNOWN LIMIT. An item that is out of form gives undecided:wrong_item. An issuer that leaves it out of the item_list avoids this. Section 7 of the authority draft states it.",
+  "a wrong clock": "KNOWN LIMIT. Two times that contradict the digests take an order away, and the result is undecided. An issuer that leaves out the item or its token avoids this. Section 7 of the authority draft states it. Case be56."
+ }
+}

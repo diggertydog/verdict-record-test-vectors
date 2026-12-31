@@ -31,5 +31,5 @@
     ],
     "sha256": "ae9ac30740deb5a4d752215f2578f314eab7868d9bb76e15af7c2586abef32f5"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The item does not verify: NOT RUN."
 }

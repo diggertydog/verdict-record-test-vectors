@@ -1,4 +1,9 @@
-"""Reference checker for draft-wright-verdict-record-06 (Sections 2, 3, 4 and 7).
+"""Reference checker for draft-wright-verdict-record-07 (Sections 2, 3, 4 and 7).
+
+-07 (30 Dec 2026). -07 gives one answer at places where the text of -06 allowed two. The two ordered lists of Section
+4.3 are data: step-tests.json holds each test, its result and its cases. The text of the draft is built from that file,
+and this checker applies the tests in the order of that file. Each line that implements a change is marked "-07". The
+checker of -06, unchanged, is revisions/vrcheck_06.py. tools/compare_revisions.py runs both over every case.
 
 The notes "-03", "-04", "-05" and "-06" in this file mark what each revision changed. The first text was that of -02, so
 the duty ids and line numbers are those of -02. DUTIES.md, held/ and README.md are files of the repository that holds
@@ -36,13 +41,13 @@ import os
 import re
 import sys
 
-DRAFT = "draft-wright-verdict-record-06"
+DRAFT = "draft-wright-verdict-record-07"
 MAX_DEPTH = 32                       # D03, -02 line 207
 INT_MAX = 2**53 - 1                  # D04, -02 lines 211-213
 TOP_MEMBERS = {"v", "kind", "key", "version", "supersedes", "writer", "actor",
                "act_time", "evidence", "check", "body", "not_checked"}       # D10, -02 lines 235-236; -06 2.2
 REQUIRED = {"v", "kind", "key", "version", "writer", "body", "not_checked"}   # D10; -06 Section 2.2: not_checked
-TIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$")       # D05, -02 lines 213-214
+TIME_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}Z")   # D05; -07 2.1: ASCII digits
 VERDICT_FORMAT = "verdict-record/2"                                         # -06 Section 2.2 (was "verdict-record/1" to -05)
 REVISION_05_SHA256 = "58b3cfc253cc226c7effef20d12f56a22668d432f3592c398db0fec8569ca8fa"
 FORBIDDEN_WORDS = ("verified", "valid", "true", "trusted", "correct", "proven", "confirmed", "ok")  # D39, -02 l. 453-455
@@ -50,6 +55,33 @@ FORBIDDEN_WORDS = ("verified", "valid", "true", "trusted", "correct", "proven", 
 
 class ParseError(Exception):
     pass
+
+
+DIGITS_READ = 4300                   # the longest integer that this software reads (the default limit of Python)
+
+
+class LongInteger:
+    """-07 Section 4.3: an integer with more digits than this software reads. It is a limit of this checker and not a
+    fault of the item, so an input that holds one leaves step 3 NOT RUN."""
+
+    def __init__(self, digits):
+        self.digits = digits
+
+
+def _parse_int(s):
+    n = len(s.lstrip("-"))
+    return int(s) if n <= DIGITS_READ else LongInteger(n)
+
+
+def long_integer_in(x):
+    """The first LongInteger in x, or None."""
+    if isinstance(x, LongInteger):
+        return x
+    for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+        z = long_integer_in(y)
+        if z is not None:
+            return z
+    return None
 
 
 # ======================================================================= Section 2.1: strict JSON, canonical form
@@ -112,6 +144,8 @@ def _check_numbers(x):
         return
     if isinstance(x, float):
         raise ParseError("Section 2.1: number is not an integer")
+    if isinstance(x, LongInteger):
+        raise ParseError("Section 2.1: integer out of range")
     if isinstance(x, int):
         if abs(x) > INT_MAX:
             raise ParseError("Section 2.1: integer out of range")
@@ -145,7 +179,7 @@ def parse_strict_json(b, decimals=False):
         raise ParseError("Section 2.1: not valid UTF-8")
     _check_depth_text(s)
     try:
-        obj = json.loads(s, object_pairs_hook=_no_dupes, parse_constant=_bad_constant,
+        obj = json.loads(s, object_pairs_hook=_no_dupes, parse_constant=_bad_constant, parse_int=_parse_int,
                          parse_float=decimal.Decimal if decimals else None)
     except ParseError:
         raise
@@ -215,7 +249,7 @@ def json_equal(a, b):
 
 def is_time(s):
     # D05, -02 lines 213-214: UTC, YYYY-MM-DDTHH:MM:SS.ffffffZ, exactly six fraction digits; and a real instant.
-    if not isinstance(s, str) or not TIME_RE.match(s):
+    if not isinstance(s, str) or not TIME_RE.fullmatch(s):
         return False
     try:
         datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S.%fZ")
@@ -239,7 +273,6 @@ def instant(s):
     in the Gregorian calendar. A second of 60 is a leap second and is read only at 23:59:60 UTC: it is later than
     every instant of second 59 of that minute and earlier than the next minute. Returns a key that orders instants;
     raises NotATime for anything else, which the caller treats as a value that does not parse."""
-    import fractions
     if not isinstance(s, str):
         raise NotATime("not a string")
     m = INSTANT_RE.fullmatch(s)
@@ -263,7 +296,7 @@ def instant(s):
     whole = day.toordinal() * 86400 + h * 3600 + mi * 60 + (59 if leap else sec) - off
     if leap and whole % 86400 != 86399:
         raise NotATime("a second of 60 that is not 23:59:60 UTC")
-    return (whole, leap, fractions.Fraction(int(frac), 10 ** len(frac)) if frac else fractions.Fraction(0))
+    return (whole, leap, decimal.Decimal("0." + (frac or "0")))       # exact, and with no limit on the digits (-07)
 
 
 def checker_environment():
@@ -317,7 +350,7 @@ def member_errors(r):
     """D10, D11, D17: the reasons the record breaks Section 2.2 or 2.3 other than in evidence and check, which -02
     lines 216-219 refuse before any step runs and lines 237-238 send to steps 1 and 2."""
     if not isinstance(r, dict):
-        return ["Section 2.2: the record is not a JSON object"]
+        return ["Section 2.1: the record is not a JSON object"]
     errs = []
     extra = set(r) - TOP_MEMBERS
     if extra:                                           # D10, -02 lines 235-236
@@ -409,7 +442,10 @@ POLICY_MEMBERS = ("judgement_kinds", "formats", "citation_depth", "inputs_from_e
                   "earliest_revision")                                                           # -06 Section 4.5
 # -06 Section 4.5: the values of v, oldest first, each with the revision whose rules a checker applies to it. The value
 # "verdict-record/1" was used up to -05, so -05 is the revision applied to it.
-REVISIONS = (("verdict-record/1", "draft-wright-verdict-record-05"), ("verdict-record/2", "draft-wright-verdict-record-06"))
+REVISIONS = (("verdict-record/1", "draft-wright-verdict-record-05"), ("verdict-record/2", DRAFT))
+# -07 Section 4.2: -06 and -07 share the value "verdict-record/2". Where the text of -06 gives one result, -07 gives the
+# same result. One exception comes from the order of the tests in Section 4.3: a record that -06 refuses can then be held,
+# and no record becomes released. One reader serves both, and the report names -07.
 
 
 def read_policy(p):
@@ -420,6 +456,10 @@ def read_policy(p):
     digest covers it. (Under -02 this checker also read the depth as max_depth, a stopgap that retired with -03.)"""
     if not isinstance(p, dict):
         return None, "the policy is not a JSON object"
+    try:
+        _check_strings(p)                                                        # -07 Section 4.5: strict JSON
+    except ParseError as x:
+        return None, "the policy is not strict JSON (%s)" % x
     for m in ("judgement_kinds", "formats", "citation_depth"):
         if m not in p:
             return None, "the policy lacks %s" % m
@@ -455,6 +495,9 @@ class Held:
     def __init__(self, modules=()):
         self.rules, self.formats, self.containers, self.sources = {}, {}, {}, []
         for m in modules:
+            if isinstance(m, dict):                  # a module that could not be loaded: named, and nothing of it is held
+                self.sources.append(m)
+                continue
             for r in getattr(m, "RULES", ()):
                 self.rules[r.NAME] = r
             for f in getattr(m, "FORMATS", ()):
@@ -473,7 +516,11 @@ def load_held(paths):
         name = "held_" + os.path.splitext(os.path.basename(p))[0]
         spec = importlib.util.spec_from_file_location(name, p)
         m = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(m)
+        try:
+            spec.loader.exec_module(m)
+        except Exception as x:  # noqa: BLE001  one broken module must not stop the check of a record that needs none of it
+            m = {"module": name, "not_loaded": "%s: %s" % (type(x).__name__, x), "rules": [], "formats": [],
+                 "containers": []}
         mods.append(m)
     return Held(mods)
 
@@ -507,7 +554,7 @@ def resolve_pointer(doc, ptr):
                 raise KeyError("no member %r" % tok)
             cur = cur[tok]
         elif isinstance(cur, list):
-            if not re.fullmatch(r"0|[1-9][0-9]*", tok) or int(tok) >= len(cur):
+            if not re.fullmatch(r"0|[1-9][0-9]*", tok) or len(tok) > 18 or int(tok) >= len(cur):
                 raise KeyError("no array index %r" % tok)
             cur = cur[int(tok)]
         else:
@@ -515,42 +562,100 @@ def resolve_pointer(doc, ptr):
     return cur
 
 
+with open(os.path.join(HERE, "step-tests.json"), encoding="utf-8") as _f:
+    STEP_TESTS = json.load(_f)                # -07 Section 4.3: the two ordered lists, in the order that the text states
+
+
+def tests_of(list_id):
+    return [(t["id"], t["result"]) for x in STEP_TESTS["lists"] if x["id"] == list_id for t in x["tests"]]
+
+
+class InputFacts:
+    """-07 Section 4.3, step 3: one method for each test of the list "input". Each returns why the test applies to this
+    input, or None. No method depends on the order in which they run. value holds what the input gives."""
+
+    def __init__(self, name, where, r, ev, relied, items, pol):
+        self.name, self.where, self.ev, self.relied, self.items, self.pol = name, where, ev, relied, items, pol
+        self.body = r.get("body") if isinstance(r.get("body"), dict) else {}
+        self.value = None
+
+    def _binding(self):
+        w = self.where
+        return (isinstance(w, dict) and "evidence" in w and not set(w) - {"evidence", "pointer"} and is_int(w["evidence"])
+                and isinstance(w.get("pointer", ""), str))
+
+    def _entry(self):
+        i = self.where["evidence"]
+        return isinstance(self.ev, list) and 0 <= i < len(self.ev)
+
+    def wrong_form(self):
+        if isinstance(self.where, str) or self._binding():
+            return None
+        return "input %s is neither the name of a member of body nor a binding as in Section 2.2" % self.name
+
+    def no_entry(self):
+        if self._binding() and not self._entry():
+            return "input %s: no such evidence entry %r" % (self.name, self.where["evidence"])
+
+    def body_not_read(self):
+        if isinstance(self.where, str) and self.pol["evidence_only"]:
+            return "input %s is read from body and the policy reads inputs from evidence only" % self.name
+
+    def not_relied_on(self):
+        if not self._binding() or not self._entry():
+            return None
+        i = self.where["evidence"]
+        e = self.ev[i]
+        if not is_entry(e) or self.items.get(e["sha256"]) is None:
+            return "input %s is bound to evidence[%d], which the checker does not hold" % (self.name, i)
+        if i not in self.relied:
+            return "input %s is bound to evidence[%d], which step 2 does not rely on" % (self.name, i)
+
+    def does_not_resolve(self):
+        if isinstance(self.where, str):
+            if self.where not in self.body:
+                return "input %s names no member of body" % self.name
+            self.value = self.body[self.where]
+            return None
+        if not self._binding() or not self._entry():
+            return None
+        i = self.where["evidence"]
+        e = self.ev[i]
+        it = self.items.get(e["sha256"]) if is_entry(e) else None
+        if it is None:
+            return None
+        if "pointer" not in self.where:
+            self.value = sha256hex(it["bytes"])
+            return None
+        try:
+            doc = parse_strict_json(it["bytes"], decimals=True)
+        except ParseError as x:
+            return "input %s: evidence[%d] is not JSON by the rules of Section 2.1 (%s)" % (self.name, i, x)
+        try:
+            self.value = resolve_pointer(doc, self.where["pointer"])
+        except KeyError as x:
+            return "input %s: pointer %r does not resolve (%s)" % (self.name, self.where["pointer"], x)
+
+
+INPUT_TESTS = {"wrong-form": InputFacts.wrong_form, "no-entry": InputFacts.no_entry,
+               "body-not-read": InputFacts.body_not_read, "not-relied-on": InputFacts.not_relied_on,
+               "does-not-resolve": InputFacts.does_not_resolve}
+
+
 def resolve_input(name, where, r, ev, relied, items, pol, body_read):
-    """D14-D16, D30, D31, D33: one input of check.inputs, -02 lines 285-298 and 415-427."""
-    body = r.get("body") if isinstance(r.get("body"), dict) else {}
-    if isinstance(where, str):                                       # -02 lines 289-290: a member of body
-        if pol["evidence_only"]:                                     # D33, -02 lines 425-427, 480-481
-            raise Unresolved("not_run", "input %s is read from body and the policy reads inputs from evidence only"
-                             % name)
-        if where not in body:                                        # D31, -02 lines 419-420
-            raise Unresolved("fail", "input %s names no member of body" % name)
+    """-07 Section 4.3: "For each input, the first of these tests that applies decides." """
+    f = InputFacts(name, where, r, ev, relied, items, pol)
+    for tid, result in tests_of("input"):
+        why = INPUT_TESTS[tid](f)
+        if why:
+            raise Unresolved("fail" if result == "FAIL" else "not_run", why)
+    long = long_integer_in(f.value)
+    if long is not None:                      # -07 4.3: a limit of this software is not a fault of the item
+        raise Unresolved("not_run", "input %s holds an integer of %d digits, and this checker reads %d digits (a limit of "
+                                    "its software)" % (name, long.digits, DIGITS_READ))
+    if isinstance(where, str):
         body_read.append(name)                                       # D38, -02 lines 379-382, 438-439
-        return body[where]
-    if not isinstance(where, dict):
-        raise Unresolved("fail", "input %s is neither a member name nor a binding object" % name)
-    if "evidence" not in where or set(where) - {"evidence", "pointer"}:   # D31, -02 lines 292-293, 420-421
-        raise Unresolved("fail", "input %s: a binding object with another member, or without evidence" % name)
-    i = where["evidence"]
-    if not is_int(i) or not isinstance(ev, list) or not (0 <= i < len(ev)):  # D31, -02 line 420
-        raise Unresolved("fail", "input %s: no such evidence entry %r" % (name, i))
-    if "pointer" in where and not isinstance(where["pointer"], str):
-        raise Unresolved("fail", "input %s: pointer is not a string" % name)
-    e = ev[i]
-    it = items.get(e["sha256"]) if is_entry(e) else None
-    if it is None:                                                   # D30, -02 lines 417-419
-        raise Unresolved("not_run", "input %s is bound to evidence[%d], which the checker does not hold" % (name, i))
-    if i not in relied:                                              # D30, -02 lines 418-419
-        raise Unresolved("not_run", "input %s is bound to evidence[%d], which step 2 does not rely on" % (name, i))
-    if "pointer" not in where:                                       # D15, -02 lines 294-295
-        return sha256hex(it["bytes"])
-    try:                                                             # D16, -02 lines 295-298
-        doc = parse_strict_json(it["bytes"], decimals=True)          # -03 4.3: numbers need not be integers
-    except ParseError as x:
-        raise Unresolved("fail", "input %s: evidence[%d] is not JSON by the rules of Section 2.1 (%s)" % (name, i, x))
-    try:
-        return resolve_pointer(doc, where["pointer"])
-    except KeyError as x:                                            # D31, -02 line 421
-        raise Unresolved("fail", "input %s: pointer %r does not resolve (%s)" % (name, where["pointer"], x))
+    return f.value
 
 
 def check(record_bytes, ctx, depth=0):
@@ -604,6 +709,8 @@ def check(record_bytes, ctx, depth=0):
             why = entry_problem(i, e, ctx, depth)
             if why is None:
                 relied.add(i)
+                if depth == 0 and EntryFacts(e, ctx, depth).bound() is None:
+                    ctx.setdefault("no_time_bound", []).append(e["sha256"])
             elif isinstance(why, tuple):                             # -04 4.3: a fault of the record, not a gap
                 failed.append(why[1])
             else:
@@ -642,64 +749,180 @@ def check(record_bytes, ctx, depth=0):
     return rep
 
 
-def entry_problem(i, e, ctx, depth):
-    """D24-D28: why step 2 cannot rely on evidence[i], or None."""
-    pol, held = ctx["policy"], ctx["held"]
-    it = ctx["items"].get(e["sha256"])
-    if it is None or sha256hex(it["bytes"]) != e["sha256"]:          # D24, -02 lines 398-400
-        return "evidence[%d]: no item held with this digest" % i
-    if e["format"] not in pol["formats"]:                             # D25, -02 lines 402-404
-        return "evidence[%d]: format not listed by the policy" % i
-    ub = it.get("upper_time_bound")
-    if e["format"] == VERDICT_FORMAT:                                 # D26, D28, -02 lines 406-413
-        if depth + 1 > pol["depth"]:
-            return "evidence[%d]: beyond the citation depth %d" % (i, pol["depth"])
-        if ub is None:
-            return "evidence[%d]: no upper time bound for the cited record" % i
+class EntryFacts:
+    """-07 Section 4.3, step 2: one method for each test of the list "entry". Each returns why the test applies to this
+    entry, or None. No method depends on the order in which they run."""
+
+    def __init__(self, e, ctx, depth):
+        self.e, self.ctx, self.depth = e, ctx, depth
+        self.vr = e["format"] == VERDICT_FORMAT
+        self.it = ctx["items"].get(e["sha256"])
+        if self.it is not None and sha256hex(self.it["bytes"]) != e["sha256"]:          # D24, -02 lines 398-400
+            self.it = None
+        self.fr = None if self.vr else ctx["held"].formats.get(e["format"])
+        self._sub = self._met = None
+
+    def _later_usable(self, ub):
         try:
             instant(ub)
-        except NotATime as x:                                        # -04 4.3: a value that does not parse FAILs
-            return ("FAIL", "evidence[%d]: its upper time bound does not parse as a time (%s)" % (i, x))
-        if ctx.get("s7_track"):                                       # -06 Section 7.3: a record this check reaches
-            reached = ctx["s7"].setdefault("reached", {})
-            reached[e["sha256"]] = min(reached.get(e["sha256"], depth + 1), depth + 1)
-        sub = check(it["bytes"], dict(ctx, upper_time_bound=ub), depth + 1)
-        if sub["state"] == "refused" and sub.get("refused_by_section"):
-            # -04 Section 4.3: a cited record refused by Section 2.1, 2.2 or 2.3 does not parse: step 2 FAILs.
-            return ("FAIL", "evidence[%d]: the cited record does not parse as a verdict record (Section %s)"
-                    % (i, sub["refused_by_section"]))
-        why7 = s7_retracted(e["sha256"], depth + 1, ctx)
-        if why7:
-            # -06 Section 7.3: step 2 does not rely on an item that a retraction it relies on retracts; NOT RUN,
-            # naming the item and the retraction. A retraction never makes a step FAIL.
-            return "evidence[%d]: %s" % (i, why7)
-        if sub["state"] != "released":
-            return "evidence[%d]: the cited record is %s" % (i, sub["state"])
-    else:
-        fr = held.formats.get(e["format"])
-        if fr is None:
-            # READING (O-4): a format the policy lists but the checker holds no rules for is not relied on.
-            return "evidence[%d]: the checker holds no rules for this format" % i
-        met, why, fub = fr.check_item(it["bytes"], ctx)
-        if not met:
-            parses = getattr(fr, "parses", None)
-            if parses is not None and not parses(it["bytes"], ctx):
-                # -04 Section 4.3: bytes that are not an item of the format they are cited as are a fault of the
-                # record, not a gap in the checker's evidence: step 2 FAILs, naming the item.
-                return ("FAIL", "evidence[%d]: does not parse by the rules of its format (%s)" % (i, why))
-            # -04 Section 4.3: it parses and does not verify (or the format states no parse rule): NOT RUN.
-            return "evidence[%d]: the format's rules are not met (%s)" % (i, why)
-        ub = fub if fub is not None else ub
-    if ub is not None:
-        # D27, -02 lines 408-410. -04 Section 2.1: compared as the instants they name, never as text (Brandon Davis,
-        # WS-IETF-VR-002: an offset bound that is really earlier was held, and 2026-02-30 was released).
+        except NotATime:
+            return None
+        return ub
+
+    def sub(self):
+        """The cited verdict record, checked as a record of its own."""
+        if self._sub is None:
+            if self.ctx.get("s7_track"):                             # -06 Section 7.3: a record this check reaches
+                reached = self.ctx["s7"].setdefault("reached", {})
+                d = self.depth + 1
+                reached[self.e["sha256"]] = min(reached.get(self.e["sha256"], d), d)
+            # -07 4.3: "Where the bound of a cited record is missing, or names no instant, the check of that record
+            # compares no bound with it."
+            self._sub = check(self.it["bytes"], dict(self.ctx, upper_time_bound=self._later_usable(
+                self.it.get("upper_time_bound"))), self.depth + 1)
+            # -07 4.3: "It verifies only when its own state is released", and Section 3 is part of that state: a cited
+            # record whose container does not show the writer's key is held. An item's container is looked at when the
+            # item has one, or when the case tests containers (README, "Containers").
+            if self._sub["steps"] is not None and (_containers_of(self.it) or self.ctx.get("containers_tested")):
+                shown = check_containers(self.it["bytes"], parse_record(self.it["bytes"]), _containers_of(self.it),
+                                         self.ctx["held"], self.ctx["anchors"])
+                if shown is not None:
+                    self._sub = dict(self._sub, state="held", container=shown)
+        return self._sub
+
+    def met(self):
+        """(verified, why not, the bound that the verification gives) of an item of another format."""
+        if self._met is None:
+            self._met = self.fr.check_item(self.it["bytes"], self.ctx)
+        return self._met
+
+    def bound(self):
+        if not self.vr and self.fr is not None and self.met()[0] and self.met()[2] is not None:
+            return self.met()[2]
+        return self.it.get("upper_time_bound")
+
+    def not_held(self):
+        return "no item held with this digest" if self.it is None else None
+
+    def format_not_listed(self):
+        return None if self.e["format"] in self.ctx["policy"]["formats"] else "format not listed by the policy"
+
+    def no_rules(self):
+        return "the checker holds no rules for this format" if not self.vr and self.fr is None else None
+
+    def too_deep(self):
+        if self.vr and self.depth + 1 > self.ctx["policy"]["depth"]:          # -07: only these citations count
+            return "beyond the citation depth %d" % self.ctx["policy"]["depth"]
+
+    def does_not_parse(self):
+        if self.it is None or (not self.vr and self.fr is None):
+            return None
+        if self.vr:
+            x = self.sub().get("refused_by_section") if self.sub()["state"] == "refused" else None
+            return "the cited record does not parse as a verdict record (Section %s)" % x if x else None
+        met, why, _ = self.met()
+        parses = getattr(self.fr, "parses", None)
+        if not met and parses is not None and not parses(self.it["bytes"], self.ctx):
+            return "does not parse by the rules of its format (%s)" % why
+
+    def does_not_verify(self):
+        if self.it is None or (not self.vr and self.fr is None):
+            return None
+        if self.vr:
+            return "the cited record is %s" % self.sub()["state"] if self.sub()["state"] != "released" else None
+        met, why, _ = self.met()
+        return None if met else "the format's rules are not met (%s)" % why
+
+    def bound_no_instant(self):
+        ub = self.bound() if self.it is not None else None
+        if ub is None:
+            return None
         try:
-            later = instant(ub) > instant(ctx["upper_time_bound"])
-        except NotATime as x:                                        # -04 4.3: a value that does not parse FAILs
-            return ("FAIL", "evidence[%d]: its upper time bound does not parse as a time (%s)" % (i, x))
-        if later:
-            return "evidence[%d]: its upper time bound is later than the record's" % i
+            instant(ub)
+        except NotATime as x:
+            return "its upper time bound does not parse as a time (%s)" % x
+
+    def bound_missing_or_later(self):
+        ub = self.bound() if self.it is not None else None
+        if ub is None:
+            return "no upper time bound for the cited record" if self.vr and self.it is not None else None
+        # -04 Section 2.1: compared as the instants they name, never as text (Brandon Davis, WS-IETF-VR-002).
+        own = self.ctx["upper_time_bound"]
+        if own is not None and self._later_usable(ub) and instant(ub) > instant(own):
+            return "its upper time bound is later than the record's"
+
+    def retracted(self):
+        return s7_retracted(self.e["sha256"], self.ctx) if self.vr and self.it is not None else None
+
+
+ENTRY_TESTS = {"not-held": EntryFacts.not_held, "format-not-listed": EntryFacts.format_not_listed,
+               "no-rules": EntryFacts.no_rules, "too-deep": EntryFacts.too_deep,
+               "does-not-parse": EntryFacts.does_not_parse, "does-not-verify": EntryFacts.does_not_verify,
+               "bound-no-instant": EntryFacts.bound_no_instant,
+               "bound-missing-or-later": EntryFacts.bound_missing_or_later, "retracted": EntryFacts.retracted}
+
+
+def entry_problem(i, e, ctx, depth):
+    """D24-D28; -07 Section 4.3: "For each entry, the first of these tests that applies decides." Returns None, a reason
+    (NOT RUN), or ("FAIL", reason)."""
+    f = EntryFacts(e, ctx, depth)
+    for tid, result in tests_of("entry"):
+        why = ENTRY_TESTS[tid](f)
+        if why:
+            why = "evidence[%d]: %s" % (i, why)
+            return ("FAIL", why) if result == "FAIL" else why
     return None
+
+
+class ItemsRead(dict):
+    """The held items, for one run of a rule. It notes the digest of each item that the rule asks for."""
+    def __init__(self, items, read):
+        super().__init__(items)
+        self.read = read
+
+    def __getitem__(self, dg):
+        self.read.add(dg)
+        return super().__getitem__(dg)
+
+    def get(self, dg, default=None):
+        self.read.add(dg)
+        return super().get(dg, default)
+
+
+def evidence_left_out(r, ctx, ran):
+    """-07 Section 4.4: each cited item that the result does not use, with each reason that the record gives, and each item
+    that this checker holds for the check and that no verdict record it holds cites. The first list is empty where step 3
+    ran no rule to a result, because a rule that stopped half way has not read each item it needs."""
+    entries = [e["sha256"] for e in r.get("evidence") or [] if isinstance(e, dict) and isinstance(e.get("sha256"), str)]
+    why = {}
+    for e in r["not_checked"]:
+        why.setdefault(e["field"], []).append(e["reason"])
+    c = r.get("check")
+    if isinstance(c, dict) and c.get("rule") == "judgement":
+        unused = [h for h in entries if h in why]
+    elif not ran:
+        unused = []
+    else:
+        inputs = c.get("inputs") if isinstance(c, dict) and isinstance(c.get("inputs"), dict) else {}
+        named = {entries_at(r, x.get("evidence")) for x in inputs.values() if isinstance(x, dict)}
+        unused = [h for h in entries if h not in named | ctx.get("items_read", set())]
+    cited, records = set(entries), set()
+    for h, it in ctx["items"].items():
+        try:
+            o = parse_record(it["bytes"])
+        except ParseError:
+            continue
+        if isinstance(o, dict) and str(o.get("v", "")).startswith("verdict-record/"):
+            records.add(h)
+            cited |= {e.get("sha256") for e in o.get("evidence") or [] if isinstance(e, dict)}
+    free = set(ctx["items"]) - cited - records
+    return ([{"sha256": h, "reason": "; ".join(why.get(h, ["the record gives no reason"]))} for h in dict.fromkeys(unused)], sorted(free))
+
+
+def entries_at(r, i):
+    ev = r.get("evidence")
+    e = ev[i] if isinstance(ev, list) and is_int(i) and 0 <= i < len(ev) else None
+    return e.get("sha256") if isinstance(e, dict) else None
 
 
 def step3(r, c, ev, relied, ctx, body_read):
@@ -731,16 +954,24 @@ def step3(r, c, ev, relied, ctx, body_read):
     # every item that the checker holds. No rule before agent-authority-01 reads this key, so no other answer changes.
     ctx["relied_on"] = {e["sha256"] for i, e in enumerate(ev or []) if i in relied and isinstance(e, dict)
                         and isinstance(e.get("sha256"), str)}
+    # -07 Section 4.4: the report names each entry that the result does not use, so note which items the rule reads.
+    ctx["items_read"] = {e["sha256"] for i, e in enumerate(ev or []) if isinstance(e, dict) and isinstance(e.get("sha256"), str)
+                         and any(isinstance(x, dict) and x.get("evidence") == i for x in inputs.values())}
+    items, ctx["items"] = ctx["items"], ItemsRead(ctx["items"], ctx["items_read"])
     try:
         got = rule.rerun(values, ctx)
-    except Exception as x:  # READING (O-7): a held rule that cannot be run on resolved inputs leaves step 3 NOT RUN.
+    except Exception as x:  # noqa: BLE001  -07 4.3: "Where the software of a checker reaches a limit, step 3 is NOT RUN."
         return "NOT RUN", "the held rule could not be re-run: %s: %s" % (type(x).__name__, x), None
+    finally:
+        ctx["items"] = items
     # -04 Section 1.3: "The checker's report names which of the two it ran": the specification (code this checker's
     # author wrote from the rule's specification) or a released implementation the rule name binds. A held module
     # says which in RAN; one that does not say is reported as such, never guessed.
     ran = {"rule": c["rule"], "ran": getattr(rule, "RAN", "not stated by the held module")}
     if getattr(rule, "IMPLEMENTATION", None):
         ran["implementation"] = rule.IMPLEMENTATION
+    if ctx.get("rule_test"):                                          # the test of the rule that gave the result, if it says
+        ran["test"] = ctx.pop("rule_test")
     ctx["rule_ran"] = ran     # a cited record is checked with a copy of ctx (step 2), so this is this record's rule
     if not json_equal(got, c["result"]):                              # D34; -03 4.3: compared as JSON values
         return "FAIL", "the re-run gave %s, the record states %s" % (
@@ -748,17 +979,13 @@ def step3(r, c, ev, relied, ctx, body_read):
     return "PASS", None, got
 
 
-# ======================================================================= Section 7: retraction propagation (-06)
+# ======================================================================= Section 7: retraction propagation (-07)
 #
-# -06 Section 7, implemented 13 Dec 2026 (cases r01-r66). The readings the text does not settle are labelled
-# R-1 to R-4 in README.md, "Retraction cases".
-
-WALK_WHY = {"version 1": "the walk reached version 1",
-            "not held": "the version that supersedes names is not held",
-            "not adjacent": "the version that supersedes names differs in writer, kind or key, or is not one version lower",
-            "container": "the container of the version that supersedes names does not show the writer's key",
-            "two versions": "the checker holds two different records with this writer, kind, key and version"}
-
+# -06 followed a walk along supersedes, and it relied on a retraction only when that retraction was released. So the writer
+# of a record that a retraction cites could switch it off. -07 Section 7.1: "A checker relies on a retraction when its
+# container shows the writer that it names. Nothing else decides this: not its evidence, its time bound, a version between,
+# or another retraction. A retraction retracts each version that the checker holds with the same writer, kind and key, and a
+# lower version." There is no walk, no dependence between retractions and no cycle.
 
 def _ident(r):
     return (r.get("writer"), json.dumps(r.get("kind")), json.dumps(r.get("key")))
@@ -769,169 +996,98 @@ def _retracts(r):
 
 
 def _s7(ctx):
-    """What Section 7 needs before any retraction is checked (-06 Section 7.1: "No walk depends on a state, so a
-    checker can find every dependence before it checks a retraction"): the held versions, each retraction's walk, the
-    dependences between retractions, and the cycles among them."""
+    """The held versions, the retractions among them, what each one retracts, and the ones that the checker relies on. It
+    reads no state, so no order of the checks can change it."""
     s7 = ctx["s7"]
     if "versions" in s7:
         return s7
     vs = {}
-    srcs = [(it["bytes"], it.get("container"), it.get("upper_time_bound")) for it in ctx["items"].values()]
-    srcs.append((ctx["top"], ctx.get("top_container"), ctx["top_ub"]))
-    for b, cont, ub in srcs:                     # -06 Section 7.3: versions the checker holds, as bytes it holds
-        try:
+    srcs = [(it["bytes"], _containers_of(it), it.get("upper_time_bound")) for it in ctx["items"].values()]
+    srcs.append((ctx["top"], ctx.get("top_containers", ()), ctx["top_ub"]))
+    for b, conts, ub in srcs:                    # "A version that the checker holds is a record that it holds and that
+        try:                                     # meets Section 2.1 to Section 2.3. The record being checked is one too."
             r = parse_record(b)
         except (ParseError, ValueError, RecursionError):
             continue
         if member_errors(r):
             continue
-        h = sha256hex(b)
-        if h not in vs or (vs[h]["container"] is None and cont is not None):
-            vs[h] = {"r": r, "bytes": b, "container": cont, "ub": ub}
+        x = vs.setdefault(sha256hex(b), {"r": r, "bytes": b, "containers": [], "ub": ub})
+        x["containers"] += conts
     s7["versions"] = vs
     s7["retractions"] = sorted(h for h, x in vs.items() if _retracts(x["r"]))
-    s7["walks"] = {t: _walk(t, vs, ctx) for t in s7["retractions"]}
-
-    def cites(h):                                # "verdict-record/2" citations among held versions (-06)
-        ev = vs[h]["r"].get("evidence")
-        return [e["sha256"] for e in ev if is_entry(e) and e["format"] == VERDICT_FORMAT and e["sha256"] in vs] \
-            if isinstance(ev, list) else []
-
-    def closure(h):                              # -06 7.1: "The citation can be at any depth."
-        seen, todo = set(), list(cites(h))
-        while todo:
-            x = todo.pop()
-            if x not in seen:
-                seen.add(x)
-                todo.extend(cites(x))
-        return seen
-    def affects(u):                              # -06 7.1: "S affects each record that its
-        w = s7["walks"][u]                       # walk reaches. Where its walk stops before two versions, S also
-        return set(w["reached"]) | {h for h in vs if _below_conflict(h, w, vs)}   # affects both of them, and each
-    aff = {u: affects(u) for u in s7["retractions"]}                       # lower version with that writer, kind and key."
-    deps = {t: {u for u in s7["retractions"] if closure(t) & aff[u]} for t in s7["retractions"]}
-
-    def reach(t):
-        seen, todo = set(), list(deps[t])
-        while todo:
-            x = todo.pop()
-            if x not in seen:
-                seen.add(x)
-                todo.extend(deps[x])
-        return seen
-    rch = {t: reach(t) for t in s7["retractions"]}
-    s7["deps"] = deps
-    s7["cycle"] = {t for t in s7["retractions"] if t in rch[t]}       # -06 7.1: "If R depends on itself, directly or
-    s7["component"] = {t: {u for u in s7["cycle"] if u in rch[t] and t in rch[u]} | {t} for t in s7["cycle"]}
-    s7["state"], s7["busy"] = {}, set()                                # through other retractions"
+    s7["retracts"] = {t: sorted(h for h, x in vs.items() if _ident(x["r"]) == _ident(vs[t]["r"])
+                                and x["r"]["version"] < vs[t]["r"]["version"]) for t in s7["retractions"]}
+    s7["shown"] = {t for t in s7["retractions"] if check_containers(vs[t]["bytes"], vs[t]["r"], vs[t]["containers"],
+                                                                    ctx["held"], ctx["anchors"]) is None}
+    s7["relied"] = s7["shown"]
+    if ctx.get("own_retractions_only"):          # the payment draft, Section 3.9, for a withdrawal: "For this state alone,
+        me = _ident(json.loads(ctx["top"]))      # the method's checker applies no retraction of another record."
+        s7["relied"] = {t for t in s7["shown"] if _ident(vs[t]["r"]) == me}
+    s7["state"], s7["least"] = {}, _least_depths(s7, ctx)
     return s7
 
 
-def _walk(t, vs, ctx):
-    """-06 Section 7.1: the walk of retraction t follows supersedes back, one version at a time, while the two records
-    have the same writer, kind and key and versions that differ by one, and only to a held version whose container
-    shows that the key that bound it belongs to the writer. Two held records with the same writer, kind, key and
-    version: the walk steps to neither."""
-    cur, reached = vs[t]["r"], []
-    while True:
-        v = cur["version"]
-        if v == 1:
-            return {"reached": reached, "stopped_at": 1, "why": "version 1", "target": None, "conflict": None}
-        same = sorted(h for h, x in vs.items() if _ident(x["r"]) == _ident(cur) and x["r"]["version"] == v - 1)
-        if len(same) > 1:
-            return {"reached": reached, "stopped_at": v, "why": "two versions", "target": None,
-                    "conflict": (_ident(cur), v - 1, same)}
-        tgt = cur.get("supersedes")
-        if tgt not in vs:
-            return {"reached": reached, "stopped_at": v, "why": "not held", "target": tgt, "conflict": None}
-        tr = vs[tgt]["r"]
-        if _ident(tr) != _ident(cur) or tr["version"] != v - 1:
-            return {"reached": reached, "stopped_at": v, "why": "not adjacent", "target": tgt, "conflict": None}
-        if check_container(vs[tgt]["bytes"], tr, vs[tgt]["container"], ctx["held"], ctx["anchors"]) is not None:
-            return {"reached": reached, "stopped_at": v, "why": "container", "target": tgt, "conflict": None}
-        reached.append(tgt)
-        cur = tr
-
-
-def _below_conflict(h, w, vs):
-    """-06 7.1: a citation "of either" of the two versions, or "of a lower version with that writer, kind and key"."""
-    if not w["conflict"] or h not in vs:
-        return False
-    ident, cv, pair = w["conflict"]
-    return h in pair or (_ident(vs[h]["r"]) == ident and vs[h]["r"]["version"] <= cv)
+def _least_depths(s7, ctx):
+    """-07 Section 7.1: "A retraction reached at two depths is checked at the smaller one." The least depth of each
+    record and each retraction that this check can reach. That depth decides only the state that the report gives."""
+    pol, vs = ctx["policy"], s7["versions"]
+    least, todo = {}, [(0, sha256hex(ctx["top"]))]
+    while todo:
+        todo.sort()
+        d, h = todo.pop(0)
+        if h in least:
+            continue
+        least[h] = d
+        if h in vs:
+            todo += [(d, t) for t in s7["retractions"] if h in s7["retracts"][t]]
+            ev = vs[h]["r"].get("evidence")
+            if d < pol["depth"] and VERDICT_FORMAT in pol["formats"] and isinstance(ev, list):
+                todo += [(d + 1, e["sha256"]) for e in ev if is_entry(e) and e["format"] == VERDICT_FORMAT and e["sha256"] in vs]
+    return least
 
 
 def s7_state(t, d, ctx):
-    """The checker's state for retraction t, checked as if at citation depth d (-06 Section 7.1), and whether it relies
-    on it (-06 7.1: "only when its state for the retraction is released"; a retraction in a cycle is never relied on).
-    READING R-1: the state is under Section 3 too, so a retraction held with no container that shows it is held.
-    READING R-4: a retraction held with no upper time bound is not relied on."""
+    """The state of retraction t for the report (-07 Section 7.3), checked as if at citation depth d. It does not decide
+    if the checker relies on t. "A retraction whose upper time bound is missing, or names no instant, is held." """
     s7 = _s7(ctx)
-    if (t, d) in s7["state"]:
-        return s7["state"][(t, d)]
-    if (t, d) in s7["busy"]:            # cannot arise from dependence (cycles are found first); guarded all the same
-        return ("held", False)
-    s7["busy"].add((t, d))
-    x = s7["versions"][t]
-    if x["ub"] is None:
-        state = "held"
-    else:
-        try:
-            instant(x["ub"])
-            sub = check(x["bytes"], dict(ctx, upper_time_bound=x["ub"], s7_track=False), d)
-            state = sub["state"]
-        except NotATime:
-            state = "held"
-        if state != "refused" and check_container(x["bytes"], x["r"], x["container"], ctx["held"], ctx["anchors"]):
-            state = "held"                                               # Section 3; READING R-1
-    s7["busy"].discard((t, d))
-    res = (state, state == "released" and t not in s7["cycle"])
-    s7["state"][(t, d)] = res
-    return res
+    d = s7["least"].get(t, d)
+    if (t, d) not in s7["state"]:
+        x, state = s7["versions"][t], "held"
+        if x["ub"] is not None and _names_instant(x["ub"]):
+            state = check(x["bytes"], dict(ctx, upper_time_bound=x["ub"], s7_track=False), d)["state"]
+            if state != "refused" and t not in s7["shown"]:
+                state = "held"                                           # Section 3: its container does not show its writer
+        s7["state"][(t, d)] = state
+    return s7["state"][(t, d)]
 
 
-def s7_retracted(h, d, ctx):
-    """Why step 2 does not rely on the verdict record h, reached at depth d, under -06 Section 7, or None."""
+def s7_retracted(h, ctx):
+    """Why step 2 does not rely on the verdict record h under -07 Section 7, or None."""
     s7 = _s7(ctx)
     for t in s7["retractions"]:
-        w = s7["walks"][t]
-        if h in w["reached"] and s7_state(t, d, ctx)[1]:
+        if h in s7["retracts"][t] and t in s7["relied"]:
             return "retracted by %s, a retraction the checker relies on (Section 7.3)" % t
-        if _below_conflict(h, w, s7["versions"]) and s7_state(t, d, ctx)[1]:
-            return ("the walk of the retraction %s meets two versions, %s (Section 7.1); this citation is of one of "
-                    "them or of a lower version" % (t, " and ".join(w["conflict"][2])))   # READING R-3
     return None
 
 
 def s7_report(ctx):
-    """-06 Section 7.3: the retractions the checker holds that retract a record this check reaches, each with its state
-    and whether the checker relied on it, and the upper time bound of each one relied on (Section 4.4). -06 Section 7.4:
-    adjacent held versions whose results differ where the later one does not retract. READING R-2 says which
-    retractions are listed."""
+    """-07 Section 7.3: the retractions that the checker holds and that retract a record this check reaches, each with its
+    state and whether the checker relied on it, and the upper time bound of each one relied on (Section 4.4). Section 7.4:
+    adjacent held versions whose results differ where the later one does not retract."""
     s7 = _s7(ctx)
     vs = s7["versions"]
     reached = dict(s7.get("reached", {}))
     reached[sha256hex(ctx["top"])] = 0
-    listed = {}
-    for t in s7["retractions"]:
-        w = s7["walks"][t]
-        ds = [dd for h, dd in reached.items()
-              if h in w["reached"] or h == w["target"] or _below_conflict(h, w, vs)]
-        if ds:
-            listed[t] = min(ds)                                          # READING R-4: the least depth
-    for t in list(listed):
-        for u in s7["component"].get(t, ()):                             # -06 7.1: "The report names each of them."
-            listed.setdefault(u, listed[t])
     entries, detail = [], []
-    for t, dd in sorted(listed.items()):
-        state, relied = s7_state(t, dd, ctx)
-        w = s7["walks"][t]
-        entries.append({"state": state, "relied_on": relied, "upper_time_bound": vs[t]["ub"] if relied else None,
-                        "walk_stopped_at": w["stopped_at"], "walk_why": w["why"], "in_cycle": t in s7["cycle"]})
-        detail.append({"retraction": t, "checked_as_if_at_depth": dd, "retracts": w["reached"],
-                       "walk_stopped_at": w["stopped_at"], "why": WALK_WHY[w["why"]],
-                       "two_versions": w["conflict"][2] if w["conflict"] else None, "state": state,
-                       "relied_on": relied, "in_cycle": t in s7["cycle"]})
+    for t in s7["retractions"]:
+        ds = [dd for h, dd in reached.items() if h in s7["retracts"][t]]
+        if not ds:
+            continue
+        dd, relied = s7["least"].get(t, min(ds)), t in s7["relied"]
+        state = s7_state(t, dd, ctx)
+        entries.append({"state": state, "relied_on": relied, "upper_time_bound": vs[t]["ub"] if relied else None})
+        detail.append({"retraction": t, "checked_as_if_at_depth": dd, "retracts": s7["retracts"][t], "state": state,
+                       "relied_on": relied})
     pairs = []
     for h, x in sorted(vs.items()):
         r, sup = x["r"], x["r"].get("supersedes")
@@ -960,16 +1116,56 @@ def check_container(record_bytes, record, container, held, anchors):
     return rule.shows(record_bytes, record.get("writer") if isinstance(record, dict) else None, container, anchors)
 
 
+def _containers_of(it):
+    """All containers of an item that is held. A caller gives one as "container", or a list as "containers"."""
+    return it.get("containers") or [c for c in (it.get("container"),) if c]
+
+
+def check_containers(record_bytes, record, containers, held, anchors):
+    """-07 Section 3: "Where a checker holds more than one container for a record, one that shows the record is
+    enough." So a second copy of an item with a broken container changes nothing. Returns None, or the first reason."""
+    first = None
+    for c in containers or (None,):
+        why = check_container(record_bytes, record, c, held, anchors)
+        if why is None:
+            return None
+        first = first or why
+    return first
+
+
 # ======================================================================= Section 4.4: the report
 
+def headline(rep):
+    """-07 Section 4.4: the state, and beside it what the check leaves open. It counts the entries of the record's
+    not_checked, the cited items that the result does not use, and the items that nothing cites. It says when the
+    result comes from a judgement, and when no container was tested. It changes no state."""
+    out = [rep["state"]]
+    if rep["steps"] is None:
+        return out[0]
+    for k, words in (("not_checked", "not checked"), ("not_used", "not used"), ("not_cited", "not cited")):
+        n = len(rep.get(k) or ())
+        out += ["%d item%s %s" % (n, "" if n == 1 else "s", words)] if n else []
+    if rep.get("by_judgement"):
+        out.append("by judgement")
+    if str(rep.get("container", "")).startswith("not tested"):
+        out.append("container not checked")
+    return ", ".join(out)
+
+
 def summary_line(rep):
-    # D39, -02 lines 456-457: a summary line names the state and every step's result.
+    # D39, -02 lines 456-457: a summary line names the state and every step's result. It starts with the headline.
     if rep["steps"] is None:
         if rep.get("refused_by_section"):
-            return "state %s; no step ran; refused by Section %s" % (rep["state"], rep["refused_by_section"])
-        return "state %s; no step ran" % rep["state"]
-    return "state %s; step 1 %s; step 2 %s; step 3 %s" % (rep["state"], rep["steps"]["1"], rep["steps"]["2"],
+            return "state %s; no step ran; refused by Section %s" % (headline(rep), rep["refused_by_section"])
+        return "state %s; no step ran" % headline(rep)
+    return "state %s; step 1 %s; step 2 %s; step 3 %s" % (headline(rep), rep["steps"]["1"], rep["steps"]["2"],
                                                           rep["steps"]["3"])
+
+
+# The exit code of this program, one for each state. 1 and 2 belong to no state: 1 says that the program stopped before it
+# had a state for each file, and 2 that it was started in a wrong way. For several files the code is the highest one, so 0
+# says that each record is released.
+EXIT_CODES = {"released": 0, "held": 3, "refused": 4, "no verdict": 5}
 
 
 def load_revision_05():
@@ -995,7 +1191,7 @@ def record_v(record_bytes):
 
 
 def run(record_bytes, policy, upper_time_bound, items, held, anchors=None, container=None, container_presented=False,
-        revisions_held=()):
+        revisions_held=(), own_retractions_only=False):
     """One check, with the report Section 4.4 asks for (D36-D40). revisions_held names the earlier values of v that
     this checker also implements. -06 Section 4.5: such a checker checks a record of that revision by its rules, the
     report names the revision used, and a policy can state the earliest revision that it accepts."""
@@ -1013,27 +1209,39 @@ def run(record_bytes, policy, upper_time_bound, items, held, anchors=None, conta
         out["checker"] = "vrcheck.py, reference checker for %s, running the checker of -05" % DRAFT
         out["environment"] = checker_environment()
         out["revision_used"] = dict(REVISIONS)[v]
+        out["headline"], out["summary"] = headline(out), summary_line(out)
         return out
-    out = _run(record_bytes, policy, upper_time_bound, items, held, anchors, container, container_presented)
+    out = _run(record_bytes, policy, upper_time_bound, items, held, anchors, container, container_presented, own_retractions_only)
     out["revision_used"] = REVISIONS[-1][1]
+    out["headline"] = headline(out)
     if too_old and v in revisions_held:
         out["revision_not_accepted"] = "the policy accepts no record earlier than \"%s\"" % pol["earliest_revision"]
     return out
 
 
-def _run(record_bytes, policy, upper_time_bound, items, held, anchors=None, container=None, container_presented=False):
-    """The check by the rules of -06."""
+def _policy_digest(policy):
+    try:
+        return sha256hex(canonical(policy))
+    except (UnicodeEncodeError, ValueError):
+        return None                              # no canonical form; run_vector gives the digest of the bytes
+
+
+def _run(record_bytes, policy, upper_time_bound, items, held, anchors=None, container=None, container_presented=False,
+         own_retractions_only=False):
+    """The check by the rules of -07. own_retractions_only: the state of a withdrawal in the payment draft, Section 3.9."""
     anchors = anchors or {}
     set_by = "the presenter (a Receipt, a time-stamp token or the vector)"
     if upper_time_bound is None:
         # -04 Section 3: the checker sets the bound itself; by default it is the time it first held the record's bytes.
         upper_time_bound, set_by = canonical_now(), "default: the time this checker first held the record's bytes"
     out = {"checker": "vrcheck.py, reference checker for " + DRAFT,
-           "policy_sha256": sha256hex(canonical(policy)),            # D40, -02 lines 460-461: over canonical form
+           "policy_sha256": _policy_digest(policy),                  # D40, -02 lines 460-461: over canonical form
            "trust_anchors_sha256": {k: sha256hex(canonical(v)) for k, v in sorted(anchors.items())},  # D40
            "upper_time_bound": upper_time_bound,                     # D40, -02 line 459-460
            "upper_time_bound_set_by": set_by,
            "environment": checker_environment(),                     # -04 Section 4.4
+           "checked_at": canonical_now(),     # -07 Section 4.4: the time of this check; no step reads it
+           "container": "not tested: no container was handed to this checker (-07 Section 3; README)",
            "held": held.sources}
     try:
         nc = json.loads(record_bytes).get("not_checked")
@@ -1041,21 +1249,22 @@ def _run(record_bytes, policy, upper_time_bound, items, held, anchors=None, cont
             out["not_checked"] = nc       # -06 Section 4.4: the report repeats it, as the issuer's statement, in
     except (ValueError, AttributeError):  # every report, a report of no verdict included (e01, g14, g31
         pass                              # found the first version repeating it only where a step ran)
-    try:
+    pol, why = read_policy(policy)
+    if pol is None:                                                   # D42, -02 lines 472-474
+        out.update(state="no verdict", steps=None, reasons={"policy": "invalid: " + why})
+        out["summary"] = summary_line(out)
+        return out
+    try:                                                              # -07 Section 4.5: after the policy
         instant(upper_time_bound)
     except NotATime as x:
         # The checker's own input names no instant: no step can run, and the record is not at fault.
         out.update(state="no verdict", steps=None, reasons={"upper_time_bound": "does not parse as a time: %s" % x})
         out["summary"] = summary_line(out)
         return out
-    pol, why = read_policy(policy)
-    if pol is None:                                                   # D42, -02 lines 472-474
-        out.update(state="no verdict", steps=None, reasons={"policy": "invalid: " + why})
-        out["summary"] = summary_line(out)
-        return out
     out["policy_members_not_used"] = pol["not_used"]                   # -03 Sections 4.4, 4.5
     ctx = {"policy": pol, "upper_time_bound": upper_time_bound, "items": items, "held": held, "anchors": anchors,
-           "s7": {}, "s7_track": True, "top": record_bytes, "top_ub": upper_time_bound, "top_container": container if container_presented else None}
+           "s7": {}, "s7_track": True, "containers_tested": container_presented, "top": record_bytes, "top_ub": upper_time_bound,
+           "top_containers": [container] if container else [], "own_retractions_only": own_retractions_only}
     rep = check(record_bytes, ctx)
     out.update(rep)
     if rep.get("steps") is not None:
@@ -1066,6 +1275,13 @@ def _run(record_bytes, policy, upper_time_bound, items, held, anchors=None, cont
             out["record_check_environment"] = c["environment"]    # -04 Section 4.4: repeated where the record has it
     except (ValueError, AttributeError):
         pass
+    if rep.get("steps") is not None:
+        at = parse_record(record_bytes).get("act_time")
+        out["act_time"] = "the record states none" if at is None else at    # -07 Section 4.4: the report says when it is absent
+        rec = parse_record(record_bytes)
+        out["not_used"], out["not_cited"] = evidence_left_out(rec, ctx, "re_run_result" in rep)
+        out["no_time_bound"] = list(dict.fromkeys(ctx.get("no_time_bound", [])))    # -07 Section 4.4
+        out["by_judgement"] = isinstance(rec.get("check"), dict) and rec["check"].get("rule") == "judgement"
     if ctx.get("rule_detail"):
         out["rule_detail"] = ctx["rule_detail"]
     if ctx.get("rule_ran"):
@@ -1091,28 +1307,61 @@ def _run(record_bytes, policy, upper_time_bound, items, held, anchors=None, cont
     return out
 
 
+def _names_instant(x):
+    try:
+        instant(x)
+        return True
+    except NotATime:
+        return False
+
+
 def items_from_vector(v):
     items = {}
     for it in v.get("evidence_items", []):
-        b = base64.b64decode(it["b64"])
-        items[sha256hex(b)] = {"bytes": b, "upper_time_bound": it.get("upper_time_bound"), "container": it.get("container")}
+        b = base64.b64decode(it["b64"]); h = sha256hex(b); ub = it.get("upper_time_bound"); old = items.get(h)
+        if old is not None:                      # -07 4.3: "Where an item has more than one upper time bound, the earliest one applies."
+            two = [x for x in (old["upper_time_bound"], ub) if x is not None]
+            try:
+                ub = min(two, key=instant) if two else None
+            except NotATime:
+                ub = next(x for x in two if not _names_instant(x))
+        items[h] = {"bytes": b, "upper_time_bound": ub, "containers": (old or {}).get("containers", []) + ([it["container"]] if it.get("container") else [])}
     return items
 
 
 def run_vector(v, extra_hold=()):
-    """A vector names, in hold, the modules under held/ it needs beyond the test suite (vectors from -02 on)."""
+    """A vector names, in hold, the modules under held/ it needs beyond the test suite (vectors from -02 on). From -07 a
+    vector can give the bytes of its policy, in policy_b64, in place of the member policy."""
     held = load_held([TEST_SUITE] + [os.path.join(HERE, "held", h) for h in v.get("hold", [])] + list(extra_hold))
-    return run(base64.b64decode(v["record_b64"]), v["policy"], v["upper_time_bound"], items_from_vector(v), held,
-               anchors=v.get("trust_anchors"), container=v.get("container"), container_presented="container" in v,
-               revisions_held=v.get("revisions_held", ()))
+    policy, broken = v.get("policy"), None
+    if "policy_b64" in v:
+        raw = base64.b64decode(v["policy_b64"])
+        try:
+            policy = parse_strict_json(raw)
+        except ParseError as x:                            # -07 Section 4.5: its bytes are not strict JSON
+            policy, broken = None, str(x)
+    out = run(base64.b64decode(v["record_b64"]), policy, v["upper_time_bound"], items_from_vector(v), held,
+              anchors=v.get("trust_anchors"), container=v.get("container"), container_presented="container" in v,
+              revisions_held=v.get("revisions_held", ()), own_retractions_only=v.get("checked_as") == "withdrawal")
+    if broken is not None:
+        out["reasons"] = {"policy": "invalid: its bytes are not strict JSON (%s)" % broken}
+        out["policy_sha256"] = sha256hex(raw)              # -07 Section 4.4: no canonical form, so the digest of the bytes
+    return out
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     hold = []
-    while args and args[0] == "--hold":
+    while len(args) > 1 and args[0] == "--hold":
         hold.append(args[1])
         args = args[2:]
+    if not args:
+        print("use: python3 vrcheck.py [--hold <module>] <case file>...", file=sys.stderr)
+        sys.exit(2)
+    code = 0
     for path in args:
-        v = json.load(open(path, encoding="utf-8"))
-        print(path, json.dumps(run_vector(v, hold), ensure_ascii=False))
+        with open(path, encoding="utf-8") as f:
+            rep = run_vector(json.load(f), hold)
+        print(path, rep["headline"], json.dumps(rep, ensure_ascii=False))
+        code = max(code, EXIT_CODES[rep["state"]])
+    sys.exit(code)

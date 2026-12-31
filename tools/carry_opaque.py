@@ -61,7 +61,10 @@ NOT_CHECKED = {
 
 def issuer_key(question):
     """The key of the issuer's record for this question."""
-    return json.load(open(LIST, encoding="utf-8"))["keys"][question]
+    keys = json.load(open(LIST, encoding="utf-8"))["keys"]
+    if question not in keys:
+        sys.exit("KEY OF ANOTHER FORM %r: tools/issuer_keys.json has no new key for it" % question)
+    return keys[question]
 
 
 def opaque(key):

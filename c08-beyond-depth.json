@@ -36,5 +36,5 @@
     "sha256": "f5fc1f34f64a80c012d0bee911fec1ac854190bd24d886d358086c3795fb24ea"
   },
   "depends_on_interpretation": "I-5",
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The citation is deeper than citation_depth: NOT RUN."
 }

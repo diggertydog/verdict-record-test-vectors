@@ -16,6 +16,8 @@ DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
 def _obj(b):
+    if re.search(rb"[0-9]{4301}", b):            # -07 Section 4.3: a limit of this software is not a fault of the item
+        raise OverflowError("an item holds a number of more than 4300 digits")
     try:
         o = json.loads(b.decode("utf-8"))
     except (UnicodeDecodeError, ValueError, RecursionError):
@@ -35,12 +37,15 @@ class AsApprovedOrdered:
     point at which the payment could still be stopped; receipt, at the commit of the payment; outcome, after its
     effect. The rule reads the held bytes of each item itself.
 
-    Order. The receipt shows that the approval existed before the commit when its member approval_sha256 is the
-    approval's digest. Nothing else shows the order. A time that an item states is never read.
+    Order. When the member approval_sha256 of the receipt is the approval's digest, the approval existed before the
+    receipt was written. That is all it shows. Nothing shows when the receipt was written, so it does not show that the
+    approval came before the commit. A time that an item states is never read.
     Amounts. amount_minor of the approval and of the outcome, whole numbers in the minor unit of currency (cents for
     EUR), read as the exact integers written; currency, a string compared by code points.
-    Result: "order not established" when the receipt does not show the order; else "not comparable" when either item
-    lacks a whole-number amount_minor or a currency; else "as approved" when the amounts and the currencies are
+    An amount written with a fraction or an exponent, such as 12000.0, is not a whole number here. Where an item has one
+    member name twice, the last one counts.
+    Result, the first that applies: "order not established" when the receipt does not show the order; "not comparable"
+    when either item lacks a whole-number amount_minor or a currency; else "as approved" when the amounts and the currencies are
     equal; else "not as approved"."""
     NAME = "urn:example:verdict-record:rule:as-approved-ordered:v1"
     RAN = "specification"

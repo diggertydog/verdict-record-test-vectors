@@ -1,0 +1,35 @@
+{
+ "name": "h49-no-such-body-member",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "An input names a member that body does not have: step 3 FAILs.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoiYWJzZW50In0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjRjOTRkNDZiYWFmYTdiZjYxNGExYzczMTk1NjRhM2ZjZjQwNmIwYmJmY2Y3MWQ0ODY1ZjNhMjgxMmZiNjNjZGMifV0sImtleSI6ImstMDcwMCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "26c53608d20abeb6d5a2c5785ed96ddc35af9c839a1a318bfc8a767975355431",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "8d301e44da34b03792b7d7c06d5da68f9fd845306b887665acb31f511851eaaa"
+ },
+ "decided_by": "The member or the pointer does not resolve, or the item is not JSON: FAIL."
+}

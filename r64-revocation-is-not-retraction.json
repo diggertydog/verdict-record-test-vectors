@@ -1,7 +1,7 @@
 {
   "name": "r64-revocation-is-not-retraction",
-  "section": "draft-wright-agent-authority-record-01 Section 4.1",
-  "description": "The grantor, not the issuer, writes a record with AR1's kind and key that supersedes AR1 and has retracts true. Its walk takes no step: released. A revocation does not retract the authority record.",
+  "section": "draft-wright-agent-authority-record-02 Section 4.1",
+  "description": "The grantor, not the issuer, writes a record with AR1's kind and key that supersedes AR1 and has retracts true. The writers differ, so it retracts nothing: released. A revocation does not retract the authority record.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImI3NTI4M2QyN2NmYjkxMzgwMWY3M2MzMmQ2YTM3ZGU5NTg1MTRjOTk1NzI4YTQzNmVmM2ZkZjc1MzY4ZjhiZTgifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiI4MzQwMGZhNzJmN2ZiN2JhM2MwNjVjMGIxOTllNjVhMiIsImtpbmQiOiJhZ2VudC1hY3QiLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYWdlbnQuZXhhbXBsZSJ9",
   "record_sha256": "a86bd720e8a822c03881fa2fa4c0c13d5066e0896e91eab18ee5de383be9a5c8",
   "evidence_items": [
@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "b6f6b62958666e2a105d59c4f58dc69cce6a8f2fc4f66cd9eaf510560f48454e"
+    "sha256": "fad48963b329e882e176ca6a97414f9dcc3283a4a6fd2ca8bda33def1323df04"
   },
   "hold": [
     "test_writer_key.py"

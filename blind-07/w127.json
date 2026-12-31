@@ -1,0 +1,31 @@
+{
+ "name": "w127",
+ "record_b64": "eyJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJ0In0sImQiOiI0YTYwYmY3ZDRiYzFlNDg1NzQ0Y2Y3ZThkMDg2MDUyNDc1MmZjYTFjZTQyMzMxYmU3YzQzOWZkMjMwNDNmMTUxIn0sImNoZWNrIjp7ImlucHV0cyI6eyJpdGVtIjoiZCJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QtZnJvbS1ieXRlczp2MiJ9LCJldmlkZW5jZSI6W10sImtleSI6ImEiLCJraW5kIjoiayIsIm5vdF9jaGVja2VkIjpbXSwic3VwZXJzZWRlcyI6bnVsbCwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJ3MSJ9",
+ "record_sha256": "6ec1453b8dd8985c8ef91add6db1d36f731efa7fc259706b460f6c423b9d2c0c",
+ "evidence_items": [],
+ "upper_time_bound": "2026-12-20T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "k"
+  ],
+  "formats": [
+   "verdict-record/2",
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:json-object:v1"
+  ],
+  "citation_depth": 3
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "834845add24f1327536a6ce08568954a3bd3da8cdeeee5058c6eab273edb81ca"
+ }
+}

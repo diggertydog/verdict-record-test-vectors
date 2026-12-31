@@ -101,8 +101,11 @@ class AtLeastFromBytes:
     lowercase hex digits; otherwise the input is of the wrong type, a FAIL of step 3. The rule reads the held bytes
     with that digest itself (-04 Section 4.3: a rule can take an item's digest and read the held bytes by its own
     stated rules). It parses them as JSON and reads the members n and m as the exact integers written, of any size.
+    That is the rule. This program reads at most 4300 digits in one number. A longer number is a limit of the program:
+    step 3 is NOT RUN (-07 Section 4.3), and the rule gives no result.
     The result is "pass" when n >= m, "fail" when n < m, and "not-comparable" when the bytes are not a JSON object
-    with integer members n and m. The checker's own reading of numbers takes no part (g51)."""
+    with integer members n and m. The checker's own reading of numbers takes no part (g51). Where the item has one
+    member name twice, the last one counts. at-least-from-bytes:v2 (held/rules_07.py) refuses that reading."""
     NAME = "urn:example:verdict-record:rule:at-least-from-bytes"
     RAN = "specification"
 
@@ -119,7 +122,10 @@ class AtLeastFromBytes:
     @staticmethod
     def rerun(values, ctx):
         import json
+        import re
         b = ctx["items"][values["item"]]["bytes"]
+        if re.search(rb"[0-9]{4301}", b):        # -07 Section 4.3: a limit of this software is not a fault of the item
+            raise OverflowError("the item holds a number of more than 4300 digits")
         try:
             o = json.loads(b.decode("utf-8"))
         except (UnicodeDecodeError, ValueError, RecursionError):

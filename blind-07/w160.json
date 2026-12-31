@@ -1,0 +1,38 @@
+{
+ "name": "w160",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTQ6MTUuNDQzMjc3WiIsImFjdG9yIjp7ImlkIjoiYS04ZDUyIiwibW9kZWwiOiJub25lLTExNiIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSAzYTY0Y2ZjNiJ9LCJuMSI6LTIsIm4yIjo0OSwiczEiOiJhNDFkYzFhYiJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiYSI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6IiJ9fSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiI2YmY3YzdhYmMxZTY0ZTljNDNiYTEzMTg2YWNiMjA0YzNiODk2ZmVjNzc5YjFlZmNjZDJlNWMyNGJkYzljMTdkIn1dLCJrZXkiOiIwOTIzNWYwM2U3N2E5NzRiZjA3ZWUyMTU0ZGE0MGM0YSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6ImYtNWZhMSIsInJlYXNvbiI6InItNWE2MyJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXItYTgzMy5leGFtcGxlIn0=",
+ "record_sha256": "b3ca0134fab56369c35dda20183e362702f72f9ca47fc6d82dbb9ec184f5a21b",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MTk6NDMuMDk4Mzc2WiIsImFjdG9yIjp7ImlkIjoiYS1jZGMwIiwibW9kZWwiOiJub25lLTZkOSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA2OGZmNzc1OSJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoieWVzIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W10sImtleSI6IjczYjM0YWFkNTRjYTNkNGNiM2ExODc0OWVlNWMxZWRkIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vX2FjY2VzcyIsImZpZWxkIjoiZi01ZGJiIiwicmVhc29uIjoici02YTI2In1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci1mYWY3LmV4YW1wbGUifQ==",
+   "upper_time_bound": "2027-01-01T00:00:00Z"
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "258991cf0e913c832526ec9fa12ca38f8b75fdc44666dccd4d801237dd2c2f56"
+ }
+}

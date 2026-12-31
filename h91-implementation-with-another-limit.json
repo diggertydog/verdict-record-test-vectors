@@ -1,0 +1,38 @@
+{
+ "name": "h91-implementation-with-another-limit",
+ "section": "draft-wright-verdict-record-07 Section 1.3",
+ "description": "The rule name binds an implementation whose limit is 150.00 EUR. The checker holds only the one whose limit is 1,000,000.00 EUR. The two differ in that value alone, and their digests differ: step 3 is NOT RUN.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImFtb3VudF9taW5vciI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9hbW91bnRfbWlub3IifX0sInJlc3VsdCI6InJlZnVzZWQ6IG92ZXIgdGhlIGxpbWl0IiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YWN0LXdpdGhpbi1maXhlZC1saW1pdDtzaGEyNTY9MzdiMDhkYTFkZTVlMTBiYTA2ZTk5N2U0OGJlOTlmZjYyMjhhNTY5MjI2MTJkNzAwNjYxNzRlMGFjNzNlMDlmOSJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjUzNzU3OTRjZDk0YjI3YTIzM2FjNmQxNGU2YjM4NTJkZGVhZWE5NzRkODk3NDgwMmVhNDViMjVjNDE5ZjFiYjkifV0sImtleSI6ImstMDcwMCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "75802cb81661adfcdd8684513737e8a575b9f5a032dfdd4fc6c7e2d528854cc2",
+ "evidence_items": [
+  {
+   "b64": "eyJhbW91bnRfbWlub3IiOjk5OTAwMDAwLCJsaW1pdF9taW5vciI6MTUwMDB9"
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "2cb1923189b236408e67d2ee0386af502a109841ba523946bcaec039e162a73a"
+ },
+ "decided_by": "The digest then covers each fixed value that the implementation uses, such as a limit.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

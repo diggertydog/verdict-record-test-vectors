@@ -31,5 +31,5 @@
     ],
     "sha256": "30b269a8c9c2419b86885631a19fa55996ba0e693b0fbaf09f0f93cab4ed8d7b"
   },
-  "decided_by": "other than in evidence and check"
+  "decided_by": "A sha256 has 64 characters. Otherwise step 2 FAILs."
 }

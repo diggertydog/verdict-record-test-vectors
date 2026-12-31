@@ -14,7 +14,7 @@ each object. It checks each altered record twice:
   kept     the container is the one that came with the record;
   relabel  the container names the digest of the altered bytes, and keeps its old signature.
 
-What each answer must be (-06 Sections 2.1 to 2.3 and 3). A record that breaks the form is refused before any step. Any
+What each answer must be (-07 Sections 2.1 to 2.3 and 3). A record that breaks the form is refused before any step. Any
 other altered record is held, because the container does not show it to be the writer's. That is so even where a step
 FAILs. So an altered record is refused or held, and never released.
 
@@ -123,9 +123,14 @@ def main(argv):
     anchors = {"writers": {"issuer.example": {"key-1": pub}}}
     bad, checks, count = [], 0, {}
     for name, signed, held_items in subjects():
-        items = {V.sha256hex(b): {"bytes": b, "upper_time_bound": BOUND} for b in held_items}
-        box = {"kind": kind, "algorithm": "Ed25519", "writer": "issuer.example", "key_ref": "key-1",
-               "record_sha256": V.sha256hex(signed), "signature_b64": base64.b64encode(sk.sign(signed)).decode()}
+        def signed_box(b):
+            return {"kind": kind, "algorithm": "Ed25519", "writer": "issuer.example", "key_ref": "key-1",
+                    "record_sha256": V.sha256hex(b), "signature_b64": base64.b64encode(sk.sign(b)).decode()}
+
+        # A cited verdict record has its own container: it verifies only when its own state is released (-07 Section 4.3).
+        items = {V.sha256hex(b): dict({"bytes": b, "upper_time_bound": BOUND},
+                                      **({"container": signed_box(b)} if b'"v":"verdict-record/2"' in b else {})) for b in held_items}
+        box = signed_box(signed)
 
         def check(b, container):
             return V.run(b, POLICY, BOUND, items, held, anchors=anchors, container=container, container_presented=True)

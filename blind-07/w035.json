@@ -1,0 +1,41 @@
+{
+ "name": "w035",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MzI6NDcuODU2MDI2WiIsImFjdG9yIjp7ImlkIjoiYS1mOGY0IiwibW9kZWwiOiJub25lLTVmNSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBjNzI3NDg4MCJ9LCJuMSI6OTIsIm4yIjo0MSwiczEiOiJkOTMzZWVlYyJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiYSI6Im4yIiwiYiI6Im4yIn0sInJlc3VsdCI6ImVxdWFsIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6ZXF1YWxzIn0sImV2aWRlbmNlIjp7fSwia2V5IjoiOTNmN2ZiN2YwNDdiNDU4NGVmMjVkZDM0YmY4MDJlYTYiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci1jYmM4LmV4YW1wbGUifQ==",
+ "record_sha256": "234428b07a11862aef493068bd70f0df813568ce72bf2c2ee123db9b03e06847",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTE6MzkuNzQ2OTgwWiIsImFjdG9yIjp7ImlkIjoiYS1hZDk0IiwibW9kZWwiOiJub25lLTFlZiIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBlZTg5ZDY1MCJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoieWVzIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W10sImtleSI6IjQ2YmFlZGVmODQ3ZWQyZDg0MDhjM2IwZmMzYzUyMGNlIiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm9fYWNjZXNzIiwiZmllbGQiOiJmLTA1ZWYiLCJyZWFzb24iOiJyLTNhY2IifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTViZmUuZXhhbXBsZSJ9",
+   "upper_time_bound": "2027-01-01T00:00:00Z"
+  },
+  {
+   "b64": "77u/eyJvayI6dHJ1ZX0gICA="
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "75e51808eca322980700128ee5413497f100937b52abed6bcae86ff43ecc6ab1"
+ }
+}

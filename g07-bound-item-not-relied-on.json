@@ -35,5 +35,5 @@
     ],
     "sha256": "66e254fe3947c965427d52f74c94e7a1700047a5bff6bb379b6f95b14ece94a4"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The item is not held, or step 2 does not rely on it: NOT RUN."
 }

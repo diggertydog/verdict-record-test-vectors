@@ -1,0 +1,87 @@
+{
+ "name": "j50-the-same-withdrawal-checked-as-any-record",
+ "section": "draft-wright-payment-verdict-intent-02 Section 3.9",
+ "description": "The items of j49, in a check that is not the one of Section 3.9, item 4. The checker relies on the payee's retraction: step 2 is NOT RUN.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInBheW1lbnRfY2hhbGxlbmdlIjp7ImlkIjoiYy0xIiwicmVhbG0iOiJzaG9wLmV4YW1wbGUiLCJyZXF1ZXN0X3NoYTI1NiI6IjFmNThiOTE0NWIyNGQxMDhkN2FjMzg4ODczMzhiM2VhMzIyOTgzM2I5YzFlNDE4MjUwMzQzZjkwN2JmZDEwNDcifSwicmV0cmFjdHMiOnRydWUsInZhbHVlIjo0fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoiZmFpbCIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNGM5NGQ0NmJhYWZhN2JmNjE0YTFjNzMxOTU2NGEzZmNmNDA2YjBiYmZjZjcxZDQ4NjVmM2EyODEyZmI2M2NkYyJ9LHsiZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjcyMmY1NjFmODFjOGQxMzY4ZjE5MzY2M2FmYWUyOWYzYjY0ODA4ODNmZjQ1ZmExNjVmMGQ2MDNhNGQ5NDYyYWYifV0sImtleSI6ImstMDgwMCIsImtpbmQiOiJwYXltZW50LXNldHRsZW1lbnQiLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJzdXBlcnNlZGVzIjoiNDU3YzcwNDg0ODdjMzU2MzcxZDYzNzUyOTM5YTI0NWI2NjBlMDI3NjNkOWJmMGFlNTFhODBjNDJmODU3NmEwOCIsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6Miwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "9925bdc6f79785e7bb9152f9bbe8fbc8b96bd508ec36ab1b0597c2ae6f53bf43",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  },
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInBheW1lbnRfY2hhbGxlbmdlIjp7ImlkIjoiYy0xIiwicmVhbG0iOiJzaG9wLmV4YW1wbGUiLCJyZXF1ZXN0X3NoYTI1NiI6IjFmNThiOTE0NWIyNGQxMDhkN2FjMzg4ODczMzhiM2VhMzIyOTgzM2I5YzFlNDE4MjUwMzQzZjkwN2JmZDEwNDcifSwidmFsdWUiOjd9LCJjaGVjayI6eyJpbnB1dHMiOnsibWluIjoibWluIiwidmFsdWUiOiJ2YWx1ZSJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI0Yzk0ZDQ2YmFhZmE3YmY2MTRhMWM3MzE5NTY0YTNmY2Y0MDZiMGJiZmNmNzFkNDg2NWYzYTI4MTJmYjYzY2RjIn0seyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiNzIyZjU2MWY4MWM4ZDEzNjhmMTkzNjYzYWZhZTI5ZjNiNjQ4MDg4M2ZmNDVmYTE2NWYwZDYwM2E0ZDk0NjJhZiJ9XSwia2V5Ijoiay0wODAwIiwia2luZCI6InBheW1lbnQtc2V0dGxlbWVudCIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+   "upper_time_bound": "2026-11-01T08:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "457c7048487c356371d63752939a245b660e02763d9bf0ae51a80c42f8576a08",
+    "writer": "assessor.example",
+    "key_ref": "key-w"
+   }
+  },
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNGM5NGQ0NmJhYWZhN2JmNjE0YTFjNzMxOTU2NGEzZmNmNDA2YjBiYmZjZjcxZDQ4NjVmM2EyODEyZmI2M2NkYyJ9XSwia2V5Ijoiay0wNzExIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoib3RoZXItYXNzZXNzb3IuZXhhbXBsZSJ9",
+   "upper_time_bound": "2026-11-01T07:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "722f561f81c8d1368f193663afae29f3b6480883ff45fa165f0d603a4d9462af",
+    "writer": "other-assessor.example",
+    "key_ref": "key-d"
+   }
+  },
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInJldHJhY3RzIjp0cnVlLCJ2YWx1ZSI6NH0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6ImZhaWwiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjRjOTRkNDZiYWFmYTdiZjYxNGExYzczMTk1NjRhM2ZjZjQwNmIwYmJmY2Y3MWQ0ODY1ZjNhMjgxMmZiNjNjZGMifV0sImtleSI6ImstMDcxMSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJzdXBlcnNlZGVzIjoiNzIyZjU2MWY4MWM4ZDEzNjhmMTkzNjYzYWZhZTI5ZjNiNjQ4MDg4M2ZmNDVmYTE2NWYwZDYwM2E0ZDk0NjJhZiIsInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6Miwid3JpdGVyIjoib3RoZXItYXNzZXNzb3IuZXhhbXBsZSJ9",
+   "upper_time_bound": "2026-11-01T09:00:00.000000Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "bb33b1bb93c249a97440d5d8a89aa3881236dcd34a66c57ed7dcdc00e128303e",
+    "writer": "other-assessor.example",
+    "key_ref": "key-d"
+   }
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps",
+   "not_relied_on",
+   "retractions",
+   "differs_without_retraction"
+  ],
+  "sha256": "3a7bda980ee9c760a7091a66386cbe614c89fd19867c4ab4c28546d116c278c5"
+ },
+ "decided_by": "For this state alone, the method's checker applies no retraction of another record.",
+ "hold": [
+  "test_writer_key.py"
+ ],
+ "trust_anchors": {
+  "writers": {
+   "assessor.example": [
+    "key-w"
+   ],
+   "other-assessor.example": [
+    "key-d"
+   ]
+  }
+ },
+ "container": {
+  "kind": "test-writer-key",
+  "record_sha256": "9925bdc6f79785e7bb9152f9bbe8fbc8b96bd508ec36ab1b0597c2ae6f53bf43",
+  "writer": "assessor.example",
+  "key_ref": "key-w"
+ }
+}

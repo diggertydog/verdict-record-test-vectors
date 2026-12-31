@@ -1,0 +1,36 @@
+{
+ "name": "h83-broken-package-cited-as-bytes",
+ "section": "draft-wright-verdict-record-07 Section 2.2",
+ "description": "A package does not parse, and the issuer needs to say so. The record cites it as plain bytes, and a rule tests whether the bytes parse. The record states \"does not parse\": released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Iml0ZW0iOnsiZXZpZGVuY2UiOjB9fSwicmVzdWx0IjoiZG9lcyBub3QgcGFyc2UiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTpwYXJzZXMtYXMtanNvbjp2MSJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIiwic2hhMjU2IjoiYTc5ZTBiMzZiZDgyYzM4NzFiNTU2YWQ1MGQwYTIwZWQ3YWUzNmFkMTlkZDdhNGVhNzdjMWY0ZmE4NjNlNDgwMCJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "68b71b6b22569ba543b3dd4090725aee577aed36e71927a287e1d5c1dc8a9daf",
+ "evidence_items": [
+  {
+   "b64": "eyJwYWNrYWdlIjoicC0xIiwiZmlsZXMiOls="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "application/octet-stream"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "972d7405d5fff547d62f2b5cfc3cd22c8290b491256f70d8747967d5b0bb8ff0",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "48d457d150069858f93af37c543c63c30ca544b61caa53fb5cf26ac8d2cb7bd8"
+ },
+ "decided_by": "An issuer can cite bytes that do not parse with the format application/octet-stream.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

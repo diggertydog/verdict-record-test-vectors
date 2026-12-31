@@ -1,0 +1,50 @@
+{
+ "name": "h84-five-documents-two-sources",
+ "section": "draft-wright-verdict-record-07 Section 5",
+ "description": "Four of the five documents rest on one source. The record states two sources: released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImRvY18xIjp7ImV2aWRlbmNlIjowfSwiZG9jXzIiOnsiZXZpZGVuY2UiOjF9LCJkb2NfMyI6eyJldmlkZW5jZSI6Mn0sImRvY180Ijp7ImV2aWRlbmNlIjozfSwiZG9jXzUiOnsiZXZpZGVuY2UiOjR9fSwicmVzdWx0Ijp7ImRvY3VtZW50cyI6NSwic291cmNlcyI6Mn0sInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmRpc3RpbmN0LXNvdXJjZXM6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI5NzliMWY2ZTI1MGU4ODUxYWNjZjc2YmI5NDg5NWQwYjM0YmE2ZmUyNjYyM2Q3ZjdhYmVjMzk3OWY0OTY2OWQ5In0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMjZlZmM2M2E4Yjg1M2ZhMmNhNjg2OGVlMzdjYzRkYTQ0YWNiMTNlNDliNTdjMWMxMmM3YmNmZTA5OGExMDQzZSJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImY1NWNmYWM0Y2M5NDEzOTYxZDUyNTRhNzY2YmM4Y2RhMzI1ZWNhZjQ1MjViNzcxMjBjZTMyNTg0M2M3YWM3MTYifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiIxOWM3MDMzOTk5MmI5ZmUzNzg2YmNmNDI0MmNiNTQ2OTk4ZWVmNzI2N2ZjMjg4ODk0ZjY0NDcyMjA2MTdlZThiIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNmQ2MmNjNDk1NWY5NDBjMTc5MDMxMzY5ODJiMGM2OWUxOTliM2FmODMzZTRlMmMwNzk3MDQ0ZmNkMWU1OGMyYiJ9XSwia2V5Ijoiay0wN2Q0Yzk5ZDQ5Iiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "5c1569acd7c0ef1cf94b998f6dc4a01a963c716cb61569f0421143137f577eb4",
+ "evidence_items": [
+  {
+   "b64": "eyJkb2MiOjEsInNvdXJjZSI6IndpcmUuZXhhbXBsZSJ9"
+  },
+  {
+   "b64": "eyJkb2MiOjIsInNvdXJjZSI6IndpcmUuZXhhbXBsZSJ9"
+  },
+  {
+   "b64": "eyJkb2MiOjMsInNvdXJjZSI6IndpcmUuZXhhbXBsZSJ9"
+  },
+  {
+   "b64": "eyJkb2MiOjQsInNvdXJjZSI6IndpcmUuZXhhbXBsZSJ9"
+  },
+  {
+   "b64": "eyJkb2MiOjUsInNvdXJjZSI6ImNvdXJ0LmV4YW1wbGUifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "468cc7075a332af29f6076c3bfbd4733f74a8c277b0ab4294666bc0c6281f410"
+ },
+ "decided_by": "Documents that rest on one source count as one source.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

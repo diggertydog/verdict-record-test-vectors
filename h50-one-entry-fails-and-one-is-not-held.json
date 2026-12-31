@@ -1,0 +1,37 @@
+{
+ "name": "h50-one-entry-fails-and-one-is-not-held",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The checker does not hold the first item, and the second does not parse: step 2 FAILs, and the report names both.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7Im1pbiI6Im1pbiIsInZhbHVlIjoidmFsdWUifSwicmVzdWx0IjoicGFzcyIsInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOmF0LWxlYXN0In0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNGM5NGQ0NmJhYWZhN2JmNjE0YTFjNzMxOTU2NGEzZmNmNDA2YjBiYmZjZjcxZDQ4NjVmM2EyODEyZmI2M2NkYyJ9LHsiZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjBlODZlZGY4ZDE4Y2E3Mzk2YWUzMmI3ZTQ5NjExNzg4MWUxMjYxOWVkZTI0ZWFmZDY2YzI2MTY1NzQ4ZjA2OWQifV0sImtleSI6ImstMDcwMCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "442461f54dda87194e8aff76542261664a7c8dc726afdea5cd9cfe18909570ea",
+ "evidence_items": [
+  {
+   "b64": "Ynl0ZXMgY2l0ZWQgYXMgYSB2ZXJkaWN0IHJlY29yZCB0aGF0IGFyZSBub3Qgb25l",
+   "upper_time_bound": "2026-11-01T11:00:00.000000Z"
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps",
+   "not_relied_on"
+  ],
+  "sha256": "b1c09d8582fd1c5b4f16164af93c3c0f5342b4bb1e82d18447911afb09917363"
+ },
+ "decided_by": "If one entry gives FAIL, step 2 FAILs."
+}

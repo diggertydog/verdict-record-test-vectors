@@ -35,5 +35,5 @@
     ],
     "sha256": "10ccdf24d9a58068fff186fdee3d107f5d902491072f1e3afa85195b7a0b0a37"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "The member or the pointer does not resolve, or the item is not JSON: FAIL."
 }

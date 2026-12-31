@@ -1,0 +1,38 @@
+{
+ "name": "h86-a-fact-and-no-question-of-law",
+ "section": "draft-wright-verdict-record-07 Section 5",
+ "description": "The invoice was paid after its due date. The result states that fact, and says that the rule tested no question of law: released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImR1ZV9vbiI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9kdWVfb24ifSwicGFpZF9vbiI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9wYWlkX29uIn19LCJyZXN1bHQiOnsiZmFjdCI6InBhaWQgYWZ0ZXIgdGhlIGR1ZSBkYXRlIiwibGF3Ijoibm90IHRlc3RlZCJ9LCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTpmYWN0LWFwYXJ0LWZyb20tbGF3OnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiMTQzMDZjZjM1MWJhODBmYmE0ZjA1ZWMxMWU1MTQxNDgyNDk3OTAyZTgwNTg4NzBlMDZjZTNmMjhkMjZmNjI3OCJ9XSwia2V5Ijoiay0wNzAwIiwia2luZCI6ImNoZWNrLXJ1biIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vdF9hc3Nlc3NlZCIsImZpZWxkIjoid2hvIHNldCB0aGUgc21hbGxlciBudW1iZXIiLCJyZWFzb24iOiJUaGUgcnVsZSBjb21wYXJlcyB0d28gbnVtYmVycy4ifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiYXNzZXNzb3IuZXhhbXBsZSJ9",
+ "record_sha256": "40ac50a7314578405ea77af0c0d985234418f6caee254f0bbcf84a09ba4ef426",
+ "evidence_items": [
+  {
+   "b64": "eyJkdWVfb24iOiIyMDI2LTEwLTAxIiwicGFpZF9vbiI6IjIwMjYtMTAtMDkifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "f864ece29723156731ed08165aaf4e269e5daad4119a6725518d0a261ed5f6cf"
+ },
+ "decided_by": "A result about a fact does not decide a question of law.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

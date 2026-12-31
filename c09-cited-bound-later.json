@@ -35,5 +35,5 @@
     ],
     "sha256": "eb44266fde6a6cad4df5c45e6daad55b04ead01e3752a9a076319e42928c4dd4"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "Its bound is missing for a cited record, or is later than the bound of the record: NOT RUN."
 }

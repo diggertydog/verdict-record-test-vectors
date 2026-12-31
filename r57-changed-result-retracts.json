@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "0419c6d9ca4acef4c75932f2bf20ea1c84f11c6d2a62e9b3fc44641bf365214f"
+    "sha256": "00753b22d84954a24d7b45f002cddd6a3aae7b61aa8d9528a17bab1efde2cc7a"
   },
   "hold": [
     "test_writer_key.py"

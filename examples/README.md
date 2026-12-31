@@ -13,6 +13,7 @@ another party's checker exists, the example runs it too and reports agreement an
 | `effective-authority/` | Sankarshan Mukhopadhyay | two revocation cases, built over the Appendix A.2 hops | `effective-authority/second_reading.py` (same author, no shared code) | 6 of 6 agree (22 Dec 2026) |
 | `open-issue-9/` | the SCITT common-layer group | the late-correction verdict as registered at sebbi.pro, with its Receipt; Laurent Lemonnier's PRIA V2 statement and Receipt | none | see that directory |
 | `agent-authority-01/` | draft-wright-agent-authority-record-01 (Sencor) | 33 authority records with their items, signed by keys made for the case, with RFC 3161 tokens from DigiCert | none exists | 33 of 33 equal to the sealed answers on 18 Dec 2026 |
+| `agent-authority-02/` | draft-wright-agent-authority-record-02 (Sencor) | 139 authority records with their items, signed by keys made for the case, with RFC 3161 tokens from DigiCert; in 30 cases, tokens are from a test authority | none exists | 139 of 139 equal to the sealed answers on 31 Dec 2026 |
 
 Owed and not yet here:
 

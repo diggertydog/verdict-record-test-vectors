@@ -1,0 +1,39 @@
+{
+ "name": "y107",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTk6NTQuMTk0MTc1WiIsImFjdG9yIjp7ImlkIjoiYS0yODY5IiwibW9kZWwiOiJub25lLTI3OSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBlZGZjMGFhYSJ9LCJuMSI6NCwibjIiOjEzLCJzMSI6ImY4ZTMyNTI2In0sImNoZWNrIjp7ImlucHV0cyI6eyJpdGVtIjp7ImV2aWRlbmNlIjowfX0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdC1mcm9tLWJ5dGVzOnYyIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNDkxZjQ4OGI3YzBiNjI1ZWMyMzVjMzY0ZGI4ZGVmOTk3OGY2YTY4MDNlZTkzNGZlYTJlYjA5ZDhmZGZlNTkzZCJ9XSwia2V5IjoiZmYwNDlmMWRmYjk4ZjA4NjJhODcyNzQzYjgyN2RhMTciLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci04MzM3LmV4YW1wbGUifQ==",
+ "record_sha256": "5c751612cedd27ce251ba226e320c934ac888429fa02144e5e4799b1db766696",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo5NCwibiI6OTgsInQiOiJiMWQ0ZTE2NyJ9",
+   "upper_time_bound": "2026-12-30T11:00:00Z"
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ed26c403c8b6a1ac1ee315483606ac102b05fd1292e46bb934af0e2af6342e35",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "249a2855f6a9ce8e9c6a28c6c39e08af239e383a5c5dd4683a68c27fe1116179"
+ }
+}

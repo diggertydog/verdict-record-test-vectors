@@ -39,7 +39,7 @@ def a2(name, what, by, child=None, pointer=None):
     return out(name, "Appendix A.2", what, by, REF, r, items, h01["policy"], h01["hold"])
 
 
-POINTER = "a pointer that does not resolve;"
+POINTER = "The member or the pointer does not resolve, or the item is not JSON: FAIL."
 FMT = "urn:example:verdict-record:format:opaque"
 POL = {"judgement_kinds": [], "formats": [FMT], "citation_depth": 0}
 DUTY = C({"owes": "outcome receipt r-7", "deliver_by": "2026-10-31T12:00:00Z"})

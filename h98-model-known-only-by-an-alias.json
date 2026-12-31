@@ -1,0 +1,35 @@
+{
+ "name": "h98-model-known-only-by-an-alias",
+ "section": "draft-wright-verdict-record-07 Section 2.2",
+ "description": "The actor is an AI agent. The provider gives only an alias of its model, and does not state the effort level. The record states the alias, names both gaps in not_checked, and states the version of the program around the model: released.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYWdlbnQtNyIsIm1vZGVsIjoiZXhhbXBsZS1tb2RlbCIsIm1vZGVsX3ZlcnNpb24iOiJleGFtcGxlLW1vZGVsLWxhdGVzdCIsInR5cGUiOiJzeXN0ZW0ifSwiYm9keSI6eyJjbGFpbSI6eyJ0ZXh0IjoiVGhlIHZhbHVlIGlzIG5vdCBiZWxvdyB0aGUgbWluaW11bS4ifSwibWluIjo1LCJ2YWx1ZSI6N30sImNoZWNrIjp7ImVudmlyb25tZW50Ijp7Imhhcm5lc3MiOiJleGFtcGxlLWhhcm5lc3MgNC4yLjEiLCJzdGF0ZWRfYnkiOiJhc3Nlc3Nvci5leGFtcGxlIn0sImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjRjOTRkNDZiYWFmYTdiZjYxNGExYzczMTk1NjRhM2ZjZjQwNmIwYmJmY2Y3MWQ0ODY1ZjNhMjgxMmZiNjNjZGMifV0sImtleSI6ImstMDc5OCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub19hY2Nlc3MiLCJmaWVsZCI6ImFjdG9yLm1vZGVsX3ZlcnNpb24iLCJyZWFzb24iOiJUaGUgcHJvdmlkZXIgZ2l2ZXMgYW4gYWxpYXMgb25seS4gTm8gZXhhY3QgdmVyc2lvbiB3YXMgYXZhaWxhYmxlLiJ9LHsiY2F1c2UiOiJub19hY2Nlc3MiLCJmaWVsZCI6ImNoZWNrLmVudmlyb25tZW50LmVmZm9ydCIsInJlYXNvbiI6IlRoZSBwcm92aWRlciBkb2VzIG5vdCBzdGF0ZSB0aGUgZWZmb3J0IGxldmVsLiJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJhc3Nlc3Nvci5leGFtcGxlIn0=",
+ "record_sha256": "0742ae4f770a27837b27ac5477cf9961eae2e290ae14ed665f8ccaaff345ef77",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjo1LCJuIjo3LCJub3RlIjoiYW4gaXRlbSBvZiBhIHRlc3QifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "9361b5c756042530291d1a7e991cef82ab5f459c702160c99c70dadec7876a78"
+ },
+ "decided_by": "Where the issuer knows only an alias of the model, or does not know the effort level, not_checked says so."
+}

@@ -1,0 +1,44 @@
+{
+ "name": "j61-the-change-of-the-person-not-stated",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The items of j60. The record states that the person changed nothing: refused.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImFjdCI6eyJldmlkZW5jZSI6Mn0sImFwcHJvdmFsIjp7ImV2aWRlbmNlIjoxfSwic2hvd24iOnsiZXZpZGVuY2UiOjB9fSwicmVzdWx0Ijp7ImNoYW5nZWRfYnlfcGVyc29uIjpbXSwiY2hhbmdlZF9pbl9hY3QiOltdLCJzaG93biI6eyJhbW91bnRfbWlub3IiOjIxMDAwMCwiY3VycmVuY3kiOiJFVVIiLCJwYXllZSI6InN1cHBsaWVyLmV4YW1wbGUifX0sInJ1bGUiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpydWxlOnNob3duLWFwcHJvdmVkLWRvbmU6djEifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiI3Njc2MTQzMjRlMGYyZDEyNzlmNzBmMWQ5Y2ZlOTkyNWI5OGE3Y2NkN2M4ZDFhYTRmZDY1NGVmOTIzYjBmYmU4In0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiZTRlMTdiYTBhNTE2ODFkZmZmODRmNDZkMjlmNzIyMGM0YjBiNzFkMGU1N2U4Y2Y2NWZhOWEwNzY5ZGE5OWQ5YiJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6IjAzMTNmZmZhOWRmNzAyZTgwMjE5YzJjMzg1YTAxNzZmNzA4MThlZjQ4OTVmZWE3NDcxNDFiNGJmYWVmZmZkMmQifV0sImtleSI6ImstMDdiMzcxYzJiMyIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6IndobyBzZXQgdGhlIHNtYWxsZXIgbnVtYmVyIiwicmVhc29uIjoiVGhlIHJ1bGUgY29tcGFyZXMgdHdvIG51bWJlcnMuIn1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImFzc2Vzc29yLmV4YW1wbGUifQ==",
+ "record_sha256": "c1db5f1606302c4c6818cbcec9c255ff607d5da6170f06a4b0eaa925ee390a09",
+ "evidence_items": [
+  {
+   "b64": "eyJwcmVwYXJlZF9ieSI6ImFnZW50LTciLCJ0ZXJtcyI6eyJhbW91bnRfbWlub3IiOjIxMDAwMCwiY3VycmVuY3kiOiJFVVIiLCJwYXllZSI6InN1cHBsaWVyLmV4YW1wbGUifX0="
+  },
+  {
+   "b64": "eyJhcHByb3ZlZF9ieSI6InBlcnNvbi5leGFtcGxlIiwic2hvd25fc2hhMjU2IjoiNzY3NjE0MzI0ZTBmMmQxMjc5ZjcwZjFkOWNmZTk5MjViOThhN2NjZDdjOGQxYWE0ZmQ2NTRlZjkyM2IwZmJlOCIsInRlcm1zIjp7ImFtb3VudF9taW5vciI6MjEwMDAsImN1cnJlbmN5IjoiRVVSIiwicGF5ZWUiOiJzdXBwbGllci5leGFtcGxlIn19"
+  },
+  {
+   "b64": "eyJhcHByb3ZhbF9zaGEyNTYiOiJlNGUxN2JhMGE1MTY4MWRmZmY4NGY0NmQyOWY3MjIwYzRiMGI3MWQwZTU3ZThjZjY1ZmE5YTA3NjlkYTk5ZDliIiwidGVybXMiOnsiYW1vdW50X21pbm9yIjoyMTAwMCwiY3VycmVuY3kiOiJFVVIiLCJwYXllZSI6InN1cHBsaWVyLmV4YW1wbGUifX0="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "baf0bae13e2f65a51b2e8e982646c43883bf7e7b961e3b82fc57ee4e66c16b7c"
+ },
+ "decided_by": "The result of the re-run MUST equal check.result as a JSON value.",
+ "hold": [
+  "rules_07.py"
+ ]
+}

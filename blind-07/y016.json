@@ -1,0 +1,41 @@
+{
+ "name": "y016",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MzY6MjAuOTgwMzg2WiIsImFjdG9yIjp7ImlkIjoiYS00ODljIiwibW9kZWwiOiJub25lLWQyYSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA4NmRkNjllMyJ9LCJuMSI6MTcsIm4yIjozMiwiczEiOiJkZDg2Zjg0ZiJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiYSI6Im4xIiwiYiI6eyJldmlkZW5jZSI6MCwicG9pbnRlciI6Ii9uIn19LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6ZXF1YWxzIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6bmV2ZXItdmVyaWZpZXMiLCJzaGEyNTYiOiJmODQ4NDRmNzFlYTVkMWRhNDdmNDFhMjMyODg1ZGYxMGQ3ODBiZDE5NjA2MWU2NjNmNzUwOWY5N2VjNTc4NTk0In0seyJmb3JtYXQiOiJ2ZXJkaWN0LXJlY29yZC8yIiwic2hhMjU2IjoiMTk1ZjRmOWYxMDQ0MjY2YmZjMTU5ZWNjZGE5N2E0NTFiYTBiN2E3NDFlNjE3M2U3NGUxOWFhYWY3MTBlMDU5NCJ9XSwia2V5IjoiNmJhYzUxNzI5NmY1NzRkNDgwZjA4YzZjODIwODk0MjYiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJmLTdjNzEiLCJyZWFzb24iOiJyLWEwN2QifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTkzZDQuZXhhbXBsZSJ9",
+ "record_sha256": "8759f0bd5639ce67a8175dd09803e284daf8a40ed783fc8068b561f16cd3cb9c",
+ "evidence_items": [
+  {
+   "b64": "cGxhaW4gMmNhMDhmMDE=",
+   "upper_time_bound": "2026-12-30"
+  },
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NDU6MzYuMTEwNjc2WiIsImFjdG9yIjp7ImlkIjoiYS0zMDJhIiwibW9kZWwiOiJub25lLTAyNyIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBjOWMxZDA2MSJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoieWVzIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W10sImtleSI6IjQ5MWJkZWE4YjdlNmYxNTdhNTc4OTM4NzVhYTIxNDY4Iiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm9fYWNjZXNzIiwiZmllbGQiOiJmLWJjOWUiLCJyZWFzb24iOiJyLTI5MzYifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLWJkMDIuZXhhbXBsZSJ9"
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "b0b11a61f65097a5bc46a6b904d5d4a9a0fbba1bef05b5681912bb45d69d8baf",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "65e06905d37efac43a02213ae3b31b57766fe5177057b71b5d35dc68e14ebfa1"
+ }
+}

@@ -51,7 +51,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "7aed2bd134dc1d0baabd565b73daba3793593ff4276107d5849cf2b1b5dd21ad"
+    "sha256": "04be2c6f6e7f5099b2e7f6c6cb1c702e3cb190fd387d050019113d85be669e66"
   },
   "hold": [
     "test_writer_key.py"
@@ -90,5 +90,5 @@
       ]
     }
   },
-  "decided_by": "So a record that cites a retracted record is held, unless a step FAILs."
+  "decided_by": "A retraction affects it: NOT RUN."
 }

@@ -30,5 +30,5 @@
   "hold": [
     "appendix_a2_hops_parse_only.py"
   ],
-  "decided_by": "If the checker holds an item and the item does not parse by the rules of its format, step 2 FAILs, naming the item."
+  "decided_by": "The item does not parse: FAIL."
 }

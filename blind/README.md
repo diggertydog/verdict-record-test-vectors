@@ -14,7 +14,8 @@ argument is a copy of the reveal of these cases, because that commit does not ho
 
     python3 tools/answer_seal.py verify <the answers file> reveals/reveal-open.json <the reveal of these cases>
 
-To check that the reveals open every commitment, run this in the root folder. It must end with 370 of 370:
+To check that the reveals open every commitment of that time, run this in the root folder at commit 901bb14. It must end
+with 370 of 370. In a later version it ends with a smaller part, because the answers of the cases for -07 are not all public:
 
     python3 tools/answer_seal.py check-reveal reveals/reveal-open.json reveals/reveal-06-*.json reveals/reveal-blind.json
 

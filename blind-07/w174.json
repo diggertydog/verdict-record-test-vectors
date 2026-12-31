@@ -1,0 +1,38 @@
+{
+ "name": "w174",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MDY6NDAuMTEzNzM1WiIsImFjdG9yIjp7ImlkIjoiYS03ZDIzIiwibW9kZWwiOiJub25lLTQxMiIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA1YmYyYTBhMCJ9LCJuMSI6LTksIm4yIjo4NiwiczEiOiIxYjhjZGIwMSJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiaXRlbSI6Im4yIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdC1mcm9tLWJ5dGVzOnYyIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiLCJzaGEyNTYiOiIwZTM1YTVkM2NlZGE4NTI1YWM0NjkxNTQ2YjBkZGZiZmFmOTNhYWYyYWMzMzhlZjEzODQ2ZjYwZTFmOWM0ZjIxIn0seyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6anNvbi1vYmplY3Q6djEiLCJzaGEyNTYiOiIyZjlhZjg0OGVjMDQyN2QwYTQwYjBmMTk4YzdiNjMyNGUyMTY0ZjZiYTY3YjYzN2UwMTExNWU1ODIyNDQ2MjEwIn1dLCJrZXkiOiJiOTU5Nzc3NjczY2QxYTBiNzc3OGI4ZTMwZDY4MTQ2ZiIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6ImYtNTQwMyIsInJlYXNvbiI6InItNTliZCJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXItNjhiYi5leGFtcGxlIn0=",
+ "record_sha256": "9965f5122e49bf55a93ca25dd6840ead548aaedc1b535a2e22eded75ae14c968",
+ "evidence_items": [
+  {
+   "b64": "ewogIm9rIjogdHJ1ZSwKICJuIjogMjEsCiAibSI6IDk1LAogInMiOiAiNTQzNDJlZjQiCn0=",
+   "upper_time_bound": "2026-12-30T07:00:00-05:00"
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 0
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "9e3ed29f7da2821c75396a7e1e22e301111e8e7afaeac45029ab818fa0459969"
+ }
+}

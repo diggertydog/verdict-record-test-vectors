@@ -76,5 +76,22 @@ by its rules. Met for -05. Tested by h13, h16, h18 and h24, and by h14, whose ch
 
 D47 (-06, 22 Dec 2026): Section 4.5, the policy member earliest_revision. Met. Tested by h15, h16, h19, h20 and h23.
 
-Count: 43 duties of -02, and D44 to D47 of -06. Before: 24 met, 8 partly, 11 not met. After: 43 met, 5 of them resting on a reading the text does
+D46, from -07: met for -06 too (h70). `revisions/vrcheck_06.py` is the checker of -06.
+
+D48 (-07, 30 Dec 2026): Section 4.3, step 2 gives each entry the result of the first test that applies. Met. The ordered
+tests, their sentences and their cases are in `step-tests.json`. `tools/step_tests.py break` breaks each test on purpose.
+
+D49 (-07): Section 4.3, step 3 gives each input the result of the first test that applies. A limit of the checker's software is
+NOT RUN. Met. The same file holds these tests.
+
+D50 (-07): Section 3, a record with no container is held, and a record that breaks Section 2.1, 2.2 or 2.3 is refused
+whatever its container shows. Met. Tested by h61-h63. A case with no `container` member says that it does not test containers.
+
+D51 (-07): Section 7.1, a retraction reached at two depths is checked at the smaller one, and a retraction whose bound is
+missing or names no instant is held. Both speak of the state in the report. Met. Tested by h67-h69.
+
+D52 (-07, 31 Dec 2026): Section 7.1, a checker relies on a retraction when its container shows the writer that it names, and nothing
+else decides this. Met. Tested by h66, h68, h69, j19, j24, j36-j38, j46-j48, r19, r20, r26, r28, r29, r31, r51 and r67.
+
+Count: 43 duties of -02, D44 to D47 of -06, and D48 to D52 of -07. Before: 24 met, 8 partly, 11 not met. After: 43 met, 5 of them resting on a reading the text does
 not settle (D24 O-3, D41 O-1, D42 O-2, D11 O-13, D17 O-14), stated in the README's open points.

@@ -1,7 +1,7 @@
 {
   "name": "r22-retraction-without-container",
-  "section": "draft-wright-verdict-record-06 Section 7.3",
-  "description": "A2 comes with no container. Section 3 makes its state held, so the checker does not rely on it: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.3",
+  "description": "A2 comes with no container, so nothing shows its writer. The checker does not rely on it: released.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -45,7 +45,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "6b671b75e21bf009155aef1e60f51226ed60f623bf3f707ae367983587fc9b46"
+    "sha256": "37053ac10570ca348e1017244689afcadcd542897d1868be9eb0c01ce8d6f55b"
   },
   "hold": [
     "test_writer_key.py"
@@ -84,5 +84,5 @@
       ]
     }
   },
-  "decided_by": "The state of a retraction that the checker holds is an input that the checker computes from bytes it holds"
+  "decided_by": "A checker relies on a retraction when its container shows the writer that it names."
 }

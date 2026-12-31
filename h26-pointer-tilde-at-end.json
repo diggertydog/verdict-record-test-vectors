@@ -35,5 +35,5 @@
   "appendix_a2_rule.py",
   "appendix_a2_hops_parse_only.py"
  ],
- "decided_by": "a pointer that does not resolve;"
+ "decided_by": "The member or the pointer does not resolve, or the item is not JSON: FAIL."
 }

@@ -1,0 +1,42 @@
+{
+ "name": "w108",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6Mzk6MzYuNzQzNTYzWiIsImFjdG9yIjp7ImlkIjoiYS1lZGI2IiwibW9kZWwiOiJub25lLWM3ZCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA1MWQ5NWJjYyJ9LCJuMSI6NCwibjIiOjU5LCJzMSI6ImI0MzVkNmY1In0sImNoZWNrIjp7ImlucHV0cyI6eyJhIjp7ImV2aWRlbmNlIjowLCJwb2ludGVyIjoiIn0sImIiOnsiZXZpZGVuY2UiOjEsInBvaW50ZXIiOiJuIn19LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6ZXF1YWxzIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiODNlZDY4OTQxYzdjOTQ0ZDRjNDU0YWRmNjFiNjE3MzIxYWQwMTY1ZmY5YmIwNjI4ZWIyOWM0NmRlNWMyZGFhNiJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om5vLXJ1bGVzLWhlbGQ6djEiLCJzaGEyNTYiOiJmZTA3NDdmN2QzOTgzMGQ1OTQwOGQ4ZmUxNmQxMzVhMTRlNTU4MDNjZGE5NDVmZDM1NmUyYWMxNjUwOGVkNzdhIn1dLCJrZXkiOiJhNzI3MWE2OTFkN2JjZTk1Mjc4MGQwMDRiZmEwYzdmZCIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W10sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTljZGUuZXhhbXBsZSJ9",
+ "record_sha256": "4471cd73418faf80501af22f7608c12a7b01d2a9bba9a8cb3aa00c6a59b53d10",
+ "evidence_items": [
+  {
+   "b64": "eyJtIjozNSwibiI6NzYsInQiOiI1M2RkYTM3YyJ9",
+   "upper_time_bound": "2026-12-30t11:00:00z"
+  },
+  {
+   "b64": "eyJuIjoyMSwicyI6IjVlNzNiYTc5In0=",
+   "upper_time_bound": ""
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "2fe8a3a968056a786eacf8e6e2d44570cc2467a689fe5c8820c041eec0fdc9e5"
+ }
+}

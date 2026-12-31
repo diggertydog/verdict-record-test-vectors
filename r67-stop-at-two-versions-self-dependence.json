@@ -1,7 +1,7 @@
 {
   "name": "r67-stop-at-two-versions-self-dependence",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "Two held versions 1 of one record, A1a and A1b. A2 retracts, supersedes A1a and cites A1b as \"verdict-record/2\". Its walk stops before the two versions, so A2 affects both. A2 cites one of them, so it depends on itself. The checker relies on no retraction in that cycle, and the report names it. C cites A1b: released. Before -06, dependence named only what a walk reaches, and the order of these checks was not defined.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "Two held versions 1 of one record, A1a and A1b. A2 retracts, supersedes A1a and cites A1b as \"verdict-record/2\". A2 retracts both, so A2 itself is held. The checker relies on it all the same. C cites A1b: step 2 is NOT RUN.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjozLCJ2YWx1ZSI6OX0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImRiODU1ZmNlODk4NmU5YWI0ODI3MGE4MWY2ZjQwYTMxZDkyNjk2Zjc1YjVjYTk4M2VkOWI3ZjA4OWFkZjA2YzcifSx7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiI5N2NjODUyMDM4ZjMxNTYxNDVkYTUwYTY1NDQ3YjdlN2I0NDZlZTQ2OTY4ZGVmNzRiOWMxYzlkYjQ5NDQ1MmE1In1dLCJrZXkiOiJrLWEiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "4bdff5b0db25dd3fd93b5b4f89273976cad0427e79bca2a4cb9dc646019b10dc",
   "evidence_items": [
@@ -61,7 +61,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "24cdf40fc195df8024897ea382b26a37abe3e719f972b9afbf5750112d4964b0"
+    "sha256": "7e41d4dc628071cd447186baf81bd72ff35635591195f4ea9b73f4fbfa464ee5"
   },
   "hold": [
     "test_writer_key.py"
@@ -76,5 +76,6 @@
       ]
     }
   },
-  "decided_by": "A retraction that cites, with the format \"verdict-record/2\", a version that it affects depends on itself."
+  "decided_by": "is not released. The checker relies on it all the same.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

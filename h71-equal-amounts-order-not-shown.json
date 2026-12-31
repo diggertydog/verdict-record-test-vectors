@@ -1,0 +1,44 @@
+{
+ "name": "h71-equal-amounts-order-not-shown",
+ "section": "draft-wright-verdict-record-07 Section 4.3",
+ "description": "The approved amount and the paid amount are equal. The receipt does not cite the approval, so nothing shows the order. The record states \"as approved\", and the re-run gives \"order not established\": step 3 FAILs.",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMTA6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiYXNzZXNzb3ItMSIsIm1vZGVsIjoiYXQtbGVhc3QtY2hlY2siLCJtb2RlbF92ZXJzaW9uIjoiMS4wIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImNsYWltIjp7InRleHQiOiJUaGUgdmFsdWUgaXMgbm90IGJlbG93IHRoZSBtaW5pbXVtLiJ9LCJtaW4iOjUsInZhbHVlIjo3fSwiY2hlY2siOnsiaW5wdXRzIjp7ImFwcHJvdmFsIjp7ImV2aWRlbmNlIjowfSwib3V0Y29tZSI6eyJldmlkZW5jZSI6Mn0sInJlY2VpcHQiOnsiZXZpZGVuY2UiOjF9fSwicmVzdWx0IjoiYXMgYXBwcm92ZWQiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphcy1hcHByb3ZlZC1vcmRlcmVkOnYxIn0sImV2aWRlbmNlIjpbeyJmb3JtYXQiOiJ1cm46ZXhhbXBsZTp2ZXJkaWN0LXJlY29yZDpmb3JtYXQ6b3BhcXVlIiwic2hhMjU2IjoiNWQyMGNhODBmYzUzMmYwZDRlMTE3NmE5YzJmODY5NWVkZmY2ODFlYjBhZWIzZTYxODExNWM2YzY1YWRiNTRjOSJ9LHsiZm9ybWF0IjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6Zm9ybWF0Om9wYXF1ZSIsInNoYTI1NiI6ImNlZjQxZjI0ZjQ0ZWRhNmEzMzU4Mjc3MDY2NzA3M2M4OGJiNWQ1Y2ZiMmE0MTM4NzMyYjc0NjU5NWQyMjUzNjYifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiIxZTQ0ODRjOWFjNDg2NWQ5Y2UyYjVkN2VjMGYxYzYzMTEzM2RjM2FkOThkNjM2M2Q4ZmU1YjhkZTRlNTdjZTcxIn1dLCJrZXkiOiJrLTA3OWU4NTNkMTciLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJ3aG8gc2V0IHRoZSBzbWFsbGVyIG51bWJlciIsInJlYXNvbiI6IlRoZSBydWxlIGNvbXBhcmVzIHR3byBudW1iZXJzLiJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJhc3Nlc3Nvci5leGFtcGxlIn0=",
+ "record_sha256": "bca00357589b8086c8c14a1d76d68ddc24757fe04ef15dfcdcb877ef287a92c8",
+ "evidence_items": [
+  {
+   "b64": "eyJhbW91bnRfbWlub3IiOjEyMDAwLCJhcHByb3ZlZF9ieSI6InBlcnNvbi5leGFtcGxlIiwiY3VycmVuY3kiOiJFVVIiLCJyZWZ1bmQiOiJyLTIifQ=="
+  },
+  {
+   "b64": "eyJhZ2VudCI6ImFnZW50LTEiLCJjdXJyZW5jeSI6IkVVUiIsInJlZnVuZCI6InItMiJ9"
+  },
+  {
+   "b64": "eyJhbW91bnRfbWlub3IiOjEyMDAwLCJjdXJyZW5jeSI6IkVVUiIsInByb3ZpZGVyIjoicHNwLmV4YW1wbGUiLCJyZWZ1bmQiOiJyLTIifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-11-01T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ad4d3e22a9f4b7273f917772e2a6defba00ad159219feb4cd9a9927478b83a63",
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "c10accc5f0e67d20843fadf589c283ae1d74c11e05ecd22d1016ffd2ce2a14b5"
+ },
+ "decided_by": "The rule reads the order of its inputs only from the evidence.",
+ "hold": [
+  "refund_order.py"
+ ]
+}

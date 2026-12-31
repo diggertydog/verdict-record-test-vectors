@@ -35,5 +35,5 @@
     ],
     "sha256": "ec876361ce91efd7451a13c6d242c1202188f60848f0bdbbc5fb9315a5ba3d54"
   },
-  "decided_by": "An integer of 0 or more: the depth of citation the checker follows"
+  "decided_by": "It MUST have no member that Section 2.2 does not list."
 }

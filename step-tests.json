@@ -1,0 +1,690 @@
+{
+ "what": "The one source of the ordered tests of draft-wright-verdict-record-07, and of the other sentences of -07 that give one answer where -06 allowed two. The text of the draft, the order in which vrcheck.py applies the tests, and the sentence that each case names as decided_by come from this file. tools/step_tests.py checks all three. A test or a sentence with no case has a member no_case that says why.",
+ "draft": "draft-wright-verdict-record-07",
+ "lists": [
+  {
+   "id": "entry",
+   "section": "4.3",
+   "step": 2,
+   "lead": "For each entry, the first of these tests that applies decides.",
+   "tests": [
+    {
+     "id": "not-held",
+     "text": "The checker does not hold the item: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "c04-item-not-held"
+     ]
+    },
+    {
+     "id": "format-not-listed",
+     "text": "The policy does not list its format: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h32-format-not-listed-and-does-not-parse",
+      "h33-format-not-listed-and-bad-bound",
+      "c05-format-not-in-policy"
+     ]
+    },
+    {
+     "id": "no-rules",
+     "text": "The checker holds no rules for the format: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h34-no-rules-held-and-bad-bound",
+      "h35-no-rules-held-for-the-format"
+     ]
+    },
+    {
+     "id": "too-deep",
+     "text": "The citation is deeper than citation_depth: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h36-too-deep-and-does-not-parse",
+      "c08-beyond-depth"
+     ]
+    },
+    {
+     "id": "does-not-parse",
+     "text": "The item does not parse: FAIL.",
+     "result": "FAIL",
+     "cases": [
+      "h37-cited-record-broken-without-a-bound",
+      "c13-held-item-does-not-parse",
+      "c14-cites-record-that-does-not-parse"
+     ]
+    },
+    {
+     "id": "does-not-verify",
+     "text": "The item does not verify: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h38-does-not-verify-and-bad-bound",
+      "h39-cited-record-held-and-bad-bound",
+      "c06-item-does-not-verify"
+     ]
+    },
+    {
+     "id": "bound-no-instant",
+     "text": "Its time bound names no instant: FAIL.",
+     "result": "FAIL",
+     "cases": [
+      "h40-cited-record-released-and-bad-bound",
+      "h41-cited-record-retracted-and-bad-bound",
+      "c19-item-bound-invalid-date",
+      "c20-item-bound-not-a-time"
+     ]
+    },
+    {
+     "id": "bound-missing-or-later",
+     "text": "Its bound is missing for a cited record, or is later than the bound of the record: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h42-cited-record-without-a-bound",
+      "c09-cited-bound-later"
+     ]
+    },
+    {
+     "id": "retracted",
+     "text": "A retraction affects it: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "r04-cites-retracted-record"
+     ]
+    }
+   ],
+   "never_both": [
+    [
+     "bound-no-instant",
+     "bound-missing-or-later",
+     "A bound that names no instant is not missing, and it is not later than another bound."
+    ]
+   ]
+  },
+  {
+   "id": "input",
+   "section": "4.3",
+   "step": 3,
+   "lead": "For each input, the first of these tests that applies decides.",
+   "tests": [
+    {
+     "id": "wrong-form",
+     "text": "The binding has the wrong form: FAIL.",
+     "result": "FAIL",
+     "cases": [
+      "h43-binding-of-wrong-form-to-an-item-not-relied-on",
+      "h44-input-value-is-a-number"
+     ]
+    },
+    {
+     "id": "no-entry",
+     "text": "No such evidence entry exists: FAIL.",
+     "result": "FAIL",
+     "cases": [
+      "g09-no-such-evidence-entry",
+      "h45-evidence-is-not-an-array"
+     ]
+    },
+    {
+     "id": "body-not-read",
+     "text": "The input comes from body, and the policy reads evidence only: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h46-absent-body-member-under-evidence-only",
+      "g04-evidence-only-body-input"
+     ]
+    },
+    {
+     "id": "not-relied-on",
+     "text": "The item is not held, or step 2 does not rely on it: NOT RUN.",
+     "result": "NOT RUN",
+     "cases": [
+      "h47-bad-pointer-into-an-item-not-relied-on",
+      "h48-one-malformed-entry-in-evidence",
+      "g06-bound-item-not-held",
+      "g07-bound-item-not-relied-on"
+     ]
+    },
+    {
+     "id": "does-not-resolve",
+     "text": "The member or the pointer does not resolve, or the item is not JSON: FAIL.",
+     "result": "FAIL",
+     "cases": [
+      "g10-pointer-does-not-resolve",
+      "g11-item-not-json",
+      "h49-no-such-body-member"
+     ]
+    }
+   ],
+   "never_both": [
+    [
+     "no-entry",
+     "body-not-read",
+     "An input is an evidence binding or a name in body, never both."
+    ]
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "entry-fail-outranks",
+   "section": "4.3",
+   "text": "If one entry gives FAIL, step 2 FAILs.",
+   "cases": [
+    "h50-one-entry-fails-and-one-is-not-held"
+   ]
+  },
+  {
+   "id": "inner-bound",
+   "section": "4.3",
+   "text": "Where the bound of a cited record is missing, or names no instant, the check of that record compares no bound with it.",
+   "cases": [
+    "h52-inner-bound-under-a-bad-bound"
+   ]
+  },
+  {
+   "id": "year-range",
+   "section": "2.1",
+   "text": "The year is 0001 to 9999.",
+   "cases": [
+    "h53-act-time-year-0000",
+    "h54-item-bound-year-0000"
+   ]
+  },
+  {
+   "id": "ascii-digits",
+   "section": "2.1",
+   "text": "The digits of a time are the ASCII digits 0 to 9.",
+   "cases": [
+    "h55-act-time-digits-outside-ascii"
+   ]
+  },
+  {
+   "id": "leap-second",
+   "section": "4.3",
+   "text": "A checker does not test if that day had a leap second.",
+   "cases": [
+    "h56-second-60-on-a-day-without-one"
+   ]
+  },
+  {
+   "id": "check-extra-member",
+   "section": "4.3",
+   "text": "It MUST have no member that Section 2.2 does not list.",
+   "cases": [
+    "g27-check-extra-member"
+   ]
+  },
+  {
+   "id": "sha256-length",
+   "section": "4.3",
+   "text": "A sha256 has 64 characters. Otherwise step 2 FAILs.",
+   "cases": [
+    "c23-entry-hex-wrong-length"
+   ]
+  },
+  {
+   "id": "policy-not-strict",
+   "section": "4.5",
+   "text": "A policy is also invalid when its bytes are not strict JSON.",
+   "cases": [
+    "h57-policy-with-one-member-twice",
+    "h58-policy-with-a-lone-surrogate"
+   ]
+  },
+  {
+   "id": "policy-first",
+   "section": "4.5",
+   "text": "The checker tests the policy first.",
+   "cases": [
+    "h59-invalid-policy-and-broken-record"
+   ]
+  },
+  {
+   "id": "own-bound",
+   "section": "4.5",
+   "text": "It gives no verdict when its own time bound names no instant.",
+   "cases": [
+    "h60-own-bound-names-no-instant"
+   ]
+  },
+  {
+   "id": "refused-stays",
+   "section": "3",
+   "text": "A record that breaks Sections 2.1 to 2.3 stays refused, whatever its container shows.",
+   "cases": [
+    "h61-no-container-and-breaks-section-2-2"
+   ]
+  },
+  {
+   "id": "no-container",
+   "section": "3",
+   "text": "With no container, the state is held.",
+   "cases": [
+    "h62-no-container",
+    "h63-no-container-and-a-step-fails"
+   ]
+  },
+  {
+   "id": "container-not-tested",
+   "section": "3",
+   "text": "A test set can say that it does not test containers.",
+   "no_case": "It is a permission to a test set. README.md of this repository uses it: a case with no member container does not test one."
+  },
+  {
+   "id": "software-limit",
+   "section": "4.3",
+   "text": "Where the software of a checker reaches a limit, step 3 is NOT RUN. It is not a FAIL.",
+   "cases": [
+    "h64-held-rule-stops-at-its-limit"
+   ]
+  },
+  {
+   "id": "same-result",
+   "section": "4.1",
+   "text": "They MUST give the same state, the same result for each step, and the same named step.",
+   "no_case": "It is a rule about two checkers. A case tests one checker. tools/answer_seal.py compares the state, each step and the named step of each case."
+  },
+  {
+   "id": "depth-counts",
+   "section": "4.3",
+   "text": "Depth counts only citations with the format \"verdict-record/2\".",
+   "cases": [
+    "h65-depth-0-and-an-item-of-another-format"
+   ]
+  },
+  {
+   "id": "relies",
+   "section": "7.1",
+   "text": "A checker relies on a retraction when its container shows the writer that it names.",
+   "cases": [
+    "j36-forged-retraction-against-a-real-one",
+    "j47-only-the-broken-container",
+    "r29-decide-dependency-first"
+   ]
+  },
+  {
+   "id": "nothing-else",
+   "section": "7.1",
+   "text": "Nothing else decides this: not its evidence, its time bound, a version between, or another retraction.",
+   "cases": [
+    "h68-retraction-without-a-bound",
+    "h69-retraction-with-a-bad-bound",
+    "h66-cycle-only-beyond-the-depth",
+    "j24-walk-stops-before-a-version-with-another-key",
+    "j37-two-real-retractions-in-a-cycle",
+    "j38-real-retraction-and-a-third-one",
+    "j48-retraction-whose-own-rule-fails",
+    "r24-retraction-of-retraction"
+   ]
+  },
+  {
+   "id": "retracts-each",
+   "section": "7.1",
+   "text": "A retraction retracts each version that the checker holds with the same writer, kind and key, and a lower version.",
+   "cases": [
+    "j19-supersedes-names-neither-version"
+   ]
+  },
+  {
+   "id": "lower-version",
+   "section": "7.1",
+   "text": "the container and the state of the lower version do not matter.",
+   "cases": [
+    "j20-two-versions-one-with-another-key",
+    "r14-walk-stops-at-container"
+   ]
+  },
+  {
+   "id": "two-containers",
+   "section": "3",
+   "text": "Where a checker holds more than one container for a record, one that shows the record is enough.",
+   "cases": [
+    "j46-second-copy-with-a-broken-container"
+   ]
+  },
+  {
+   "id": "least-depth",
+   "section": "7.1",
+   "text": "A retraction reached at two depths is checked at the smaller one.",
+   "cases": [
+    "h67-retraction-reached-at-two-depths"
+   ]
+  },
+  {
+   "id": "retraction-bound",
+   "section": "7.1",
+   "text": "A retraction whose upper time bound is missing, or names no instant, is held.",
+   "cases": [
+    "h68-retraction-without-a-bound",
+    "h69-retraction-with-a-bad-bound"
+   ]
+  },
+  {
+   "id": "same-as-06",
+   "section": "4.2",
+   "text": "Where the text of -06 gives one result, this revision gives the same result.",
+   "cases": [
+    "h70-record-made-under-06"
+   ]
+  },
+  {
+   "id": "minus-zero",
+   "section": "2.1",
+   "text": "The number 0 has no minus sign.",
+   "cases": [
+    "j01-minus-zero"
+   ]
+  },
+  {
+   "id": "odd-hex",
+   "section": "2.1",
+   "text": "So hex with an odd number of characters breaks this section, also in evidence.",
+   "cases": [
+    "j02-digest-of-63-characters"
+   ]
+  },
+  {
+   "id": "optional",
+   "section": "2.2",
+   "text": "The members actor and act_time are optional.",
+   "cases": [
+    "j03-no-actor-and-no-act-time"
+   ]
+  },
+  {
+   "id": "supersedes-1",
+   "section": "2.2",
+   "text": "Any other value there breaks this section, whatever its form.",
+   "cases": [
+    "j04-version-1-supersedes-not-hex"
+   ]
+  },
+  {
+   "id": "judgement-order",
+   "section": "4.3",
+   "text": "This second test goes first, so a judgement with no result is NOT RUN.",
+   "cases": [
+    "j05-judgement-with-no-result"
+   ]
+  },
+  {
+   "id": "empty-rule",
+   "section": "4.3",
+   "text": "An empty string names no rule.",
+   "cases": [
+    "j06-empty-rule-name-and-a-bad-input"
+   ]
+  },
+  {
+   "id": "no-input-read",
+   "section": "4.3",
+   "text": "Where one of these two tests applies, step 3 reads no input.",
+   "cases": [
+    "j07-judgement-with-inputs-not-an-object"
+   ]
+  },
+  {
+   "id": "judgement-other-kind",
+   "section": "4.3",
+   "text": "For any other kind, step 1 FAILs.",
+   "cases": [
+    "j08-judgement-for-another-kind"
+   ]
+  },
+  {
+   "id": "set-beside-not-run",
+   "section": "4.3",
+   "text": "This holds also where another input is NOT RUN.",
+   "cases": [
+    "j09-wrong-set-beside-an-input-not-run"
+   ]
+  },
+  {
+   "id": "cited-container",
+   "section": "4.3",
+   "text": "So a cited record that is held for its container (Section 3) does not verify.",
+   "cases": [
+    "j10-cited-record-with-the-key-of-another"
+   ]
+  },
+  {
+   "id": "leap-order",
+   "section": "4.3",
+   "text": "That second comes after second 59 and before the next midnight.",
+   "cases": [
+    "j11-leap-second-before-midnight",
+    "j12-leap-second-after-the-bound"
+   ]
+  },
+  {
+   "id": "small-letters",
+   "section": "4.3",
+   "text": "The letters T and Z can be small letters, and no space can stand for T.",
+   "cases": [
+    "j13-own-bound-with-small-letters",
+    "j14-own-bound-with-a-space"
+   ]
+  },
+  {
+   "id": "year-as-written",
+   "section": "4.3",
+   "text": "The range of years applies to the year as written.",
+   "cases": [
+    "j15-own-bound-that-passes-into-year-10000"
+   ]
+  },
+  {
+   "id": "two-bounds",
+   "section": "4.3",
+   "text": "Where an item has more than one upper time bound, the earliest one applies.",
+   "cases": [
+    "j16-one-item-with-two-bounds"
+   ]
+  },
+  {
+   "id": "depth-no-limit",
+   "section": "4.5",
+   "text": "It has no upper limit.",
+   "cases": [
+    "j17-very-large-citation-depth"
+   ]
+  },
+  {
+   "id": "policy-nesting",
+   "section": "4.5",
+   "text": "The same holds when it is nested deeper than 32 levels.",
+   "cases": [
+    "j18-policy-nested-too-deep"
+   ]
+  },
+  {
+   "id": "retraction-cited",
+   "section": "7.1",
+   "text": "Where a record cites it, the tests of Section 4.3 decide the entry, and the check of the retraction compares no bound.",
+   "cases": [
+    "j21-cites-a-retraction-with-a-bad-bound"
+   ]
+  },
+  {
+   "id": "json-object",
+   "section": "2.1",
+   "text": "A verdict record is a JSON object in canonical form.",
+   "cases": [
+    "j22-record-is-an-array"
+   ]
+  },
+  {
+   "id": "claim-type",
+   "section": "2.1",
+   "text": "A member of body.claim of the wrong type breaks Section 2.3.",
+   "cases": [
+    "j25-claim-text-is-a-number"
+   ]
+  },
+  {
+   "id": "actor-person",
+   "section": "2.2",
+   "text": "So an actor of type \"person\" that has model breaks this section.",
+   "cases": [
+    "j26-person-with-a-model"
+   ]
+  },
+  {
+   "id": "supersedes-length",
+   "section": "2.2",
+   "text": "Hex of another length there breaks this section.",
+   "cases": [
+    "j27-supersedes-with-short-hex"
+   ]
+  },
+  {
+   "id": "ref-form",
+   "section": "2.3",
+   "text": "A ref that lacks the form of an evidence entry breaks this section too, also when evidence holds the same value.",
+   "cases": [
+    "j28-ref-equal-to-a-malformed-entry"
+   ]
+  },
+  {
+   "id": "no-input-any-form",
+   "section": "4.3",
+   "text": "This is so whatever the form of check.inputs.",
+   "cases": [
+    "j33-judgement-with-inputs-null"
+   ]
+  },
+  {
+   "id": "two-bounds-one-bad",
+   "section": "4.3",
+   "text": "If one of them names no instant, the bound of the item names no instant.",
+   "cases": [
+    "j29-two-bounds-and-one-names-no-instant"
+   ]
+  },
+  {
+   "id": "cited-record",
+   "section": "4.3",
+   "text": "A cited record is an item cited with the format \"verdict-record/2\".",
+   "cases": [
+    "j30-item-of-another-format-with-no-bound"
+   ]
+  },
+  {
+   "id": "policy-integer",
+   "section": "4.5",
+   "text": "A number written with a fraction or an exponent is not an integer.",
+   "cases": [
+    "j31-citation-depth-with-a-fraction"
+   ]
+  },
+  {
+   "id": "depth-of-citation",
+   "section": "7.1",
+   "text": "A citation of the retraction is followed at the depth of that citation.",
+   "cases": [
+    "j32-retraction-that-a-record-also-cites",
+    "j52-cited-retraction-beyond-the-depth"
+   ]
+  },
+  {
+   "id": "not-run-no-type",
+   "section": "4.3",
+   "text": "An input that is itself NOT RUN has no type.",
+   "cases": [
+    "j34-digest-of-an-item-not-held-for-an-integer"
+   ]
+  },
+  {
+   "id": "old-record-order",
+   "section": "4.2",
+   "text": "If the record also breaks Section 2.1, the refusal names that section, as for any record.",
+   "cases": [
+    "j35-old-record-that-is-not-canonical"
+   ]
+  },
+  {
+   "id": "contrary-item",
+   "section": "2.2",
+   "text": "The issuer MUST then cite that item in evidence, and name it in an entry of not_checked.",
+   "cases": [
+    "j42-judgement-with-an-old-item-named"
+   ]
+  },
+  {
+   "id": "not-used-after-a-run",
+   "section": "4.4",
+   "text": "It names them only where step 3 ran a rule to a result, or where the rule is judgement.",
+   "cases": [
+    "j44-old-item-and-a-rule-that-is-not-held"
+   ]
+  },
+  {
+   "id": "not-used-claim",
+   "section": "4.4",
+   "text": "The item that the claim's ref names can be one of them.",
+   "cases": [
+    "j45-the-claim-names-the-old-item"
+   ]
+  },
+  {
+   "id": "not-used",
+   "section": "4.4",
+   "text": "For a rule other than judgement, this is an item that no input names and that the rule did not read.",
+   "cases": [
+    "j39-old-item-against-the-result-named",
+    "j40-old-item-against-the-result-with-no-reason"
+   ]
+  },
+  {
+   "id": "not-cited",
+   "section": "4.4",
+   "text": "Where a step ran, the report also names each item not cited.",
+   "cases": [
+    "j41-old-item-against-the-result-not-cited"
+   ]
+  },
+  {
+   "id": "from-judgement",
+   "section": "4.4",
+   "text": "For a judgement, it says that the result comes from a judgement.",
+   "cases": [
+    "j43-judgement-with-an-old-item-and-no-reason"
+   ]
+  },
+  {
+   "id": "headline",
+   "section": "4.4",
+   "text": "Where a step ran, it also gives the number of entries in not_checked, if there are any.",
+   "cases": [
+    "j39-old-item-against-the-result-named"
+   ]
+  },
+  {
+   "id": "no-time-bound",
+   "section": "4.4",
+   "text": "For the record checked, the report also names each cited item that step 2 relies on and that has no upper time bound.",
+   "cases": [
+    "j53-item-with-no-time",
+    "j55-the-same-item-with-an-early-time"
+   ]
+  },
+  {
+   "id": "set-of-checks",
+   "section": "4.3",
+   "text": "A result that rests on a set of checks gives the number of checks in the set, and the number that ran.",
+   "cases": [
+    "j62-six-of-227-checks-ran",
+    "j63-six-of-227-checks-read-as-all"
+   ]
+  },
+  {
+   "id": "entry-twice",
+   "section": "4.3",
+   "text": "A rule that counts the entries of a list states how it counts an entry that the list gives twice.",
+   "cases": [
+    "j64-one-check-twice-in-the-list"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "y114",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NDc6MjQuODAxNzQyWiIsImFjdG9yIjp7ImlkIjoiYS1jMjJjIiwibW9kZWwiOiJub25lLTJhNyIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSAxYjNiNzU4NSJ9LCJuMSI6OTgsIm4yIjo2NywiczEiOiIxZDExNTU2ZCJ9LCJjaGVjayI6eyJpbnB1dHMiOnsiZXh0cmEiOiJuMiIsIm1pbiI6Im4yIiwidmFsdWUiOiJuMiJ9LCJyZXN1bHQiOiJwYXNzIiwicnVsZSI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOnJ1bGU6YXQtbGVhc3QifSwiZXZpZGVuY2UiOlt7ImZvcm1hdCI6InZlcmRpY3QtcmVjb3JkLzIiLCJzaGEyNTYiOiI4MDYzZDFhNGYzNWNiOWU0NTBkMWU3OWE1ODg1OWNlYzhmYTYxODNkNzJjNmVjZWUxNTM4NmJlYWNmMDE4YjYyIn1dLCJrZXkiOiJkNWEwNjAwYjZmMDgwMzZlZGFmMmM4YzY4NzJkZmQ4MSIsImtpbmQiOiJjaGVjay1ydW4iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub3RfYXNzZXNzZWQiLCJmaWVsZCI6ImYtOGQzZSIsInJlYXNvbiI6InItODAxNiJ9XSwidiI6InZlcmRpY3QtcmVjb3JkLzIiLCJ2ZXJzaW9uIjoxLCJ3cml0ZXIiOiJpc3N1ZXItYjU2MS5leGFtcGxlIn0=",
+ "record_sha256": "2017748a8a6153aa9462d508d54b2bd046b08be4c53cff154840abd2d5890773",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTc6MzguODAwNzAxWiIsImFjdG9yIjp7ImlkIjoiYS05ZmU1IiwibW9kZWwiOiJub25lLWZjOCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBjMDM5OGFiZSJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoiZXF1YWwiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTplcXVhbHMifSwiZXZpZGVuY2UiOltdLCJrZXkiOiI1YWE2ZDBmNzYzMGVhOTcxOWE3YjdjODFlODkwZGNhOCIsImtpbmQiOiJjaGVjay1ydW4iLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6Imlzc3Vlci1jNjcyLmV4YW1wbGUifQ=="
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 0
+ },
+ "policy_sha256": "3907aba8186da9b6dd09f334d31d5d9292ba835d39ed41df77003aa8442f9498",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "71e6fce5930a0582c8830d7f1cdd2aee9b14a414ab9fafc04f2c2e438ab5884c"
+ }
+}

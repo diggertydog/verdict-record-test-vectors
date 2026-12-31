@@ -1,7 +1,7 @@
 {
   "name": "r28-two-retractions-in-a-cycle",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "A2 retracts A1 and cites D1. D2 retracts D1 and cites A1. Each depends on the other. The checker relies on neither and names both: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "A2 retracts A1 and cites D1. D2 retracts D1 and cites A1. Neither stops the other: step 2 is NOT RUN. The record cites A1 only, so the report lists A2 only.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -71,7 +71,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "7ecb6cd1a703f7dec496128f757c45058833939b11b81579a622a39a5a360b8d"
+    "sha256": "9ae30a213d113b85038afe8b109a7022edcf9296371cf57fb1d7f7c663b98b58"
   },
   "hold": [
     "test_writer_key.py"
@@ -110,5 +110,6 @@
       ]
     }
   },
-  "decided_by": "If R depends on itself, directly or through other retractions, the checker relies on no retraction in that cycle."
+  "decided_by": "Nothing else decides this: not its evidence, its time bound, a version between, or another retraction.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

@@ -1,7 +1,7 @@
 {
   "name": "r29-decide-dependency-first",
-  "section": "draft-wright-verdict-record-06 Section 7.1",
-  "description": "The records of r20. A2 depends on D2, so the checker decides on D2 first. It relies on D2, so A2 is held: released.",
+  "section": "draft-wright-verdict-record-07 Section 7.1",
+  "description": "The records of r20. The checker needs no order between A2 and D2: it relies on each one whose container shows its writer. Step 2 is NOT RUN.",
   "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTEtMDFUMDc6MDA6MDAuMDAwMDAwWiIsImFjdG9yIjp7ImlkIjoiY2hlY2tlci0xIiwibW9kZWwiOiJub25lIiwibW9kZWxfdmVyc2lvbiI6IjAiLCJ0eXBlIjoic3lzdGVtIn0sImJvZHkiOnsiY2xhaW0iOnsidGV4dCI6IlRoZSB2YWx1ZSBpcyBhdCBsZWFzdCB0aGUgbWluaW11bS4ifSwibWluIjoxLCJ2YWx1ZSI6Mn0sImNoZWNrIjp7ImlucHV0cyI6eyJtaW4iOiJtaW4iLCJ2YWx1ZSI6InZhbHVlIn0sInJlc3VsdCI6InBhc3MiLCJydWxlIjoidXJuOmV4YW1wbGU6dmVyZGljdC1yZWNvcmQ6cnVsZTphdC1sZWFzdCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6ImQxM2Q1MjJmNjRiY2VjNmU5NmE5MDA3YWVlZGI5NmQ4OTE2ZjI2Mzg5MjMzZDYzZjZjYjljNTI2NDUxMzVlZDMifSx7ImZvcm1hdCI6InVybjpleGFtcGxlOnZlcmRpY3QtcmVjb3JkOmZvcm1hdDpvcGFxdWUiLCJzaGEyNTYiOiJkYjg1NWZjZTg5ODZlOWFiNDgyNzBhODFmNmY0MGEzMWQ5MjY5NmY3NWI1Y2E5ODNlZDliN2YwODlhZGYwNmM3In1dLCJrZXkiOiJrLWMiLCJraW5kIjoiY2hlY2stcnVuIiwibm90X2NoZWNrZWQiOltdLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6ImNpdGVyLmV4YW1wbGUifQ==",
   "record_sha256": "0dd05253e2c759c1761355b2674aaacc8545285aed5f36371bb3803bf8577726",
   "evidence_items": [
@@ -71,7 +71,7 @@
       "retractions",
       "differs_without_retraction"
     ],
-    "sha256": "a8df07a0d68244a0091919977db81229bb0f1b7845ceb6a9940dd38f6a9f4b57"
+    "sha256": "a4eaff063f1b0c06ba07a1af528d9c70eb7653ae3eaea1feb8a61f805d54aeea"
   },
   "hold": [
     "test_writer_key.py"
@@ -110,5 +110,6 @@
       ]
     }
   },
-  "decided_by": "It decides whether it relies on S before it decides on any retraction that depends on S."
+  "decided_by": "A checker relies on a retraction when its container shows the writer that it names.",
+  "changed_in_07": "In the draft -06 the answer was \"released\". Section 7.1 of -07 says when a checker relies on a retraction."
 }

@@ -1,0 +1,75 @@
+{
+ "name": "y084",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTc6MTAuNDcwMzE4WiIsImFjdG9yIjp7ImlkIjoiYS0yZTg0IiwibW9kZWwiOiJub25lLTdjNCIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSA1OWI4MzAyYyJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoieWVzIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W3siZm9ybWF0IjoidmVyZGljdC1yZWNvcmQvMiIsInNoYTI1NiI6IjEyZTg3MTc4YjZjNWEzNjU0ZDFkZTFiMDUzMWY2Nzg3ZjU4MmFhMWNhYzQ0NmJkODhhZGUwYzhjNDM1NzdjMmEifV0sImtleSI6IjJiZjUxOTU2NjkyN2U3MGZlZTM0NjFiNzMwOGE5MzgxIiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm9fYWNjZXNzIiwiZmllbGQiOiJmLTY2ODIiLCJyZWFzb24iOiJyLTk1MGIifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTBlODAuZXhhbXBsZSJ9",
+ "record_sha256": "06aca4f1fe6f7de2a259a161822b6e57353a8590a76d1713a38e3cd3c743e0c3",
+ "evidence_items": [
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6NTA6NTAuNDAzNzQ3WiIsImFjdG9yIjp7ImlkIjoiYS01NjM0IiwibW9kZWwiOiJub25lLTIyYSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBlYjFjODA0MSJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoiYmRkOCIsInJ1bGUiOiJqdWRnZW1lbnQifSwiZXZpZGVuY2UiOltdLCJrZXkiOiJjODliZDI0YmQwMjg5NWEyMDg4NjNhZWJmNzQ2MDZiYiIsImtpbmQiOiJtb2RlbC1kZWNpc2lvbiIsIm5vdF9jaGVja2VkIjpbeyJjYXVzZSI6Im5vX2FjY2VzcyIsImZpZWxkIjoiZi0xMzZlIiwicmVhc29uIjoici1jYzE1In1dLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjEsIndyaXRlciI6IndyaXRlci0xZTI4LmV4YW1wbGUifQ==",
+   "upper_time_bound": "2026-12-30T11:00:00Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "12e87178b6c5a3654d1de1b0531f6787f582aa1cac446bd88ade0c8c43577c2a",
+    "writer": "writer-1e28.example",
+    "key_ref": "k-writer-1e28.example"
+   }
+  },
+  {
+   "b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MDM6MjAuNzUwNzg2WiIsImFjdG9yIjp7ImlkIjoiYS01ZTg5IiwibW9kZWwiOiJub25lLTZjYSIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBiZWQ3ODFmZSJ9LCJyZXRyYWN0cyI6dHJ1ZX0sImNoZWNrIjp7ImlucHV0cyI6eyJhIjoiYSIsImIiOiJiIn0sInJlc3VsdCI6ImJiM2EiLCJydWxlIjoianVkZ2VtZW50In0sImV2aWRlbmNlIjpbXSwia2V5IjoiYzg5YmQyNGJkMDI4OTVhMjA4ODYzYWViZjc0NjA2YmIiLCJraW5kIjoibW9kZWwtZGVjaXNpb24iLCJub3RfY2hlY2tlZCI6W3siY2F1c2UiOiJub19hY2Nlc3MiLCJmaWVsZCI6ImYtNzc4MyIsInJlYXNvbiI6InItOWYwMiJ9XSwic3VwZXJzZWRlcyI6IjEyZTg3MTc4YjZjNWEzNjU0ZDFkZTFiMDUzMWY2Nzg3ZjU4MmFhMWNhYzQ0NmJkODhhZGUwYzhjNDM1NzdjMmEiLCJ2IjoidmVyZGljdC1yZWNvcmQvMiIsInZlcnNpb24iOjIsIndyaXRlciI6IndyaXRlci0xZTI4LmV4YW1wbGUifQ==",
+   "upper_time_bound": "2026-12-30T11:00:00Z",
+   "container": {
+    "kind": "test-writer-key",
+    "record_sha256": "8eb463e04afad47c63425d937b5e2a5f2a0406eeeffcdc8f18fb9839427e6833",
+    "writer": "writer-1e28.example",
+    "key_ref": "k-other.example"
+   }
+  }
+ ],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy": {
+  "judgement_kinds": [
+   "model-decision"
+  ],
+  "formats": [
+   "urn:example:verdict-record:format:opaque",
+   "urn:example:verdict-record:format:never-verifies",
+   "urn:example:verdict-record:format:json-object:v1",
+   "urn:example:verdict-record:format:no-rules-held:v1",
+   "verdict-record/2"
+  ],
+  "citation_depth": 2
+ },
+ "policy_sha256": "ed26c403c8b6a1ac1ee315483606ac102b05fd1292e46bb934af0e2af6342e35",
+ "container": {
+  "kind": "test-writer-key",
+  "record_sha256": "06aca4f1fe6f7de2a259a161822b6e57353a8590a76d1713a38e3cd3c743e0c3",
+  "writer": "issuer-0e80.example",
+  "key_ref": "k-issuer-0e80.example"
+ },
+ "trust_anchors": {
+  "writers": {
+   "writer-1e28.example": [
+    "k-writer-1e28.example"
+   ],
+   "other.example": [
+    "k-other.example"
+   ],
+   "issuer-0e80.example": [
+    "k-issuer-0e80.example"
+   ]
+  }
+ },
+ "hold": [
+  "rules_07.py",
+  "json_object.py",
+  "test_writer_key.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "84c393ddd2fdf3e353a365528e1a3e371ac87159308f2149de0bd5525480c873"
+ }
+}

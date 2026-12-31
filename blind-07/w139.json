@@ -1,0 +1,21 @@
+{
+ "name": "w139",
+ "record_b64": "eyJhY3RfdGltZSI6IjIwMjYtMTItMzBUMDk6MzM6NDUuMzY5MzI2WiIsImFjdG9yIjp7ImlkIjoiYS0zZjg5IiwibW9kZWwiOiJub25lLWUzZiIsIm1vZGVsX3ZlcnNpb24iOiIxIiwidHlwZSI6InN5c3RlbSJ9LCJib2R5Ijp7ImEiOjMsImIiOjMsImNsYWltIjp7InRleHQiOiJjbGFpbSBiYmE1YjRkOSJ9fSwiY2hlY2siOnsiaW5wdXRzIjp7ImEiOiJhIiwiYiI6ImIifSwicmVzdWx0IjoieWVzIiwicnVsZSI6Imp1ZGdlbWVudCJ9LCJldmlkZW5jZSI6W10sImtleSI6IjIwMTA0OGE1NDBkMmVjZTdiMTdjZmU1OTUxMGY2ZTQ1Iiwia2luZCI6Im1vZGVsLWRlY2lzaW9uIiwibm90X2NoZWNrZWQiOlt7ImNhdXNlIjoibm90X2Fzc2Vzc2VkIiwiZmllbGQiOiJmLWI2YTEiLCJyZWFzb24iOiJyLTgzYTUifV0sInYiOiJ2ZXJkaWN0LXJlY29yZC8yIiwidmVyc2lvbiI6MSwid3JpdGVyIjoiaXNzdWVyLTFjZDQuZXhhbXBsZSJ9",
+ "record_sha256": "398a267342272e47f5a8e8457b2b495afdbb75d7f0e049a3ac399415a612d1bb",
+ "evidence_items": [],
+ "upper_time_bound": "2026-12-30T12:00:00.000000Z",
+ "policy_b64": "W10=",
+ "hold": [
+  "rules_07.py",
+  "json_object.py"
+ ],
+ "answer_commitment": {
+  "method": "vectors-answer-commitment/1",
+  "fields": [
+   "state",
+   "named",
+   "steps"
+  ],
+  "sha256": "406db5a0466f29098ceb6d8728a41d58f2844945e793393de098b81fe5380ce7"
+ }
+}
