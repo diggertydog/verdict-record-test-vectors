@@ -1,0 +1,53 @@
+{
+ "case_commit": "3f57ee5f94f1d0967126f91c99eafcbca8486de1",
+ "results": [
+  {
+   "case": "p1-pass",
+   "record_sha256": "fc983f0266df6470042c34c7e34ac26779736e70bfe93dbd165b3dd336191529",
+   "state": "released",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+   },
+   "stated": "released",
+   "agrees": true
+  },
+  {
+   "case": "n1-stated-fail",
+   "record_sha256": "5fe13692554f15df0528332656a5f129ddbb8a5eca4df7ff0fd34b970c224e93",
+   "state": "refused",
+   "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "FAIL"
+   },
+   "stated": "refused",
+   "agrees": true
+  },
+  {
+   "case": "n2-tampered-item",
+   "record_sha256": "319c308909562962ee4efd561d8b3e40ad69e8701bd9a6fe627b5add9c6626f3",
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "stated": "held",
+   "agrees": true
+  },
+  {
+   "case": "n3-key-not-held",
+   "record_sha256": "383403a8f0f8ca35d900fcaac400cbbf1cfceaf11d29fcd9cb371ba6951e7917",
+   "state": "held",
+   "steps": {
+    "1": "PASS",
+    "2": "NOT RUN",
+    "3": "NOT RUN"
+   },
+   "stated": "held",
+   "agrees": true
+  }
+ ]
+}

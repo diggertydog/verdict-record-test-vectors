@@ -73,6 +73,7 @@ ELSEWHERE = {
     ("interop/one-chain/run.py", "what.txt"): (ELS, "in the case's N13 directory"),
     ("interop/one-chain/table.md", "verdict-record.json"): (ELS, "one per directory of the case's repository"),
     ("interop/one-chain/table.md", "verdict-record-other-result.json"): (ELS, "one per directory of the case's repository"),
+    ("interop/work-acceptance/run.py", "cases.json"): (ELS, "in the case's repository"),
     ("proposals/gen.py", "vectors.json"): (ELS, "IronTrellis's file, fetched by URL with its digest"),
     ("proposals/gen.py", "histories/budget-v2.json"): (ELS, "IronTrellis's file, fetched by URL with its digest"),
     ("tools/appendix_gen.py", "DRAFT.xml"): (ARG, "the draft the caller builds or checks"),
